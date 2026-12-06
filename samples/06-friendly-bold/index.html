@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Template Sample 06 Friendly Bold — FindsMart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Poppins:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --white:#FFFFFF; --yellow:#FFC531; --pale:#FFF3C4; --ink:#171717; --coral:#FF6B4A; --grey:#4A4A4A;
+  --radius:24px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Nunito",system-ui,sans-serif;color:var(--ink);background:var(--white);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.brand{font-family:"Poppins","Nunito",sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+button,[role="button"]{min-height:44px}
+/* Top strip */
+.topstrip{background:var(--pale);border-bottom:2px solid var(--ink)}
+.topstrip-inner{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 0}
+.pill{display:inline-flex;align-items:center;background:var(--ink);color:#fff;font-weight:900;font-size:11px;letter-spacing:.14em;padding:7px 12px;border-radius:999px;white-space:nowrap}
+.pill.light{background:var(--yellow);color:var(--ink)}
+.note{font-size:13.5px;font-weight:700;color:var(--grey);margin:0;flex:1;min-width:220px}
+/* Header */
+header.site{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid #eee}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.brand{font-size:28px;font-weight:900;text-decoration:none}
+.brand span{color:var(--coral)}
+.brand i{font-style:normal;background:var(--yellow);padding:0 6px;border-radius:8px}
+nav.main{display:flex;gap:6px;flex-wrap:wrap}
+nav.main a{text-decoration:none;font-weight:800;font-size:15px;padding:10px 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+nav.main a:hover{background:var(--pale)}
+/* Hero */
+.hero{padding:44px 0 28px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:stretch}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--pale);border:2px solid var(--ink);border-radius:999px;padding:7px 13px;font-weight:900;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.eyebrow::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--coral)}
+.hero h1{font-size:clamp(42px,6.2vw,68px);font-weight:900;margin:18px 0 16px}
+.marker{background:var(--yellow);padding:0 10px;border-radius:10px;box-decoration-break:clone;-webkit-box-decoration-break:clone;display:inline-block;transform:rotate(-1deg)}
+.subhead{font-size:18px;color:var(--grey);font-weight:600;max-width:520px;margin:0 0 26px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--yellow);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:14px 22px;font-family:"Nunito",sans-serif;font-weight:900;font-size:16px;cursor:pointer;text-decoration:none;box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s;min-height:52px}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn.dark{background:var(--ink);color:#fff;box-shadow:4px 4px 0 var(--coral)}
+.btn.dark:active{box-shadow:1px 1px 0 var(--coral)}
+.hero-meta{display:flex;gap:18px;margin-top:22px;flex-wrap:wrap}
+.hero-meta div{font-weight:800;font-size:14px}
+.hero-meta strong{display:block;font-family:"Poppins",sans-serif;font-size:22px}
+.hero-visual{background:var(--yellow);border:2px solid var(--ink);border-radius:32px;padding:26px;position:relative;min-height:380px;display:flex;align-items:center;justify-content:center;box-shadow:8px 8px 0 var(--ink)}
+.hero-visual::before{content:"";position:absolute;inset:14px;border:2px dashed rgba(23,23,23,.25);border-radius:22px;pointer-events:none}
+.bob{animation:bob 4.5s ease-in-out infinite;width:min(420px,100%)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){.bob{animation:none}html{scroll-behavior:auto}}
+.stack{position:relative;height:320px}
+.card-stack{position:absolute;inset:0;background:#fff;border:2px solid var(--ink);border-radius:26px;padding:22px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.card-stack.back1{transform:rotate(-4deg) translate(10px,12px);background:var(--pale)}
+.card-stack.back2{transform:rotate(3deg) translate(-8px,6px);background:#fff}
+.card-stack.front{transform:rotate(0)}
+.stack-words{font-family:"Poppins",sans-serif;font-weight:900;font-size:clamp(28px,3.6vw,40px);line-height:1.15}
+.stack-words>span{display:block}
+.stack-words .dot{color:var(--coral);display:inline}
+.stack-sub{margin-top:14px;font-weight:700;color:var(--grey)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chip{font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;background:var(--pale);border:1.5px solid var(--ink);padding:6px 10px;border-radius:999px}
+/* Honest strip */
+.honest{padding:10px 0 6px}
+.honest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.honest-item{display:flex;align-items:center;gap:12px;border:2px solid var(--ink);border-radius:18px;padding:14px 16px;font-weight:900;background:#fff}
+.shape{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;background:var(--yellow);border:2px solid var(--ink)}
+.shape.circle{border-radius:50%}.shape.square{border-radius:10px}.shape.tri{border-radius:50%;background:var(--pale)}
+.honest-item small{display:block;font-weight:700;color:var(--grey)}
+/* Sections */
+section.block{padding:52px 0 8px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(30px,4vw,42px);font-weight:900}
+.sec-head p{color:var(--grey);font-weight:600;margin:6px 0 0;max-width:560px}
+.kicker{font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--coral);margin-bottom:8px}
+/* Collections */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tile{border:2px solid var(--ink);border-radius:28px;padding:26px;min-height:230px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .2s;position:relative;overflow:hidden}
+.tile:hover{transform:rotate(2deg) translateY(-6px)}
+.tile.y{background:var(--yellow)}.tile.p{background:var(--pale)}.tile.w{background:#fff}
+.tile .initial{font-family:"Poppins",sans-serif;font-size:72px;font-weight:900;line-height:1}
+.tile h3{font-size:26px;font-weight:900;margin:10px 0 6px}
+.tile p{margin:0;color:var(--grey);font-weight:600}
+.tile.w p,.tile.p p{color:var(--grey)}
+.tile .go{margin-top:18px;font-weight:900;font-size:14px}
+.tile .go::after{content:" →"}
+/* Carousel */
+.carousel-wrap{position:relative}
+.carousel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;scrollbar-width:none}
+.carousel::-webkit-scrollbar{display:none}
+.pcard{flex:0 0 300px;scroll-snap-align:start;background:#fff;border:2px solid var(--ink);border-radius:26px;overflow:hidden;display:flex;flex-direction:column}
+.pcard:nth-child(odd) .pvisual{background:var(--pale)}
+.pcard:nth-child(even) .pvisual{background:#fff}
+.pvisual{height:168px;display:flex;align-items:center;justify-content:center;border-bottom:2px solid var(--ink);position:relative;padding:18px;text-align:center}
+.pvisual .big{font-family:"Poppins",sans-serif;font-weight:900;font-size:28px;line-height:1.1}
+.pvisual .cat{position:absolute;top:12px;left:12px;font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;background:var(--yellow);border:1.5px solid var(--ink);padding:5px 9px;border-radius:999px}
+.pbody{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pbody h3{font-size:20px;font-weight:800}
+.pbody p{margin:0;color:var(--grey);font-weight:600;font-size:15px;flex:1}
+.price-row{display:flex;align-items:center;justify-content:space-between;margin-top:6px;padding-top:12px;border-top:2px solid transparent;position:relative}
+.price{font-family:"Poppins",sans-serif;font-size:24px;font-weight:900}
+.pcard{position:relative}
+.pcard::after{content:"";position:absolute;left:18px;right:18px;bottom:0;height:4px;background:var(--coral);border-radius:99px;transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.pcard:hover::after{transform:scaleX(1)}
+.pcard:hover{transform:translateY(-3px)}
+.pcard{transition:transform .2s}
+.view{font-weight:900;font-size:14px;text-decoration:none;border-bottom:3px solid var(--yellow)}
+.car-nav{display:flex;gap:10px;align-items:center}
+.arrow{width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:var(--yellow);font-size:20px;font-weight:900;cursor:pointer;box-shadow:3px 3px 0 var(--ink);display:grid;place-items:center}
+.arrow:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.dots{display:flex;gap:7px;margin-top:2px}
+.dotb{width:10px;height:10px;border-radius:50%;background:#ddd;border:1.5px solid var(--ink);padding:0;min-height:10px;cursor:pointer}
+.dotb.active{background:var(--ink)}
+/* Family band */
+.family{margin:54px 0 0;background:var(--ink);color:#fff;border-radius:32px;padding:38px;display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;border:2px solid var(--ink)}
+.family h2{font-size:clamp(28px,4vw,40px);font-weight:900;color:#fff}
+.family h2 em{font-style:normal;color:var(--yellow)}
+.family p{color:#E8E8E8;font-weight:600;margin:12px 0 0;max-width:520px}
+.family-card{background:#fff;color:var(--ink);border-radius:22px;padding:22px;border:2px solid #fff}
+.family-card strong{font-family:"Poppins",sans-serif;font-size:18px;display:block;margin-bottom:8px}
+.family-card ul{margin:0;padding-left:18px;font-weight:700;color:var(--grey)}
+/* Footer */
+footer{background:var(--ink);color:#fff;margin-top:54px;padding:34px 0 28px}
+.footer-inner{display:flex;flex-direction:column;gap:14px}
+footer .brand{color:#fff}
+footer .note{color:#D6D6D6}
+.foot-links{display:flex;gap:14px;flex-wrap:wrap}
+.foot-links a{font-weight:800;text-decoration:none;padding:8px 4px;min-height:36px;display:inline-flex;align-items:center}
+.foot-links a:hover{color:var(--yellow)}
+.copyright{font-size:13px;color:#aaa;font-weight:600}
+@media(max-width:860px){
+  .hero-grid,.family{grid-template-columns:1fr}
+  .tiles,.honest-grid{grid-template-columns:1fr}
+  .hero-visual{min-height:340px;padding:18px}
+  .stack{height:300px}
+  .pcard{flex-basis:82vw}
+  .header-inner{flex-direction:column;align-items:flex-start;gap:6px}
+  nav.main{width:100%;justify-content:flex-start}
+  nav.main a{padding:10px 10px;font-size:14px}
+  .brand{font-size:24px}
+  .family{padding:26px}
+}
+</style>
+</head>
+<body id="top">
+<div class="topstrip"><div class="wrap topstrip-inner"><span class="pill">DESIGN SAMPLE</span><p class="note">Design sample — not a live store. Products shown are FindsMart's real products with real prices, shown for design purposes only.</p></div></div>
+
+<header class="site"><div class="wrap header-inner">
+  <a class="brand" href="#top">Finds<i>Mart</i><span>.</span></a>
+  <nav class="main" aria-label="Main">
+    <a href="#top">Kitchen</a><a href="#cook">Cook</a><a href="#store">Store</a><a href="#clean">Clean</a>
+  </nav>
+</div></header>
+
+<main>
+  <section class="hero"><div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Friendly Bold · Kitchen Sample</span>
+      <h1>Kitchen Days,<br>Made <span class="marker">Brighter</span></h1>
+      <p class="subhead">Five real FindsMart kitchen pieces, with their real prices — a cheerful demo storefront.</p>
+      <a class="btn" href="#featured">See Featured Products <span aria-hidden="true">↓</span></a>
+      <div class="hero-meta">
+        <div><strong>5</strong>Real products</div>
+        <div><strong>3</strong>Collections</div>
+        <div><strong>$14.99+</strong>Real prices from</div>
+      </div>
+    </div>
+    <div class="hero-visual" aria-label="Cook, Store, Clean">
+      <div class="bob">
+        <div class="stack">
+          <div class="card-stack back1"></div>
+          <div class="card-stack back2"></div>
+          <div class="card-stack front">
+            <div class="stack-words"><span>Cook <span class="dot">•</span></span><span>Store <span class="dot">•</span></span><span>Clean</span></div>
+            <p class="stack-sub">One bright layout for the everyday kitchen — chopping, storing and tidying, all in one place.</p>
+            <div class="chips"><span class="chip">Cook</span><span class="chip">Store</span><span class="chip">Clean</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="honest"><div class="wrap honest-grid">
+    <div class="honest-item"><span class="shape circle">●</span><div>Real products<small>FindsMart kitchen pieces, named as they are.</small></div></div>
+    <div class="honest-item"><span class="shape square">■</span><div>Real prices<small>The prices shown are the products' real prices.</small></div></div>
+    <div class="honest-item"><span class="shape tri">▲</span><div>Demo storefront only<small>A design sample — not a live store.</small></div></div>
+  </div></section>
+
+  <section class="block" id="collections"><div class="wrap">
+    <div class="sec-head"><div><div class="kicker">Browse by job</div><h2>Top Collections</h2><p>Three simple groups, matched to the five products in this sample.</p></div></div>
+    <div class="tiles">
+      <article class="tile y" id="cook"><div><div class="initial">C</div><h3>Cook</h3><p>Choppers, kettles and liners for everyday meals and hot drinks.</p></div><a class="go" href="#featured" style="text-decoration:none">See cook products</a></article>
+      <article class="tile p" id="store"><div><div class="initial">S</div><h3>Store</h3><p>Stretch lids for covering bowls and containers around the kitchen.</p></div><a class="go" href="#featured" style="text-decoration:none">See store products</a></article>
+      <article class="tile w" id="clean"><div><div class="initial">C</div><h3>Clean</h3><p>A sink caddy for keeping sink essentials together in one place.</p></div><a class="go" href="#featured" style="text-decoration:none">See clean products</a></article>
+    </div>
+  </div></section>
+
+  <section class="block" id="featured"><div class="wrap">
+    <div class="sec-head">
+      <div><div class="kicker">FindsMart kitchen</div><h2>Featured Products</h2><p>All five products in this sample, with their real names, descriptions and prices.</p></div>
+      <div class="car-nav"><button class="arrow" id="prevBtn" aria-label="Previous products">←</button><button class="arrow" id="nextBtn" aria-label="Next products">→</button></div>
+    </div>
+    <div class="carousel-wrap">
+      <div class="carousel" id="carousel" aria-label="Featured products carousel">
+        <article class="pcard"><div class="pvisual"><span class="cat">Cook</span><span class="big">Veg<br>Chopper</span></div><div class="pbody"><h3>Veg Chopper</h3><p>A kitchen chopper for everyday food prep.</p><div class="price-row"><span class="price">$19.99</span><a class="view" href="#featured">View in sample</a></div></div></article>
+        <article class="pcard"><div class="pvisual"><span class="cat">Cook</span><span class="big">Electric<br>Kettle</span></div><div class="pbody"><h3>Electric Kettle</h3><p>An electric kettle for everyday hot drinks.</p><div class="price-row"><span class="price">$29.99</span><a class="view" href="#featured">View in sample</a></div></div></article>
+        <article class="pcard"><div class="pvisual"><span class="cat">Cook</span><span class="big">Air Fryer<br>Liners</span></div><div class="pbody"><h3>Air Fryer Liners</h3><p>Liners for use with an air fryer.</p><div class="price-row"><span class="price">$17.99</span><a class="view" href="#featured">View in sample</a></div></div></article>
+        <article class="pcard"><div class="pvisual"><span class="cat">Store</span><span class="big">Stretch<br>Lids</span></div><div class="pbody"><h3>Stretch Lids</h3><p>Stretch lids for covering bowls and containers.</p><div class="price-row"><span class="price">$14.99</span><a class="view" href="#featured">View in sample</a></div></div></article>
+        <article class="pcard"><div class="pvisual"><span class="cat">Clean</span><span class="big">Sink<br>Caddy</span></div><div class="pbody"><h3>Sink Caddy</h3><p>A caddy for keeping sink essentials in one place.</p><div class="price-row"><span class="price">$14.99</span><a class="view" href="#featured">View in sample</a></div></div></article>
+      </div>
+    </div>
+  </div></section>
+
+  <div class="wrap"><section class="family">
+    <div><h2>Made for Busy <em>Family Kitchens.</em></h2><p>This demo brings together five everyday FindsMart kitchen pieces in one bright, easy-to-browse layout — each one shown with its real name and real price.</p><p style="margin-top:18px"><a class="btn" href="#featured">Browse the five products</a></p></div>
+    <div class="family-card"><strong>In this sample</strong><ul><li>3 collections: Cook, Store, Clean</li><li>5 featured products</li><li>Prices from $14.99 to $29.99</li></ul></div>
+  </section></div>
+</main>
+
+<footer><div class="wrap footer-inner">
+  <a class="brand" href="#top" style="text-decoration:none">Finds<i style="background:var(--yellow);color:var(--ink);padding:0 6px;border-radius:8px">Mart</i><span style="color:var(--coral)">.</span></a>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><span class="pill light">DESIGN SAMPLE</span><p class="note">Design sample — not a live store. Products shown are FindsMart's real products with real prices, shown for design purposes only.</p></div>
+  <nav class="foot-links"><a href="#top">Kitchen</a><a href="#cook">Cook</a><a href="#store">Store</a><a href="#clean">Clean</a><a href="#featured">Featured Products</a></nav>
+  <p class="copyright">FindsMart — Friendly Bold design sample for portfolio presentation.</p>
+</div></footer>
+
+<script>
+(function(){
+  var carousel=document.getElementById('carousel');
+  var prev=document.getElementById('prevBtn');
+  var next=document.getElementById('nextBtn');
+  var cards=carousel.children;
+  var paused=false, timer=null;
+  function cardStep(){ if(!cards.length) return 316; var r=cards[0].getBoundingClientRect(); return r.width+16; }
+  function maxScroll(){ return carousel.scrollWidth - carousel.clientWidth; }
+  function go(dir){
+    var step=cardStep();
+    var target=carousel.scrollLeft + dir*step;
+    if(target>maxScroll()+10) target=0;
+    if(target< -10) target=maxScroll();
+    carousel.scrollTo({left:target,behavior:'smooth'});
+  }
+  prev.addEventListener('click',function(){ go(-1); restart(); });
+  next.addEventListener('click',function(){ go(1); restart(); });
+  function start(){ stop(); timer=setInterval(function(){ if(!paused && !document.hidden) go(1); },5000); }
+  function stop(){ if(timer) clearInterval(timer); timer=null; }
+  function restart(){ start(); }
+  carousel.addEventListener('mouseenter',function(){ paused=true; });
+  carousel.addEventListener('mouseleave',function(){ paused=false; });
+  carousel.addEventListener('touchstart',function(){ paused=true; },{passive:true});
+  carousel.addEventListener('touchend',function(){ setTimeout(function(){ paused=false; },1200); },{passive:true});
+  carousel.addEventListener('focusin',function(){ paused=true; });
+  carousel.addEventListener('focusout',function(){ paused=false; });
+  start();
+})();
+</script>
+</body>
+</html>

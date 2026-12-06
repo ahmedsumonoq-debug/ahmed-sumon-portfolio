@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>FindsMart — The Luxury Collection · Design Sample 07</title>
+<meta name="description" content="Design sample storefront. Quiet luxury, real prices — a small edit of FindsMart's higher-priced everyday pieces." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0B0B0B;
+  --panel:#161616;
+  --panel-2:#1a1a1a;
+  --gold:#C9A24B;
+  --gold-light:#E8D9B0;
+  --ivory:#F5F1E8;
+  --deep:#6B5B2E;
+  --ivory-dim:rgba(245,241,232,.68);
+  --ivory-faint:rgba(245,241,232,.48);
+  --line:rgba(107,91,46,.55);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--black);color:var(--ivory);font-family:"Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%}
+
+/* ---------- Top strip ---------- */
+.topstrip{
+  border-bottom:1px solid var(--deep);
+  background:#080808;
+  padding:14px 20px;
+  display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:center;text-align:center;
+}
+.pill{
+  display:inline-flex;align-items:center;min-height:28px;padding:5px 14px;
+  border:1px solid var(--gold);border-radius:999px;
+  font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-light);font-weight:600;white-space:nowrap;
+}
+.top-note{font-size:12.5px;line-height:1.6;color:var(--ivory-dim);max-width:760px;margin:0}
+
+/* ---------- Header ---------- */
+.site-header{padding:44px 20px 8px;text-align:center}
+.wordmark{
+  font-family:"Cormorant Garamond",serif;font-weight:500;
+  font-size:clamp(38px,6vw,56px);letter-spacing:.32em;text-transform:uppercase;
+  margin:0;padding-left:.32em;line-height:1;color:var(--ivory);
+}
+.wordmark span{color:var(--gold)}
+.header-rule{width:56px;height:1px;background:var(--gold);margin:20px auto 0;opacity:.9}
+.main-nav{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:10px;padding:0 12px}
+.main-nav a{
+  text-decoration:none;font-size:11px;letter-spacing:.25em;text-transform:uppercase;font-weight:500;color:var(--ivory-dim);
+  padding:14px 18px;min-height:44px;display:inline-flex;align-items:center;transition:color .4s ease;
+}
+.main-nav a:hover{color:var(--gold-light)}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;overflow:hidden;text-align:center;
+  padding:84px 22px 96px;
+  background:
+    linear-gradient(180deg,#0B0B0B 0%, #141310 52%, #0B0B0B 100%);
+  isolation:isolate;
+}
+.hero::before{
+  content:"";position:absolute;inset:-20%;
+  background:radial-gradient(ellipse 46% 38% at 50% 42%, rgba(201,162,75,.20), rgba(201,162,75,.05) 46%, transparent 70%);
+  animation:drift 14s ease-in-out infinite alternate;z-index:-1;
+}
+.hero::after{
+  content:"";position:absolute;left:50%;bottom:0;width:min(680px,86%);height:1px;transform:translateX(-50%);
+  background:linear-gradient(90deg,transparent,var(--deep),transparent);
+}
+@keyframes drift{
+  from{transform:translate3d(-3.5%,-1.5%,0) scale(1)}
+  to{transform:translate3d(3.5%,2%,0) scale(1.06)}
+}
+.eyebrow{
+  font-size:11px;letter-spacing:.38em;text-transform:uppercase;color:var(--gold);font-weight:600;margin:0 0 22px;padding-left:.38em;
+}
+.hero h1{
+  font-family:"Cormorant Garamond",serif;font-weight:400;
+  font-size:clamp(46px,8.5vw,84px);line-height:1.02;letter-spacing:.01em;margin:0 auto;max-width:820px;
+}
+.hero h1 em{font-style:italic;color:var(--gold-light)}
+.hero-sub{
+  margin:26px auto 0;max-width:560px;font-size:16px;line-height:1.75;font-weight:300;color:var(--ivory-dim);
+}
+.hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:38px}
+.btn{
+  position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;
+  min-height:52px;padding:14px 32px;text-decoration:none;
+  font-size:11px;letter-spacing:.25em;text-transform:uppercase;font-weight:600;
+  transition:transform .5s ease, box-shadow .5s ease, background .4s ease, color .4s ease;
+}
+.btn::after{
+  content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);
+  transform:skewX(-18deg);transition:left .9s ease;
+}
+.btn:hover::after{left:130%}
+.btn-gold{background:var(--gold);color:#0B0B0B;border:1px solid var(--gold)}
+.btn-gold:hover{box-shadow:0 10px 34px rgba(201,162,75,.28);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--gold-light);border:1px solid var(--deep)}
+.btn-outline:hover{border-color:var(--gold);box-shadow:0 10px 30px rgba(201,162,75,.14);transform:translateY(-2px)}
+
+/* ---------- Sections ---------- */
+.section{max-width:1180px;margin:0 auto;padding:78px 22px 10px}
+.section-head{text-align:center;margin-bottom:14px}
+.section-head .eyebrow{margin-bottom:14px}
+.section-head h2{
+  font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(34px,5vw,48px);margin:0;line-height:1.1;
+}
+.section-head p{color:var(--ivory-dim);font-weight:300;line-height:1.7;max-width:520px;margin:14px auto 0;font-size:15px}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);max-width:220px;margin:26px auto 0;transform-origin:center;transition:transform 1.4s cubic-bezier(.22,1,.36,1)}
+.rule.pre{transform:scaleX(0)}
+.rule.in{transform:scaleX(1)}
+.group-label{
+  display:flex;align-items:center;gap:18px;margin:52px 0 26px;
+}
+.group-label::before,.group-label::after{content:"";flex:1;height:1px;background:var(--line)}
+.group-label span{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold-light);font-weight:600;padding-left:.32em}
+
+/* reveal */
+.reveal{transition:opacity 1s ease,transform 1s cubic-bezier(.22,1,.36,1)}
+.reveal.pre{opacity:0;transform:translateY(22px)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- Product grid ---------- */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.grid-home{grid-template-columns:repeat(2,1fr);max-width:772px;margin:0 auto;width:100%}
+.card{
+  background:var(--panel);border:1px solid rgba(107,91,46,.45);
+  padding:18px 18px 24px;display:flex;flex-direction:column;
+  transition:transform .6s cubic-bezier(.22,1,.36,1), border-color .5s ease, box-shadow .6s ease;
+}
+.card:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 18px 44px rgba(0,0,0,.55),0 0 0 1px rgba(201,162,75,.18),0 12px 34px rgba(201,162,75,.08)}
+.tile{
+  aspect-ratio:4/3.4;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 30%, rgba(232,217,176,.14), transparent 60%),
+    linear-gradient(155deg,#2a2416 0%, #1c1a14 38%, #121212 72%, #0e0d0a 100%);
+  border:1px solid rgba(107,91,46,.35);
+  transition:filter .6s ease;
+}
+.card:hover .tile{filter:brightness(1.22)}
+.tile::before{content:"";position:absolute;inset:14px;border:1px solid rgba(201,162,75,.22);pointer-events:none}
+.tile::after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;border:1px solid rgba(201,162,75,.16)}
+.tile-mono{
+  font-family:"Cormorant Garamond",serif;font-size:64px;font-weight:400;color:var(--gold-light);line-height:1;
+  text-shadow:0 4px 30px rgba(201,162,75,.25);position:relative;z-index:1;
+}
+.tile-word{
+  position:absolute;bottom:18px;left:0;right:0;text-align:center;z-index:1;
+  font-size:9px;letter-spacing:.34em;text-transform:uppercase;color:rgba(232,217,176,.65);padding-left:.34em;
+}
+.card-body{padding:22px 6px 0;text-align:center;display:flex;flex-direction:column;align-items:center;flex:1}
+.card-cat{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin:0 0 10px;font-weight:600}
+.card h3{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:27px;line-height:1.15;margin:0}
+.card-desc{font-size:13.5px;line-height:1.7;color:var(--ivory-dim);font-weight:300;margin:12px 0 0;max-width:280px}
+.card-price{
+  margin-top:auto;padding-top:18px;font-family:"Cormorant Garamond",serif;font-size:24px;color:var(--gold-light);letter-spacing:.04em;
+}
+.card-price::before{content:"";display:block;width:28px;height:1px;background:var(--deep);margin:0 auto 12px}
+
+/* ---------- Spotlight ---------- */
+.spotlight{
+  margin-top:84px;background:var(--panel);border:1px solid rgba(107,91,46,.6);
+  display:grid;grid-template-columns:1.05fr 1fr;overflow:hidden;
+}
+.spot-tile{
+  min-height:380px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 36%, rgba(232,217,176,.20), transparent 62%),
+    linear-gradient(150deg,#332b18 0%, #201d15 42%, #131313 75%, #0c0b09 100%);
+}
+.spot-tile::before{content:"";position:absolute;inset:20px;border:1px solid rgba(201,162,75,.28)}
+.spot-tile::after{content:"";position:absolute;width:210px;height:210px;border-radius:50%;border:1px solid rgba(201,162,75,.18)}
+.spot-mono{font-family:"Cormorant Garamond",serif;font-size:118px;color:var(--gold-light);line-height:1;position:relative;z-index:1;text-shadow:0 6px 44px rgba(201,162,75,.3)}
+.spot-word{position:absolute;bottom:30px;left:0;right:0;text-align:center;font-size:10px;letter-spacing:.36em;text-transform:uppercase;color:rgba(232,217,176,.7);padding-left:.36em;z-index:1}
+.spot-body{padding:52px 46px;display:flex;flex-direction:column;justify-content:center}
+.spot-body .eyebrow{margin-bottom:16px;padding-left:0}
+.spot-body h3{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(34px,4vw,44px);line-height:1.08;margin:0}
+.spot-price{font-family:"Cormorant Garamond",serif;font-size:30px;color:var(--gold-light);margin:18px 0 0}
+.spot-desc{color:var(--ivory-dim);font-weight:300;line-height:1.8;font-size:15px;margin:16px 0 0;max-width:420px}
+.spot-note{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;line-height:1.65;color:var(--ivory-faint)}
+
+/* ---------- Editorial ---------- */
+.editorial{padding:96px 22px 90px;text-align:center;max-width:820px;margin:0 auto}
+.editorial blockquote{
+  margin:0;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;
+  font-size:clamp(30px,5vw,44px);line-height:1.25;color:var(--ivory);
+}
+.editorial blockquote::before{content:"—  ";color:var(--gold)}
+.editorial blockquote::after{content:"  —";color:var(--gold)}
+.editorial p{color:var(--ivory-dim);font-weight:300;line-height:1.8;font-size:15px;max-width:540px;margin:22px auto 0}
+.editorial .rule{margin-top:34px}
+
+/* ---------- Footer ---------- */
+footer{border-top:1px solid var(--deep);background:#080808;padding:54px 22px 46px;text-align:center}
+.foot-mark{font-family:"Cormorant Garamond",serif;font-size:30px;letter-spacing:.3em;text-transform:uppercase;padding-left:.3em;margin:0 0 20px}
+.foot-mark span{color:var(--gold)}
+.foot-note{font-size:12.5px;line-height:1.7;color:var(--ivory-dim);max-width:640px;margin:14px auto 0}
+.foot-demo{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ivory-faint);margin:22px 0 0}
+.foot-nav{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;margin-top:16px}
+.foot-nav a{text-decoration:none;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ivory-dim);padding:12px 14px;min-height:44px;display:inline-flex;align-items:center}
+.foot-nav a:hover{color:var(--gold-light)}
+
+@media (max-width:900px){
+  .grid,.grid-home{grid-template-columns:repeat(2,1fr);max-width:none}
+  .spotlight{grid-template-columns:1fr}
+  .spot-tile{min-height:300px}
+  .spot-body{padding:38px 28px 42px}
+}
+@media (max-width:560px){
+  .grid,.grid-home{grid-template-columns:1fr}
+  .hero{padding:64px 18px 76px}
+  .section{padding:60px 18px 6px}
+  .wordmark{letter-spacing:.22em;padding-left:.22em}
+  .main-nav a{padding:12px 12px}
+  .btn{width:100%;max-width:320px}
+  .hero-actions{flex-direction:column;align-items:center}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .hero::before{animation:none}
+  .reveal,.reveal.pre{opacity:1;transform:none;transition:none}
+  .rule,.rule.pre{transform:scaleX(1);transition:none}
+  .btn::after{display:none}
+  *{transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+
+<!-- (1) Top strip -->
+<div class="topstrip">
+  <span class="pill">Design Sample</span>
+  <p class="top-note">Design sample — not a live store. Products shown are FindsMart's real products with real prices, shown for design purposes only.</p>
+</div>
+
+<!-- (2) Header -->
+<header class="site-header">
+  <p class="wordmark">Finds<span>Mart</span></p>
+  <div class="header-rule" aria-hidden="true"></div>
+  <nav class="main-nav" aria-label="Collection">
+    <a href="#beauty">Beauty</a>
+    <a href="#home">Home</a>
+    <a href="#collection">Collection</a>
+  </nav>
+</header>
+
+<!-- (3) Hero -->
+<section class="hero">
+  <p class="eyebrow">The Luxury Collection</p>
+  <h1>Quiet Luxury, <em>Real Prices</em></h1>
+  <p class="hero-sub">A small edit of FindsMart's higher-priced everyday pieces, shown with their real prices.</p>
+  <div class="hero-actions">
+    <a class="btn btn-gold" href="#beauty">Shop Beauty</a>
+    <a class="btn btn-outline" href="#home">Shop Home</a>
+  </div>
+</section>
+
+<!-- (4) The Collection -->
+<main>
+<section class="section" id="collection">
+  <div class="section-head reveal">
+    <p class="eyebrow">Six Pieces</p>
+    <h2>The Collection</h2>
+    <p>Everyday pieces, presented plainly — the name, a short honest line, and the real price. Nothing more, nothing added.</p>
+    <div class="rule" aria-hidden="true"></div>
+  </div>
+
+  <div class="group-label reveal" id="beauty"><span>Beauty</span></div>
+  <div class="grid">
+    <article class="card reveal">
+      <div class="tile" aria-hidden="true"><span class="tile-mono">L</span><span class="tile-word">LED Face Mask</span></div>
+      <div class="card-body">
+        <p class="card-cat">Beauty</p>
+        <h3>LED Face Mask</h3>
+        <p class="card-desc">A face mask with LED lights, for a beauty routine at home.</p>
+        <p class="card-price">$64.99</p>
+      </div>
+    </article>
+
+    <article class="card reveal">
+      <div class="tile" aria-hidden="true"><span class="tile-mono">A</span><span class="tile-word">Auto Curling Iron</span></div>
+      <div class="card-body">
+        <p class="card-cat">Beauty</p>
+        <h3>Auto Curling Iron</h3>
+        <p class="card-desc">An automatic curling iron for styling hair at home.</p>
+        <p class="card-price">$34.99</p>
+      </div>
+    </article>
+
+    <article class="card reveal">
+      <div class="tile" aria-hidden="true"><span class="tile-mono">E</span><span class="tile-word">Eye Massager</span></div>
+      <div class="card-body">
+        <p class="card-cat">Beauty</p>
+        <h3>Eye Massager</h3>
+        <p class="card-desc">An eye massager for a relaxing routine.</p>
+        <p class="card-price">$29.99</p>
+      </div>
+    </article>
+
+    <article class="card reveal">
+      <div class="tile" aria-hidden="true"><span class="tile-mono">S</span><span class="tile-word">Scalp Massager</span></div>
+      <div class="card-body">
+        <p class="card-cat">Beauty</p>
+        <h3>Scalp Massager</h3>
+        <p class="card-desc">A scalp massager for a relaxing hair-care routine.</p>
+        <p class="card-price">$24.99</p>
+      </div>
+    </article>
+  </div>
+
+  <div class="group-label reveal" id="home"><span>Home</span></div>
+  <div class="grid grid-home">
+    <article class="card reveal">
+      <div class="tile" aria-hidden="true"><span class="tile-mono">✦</span><span class="tile-word">Star Projector</span></div>
+      <div class="card-body">
+        <p class="card-cat">Home</p>
+        <h3>Star Projector</h3>
+        <p class="card-desc">A home light for a soft, starry glow in a room.</p>
+        <p class="card-price">$29.99</p>
+      </div>
+    </article>
+
+    <article class="card reveal">
+      <div class="tile" aria-hidden="true"><span class="tile-mono">K</span><span class="tile-word">Electric Kettle</span></div>
+      <div class="card-body">
+        <p class="card-cat">Home</p>
+        <h3>Electric Kettle</h3>
+        <p class="card-desc">An electric kettle for everyday hot drinks.</p>
+        <p class="card-price">$29.99</p>
+      </div>
+    </article>
+  </div>
+
+  <!-- (5) Spotlight -->
+  <div class="spotlight reveal">
+    <div class="spot-tile" aria-hidden="true">
+      <span class="spot-mono">L</span>
+      <span class="spot-word">LED Face Mask</span>
+    </div>
+    <div class="spot-body">
+      <p class="eyebrow">Spotlight</p>
+      <h3>LED Face Mask</h3>
+      <p class="spot-price">$64.99</p>
+      <p class="spot-desc">A face mask with LED lights, for a beauty routine at home. It is the highest-priced piece in this small edit, shown here at its real FindsMart price.</p>
+      <p class="spot-note">Design sample — not a live store. Products shown are FindsMart's real products with real prices, shown for design purposes only.</p>
+    </div>
+  </div>
+</section>
+
+<!-- (6) Editorial band -->
+<section class="editorial reveal">
+  <blockquote>A small edit, chosen for quiet evenings.</blockquote>
+  <p>Six everyday pieces, given room to breathe — presented the way a luxury storefront would present them, at the prices they actually carry.</p>
+  <div class="rule" aria-hidden="true"></div>
+</section>
+</main>
+
+<!-- (7) Footer -->
+<footer>
+  <p class="foot-mark">Finds<span>Mart</span></p>
+  <span class="pill">Design Sample</span>
+  <p class="foot-note">Design sample — not a live store. Products shown are FindsMart's real products with real prices, shown for design purposes only.</p>
+  <nav class="foot-nav" aria-label="Footer">
+    <a href="#beauty">Beauty</a>
+    <a href="#home">Home</a>
+    <a href="#collection">Collection</a>
+  </nav>
+  <p class="foot-demo">Demo storefront — not a live store.</p>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var targets = Array.prototype.slice.call(document.querySelectorAll('.reveal, .rule'));
+  if(reduce || !('IntersectionObserver' in window)){
+    targets.forEach(function(el){ el.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.classList.remove('pre');
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  },{threshold:0.08, rootMargin:'0px 0px -4% 0px'});
+  var vh = window.innerHeight || 900;
+  targets.forEach(function(el){
+    var r = el.getBoundingClientRect();
+    // Only hide elements genuinely below the fold at load; everything
+    // already in view (including full-page captures) stays visible.
+    if(r.top > vh * 0.94){
+      el.classList.add('pre');
+      io.observe(el);
+    } else {
+      el.classList.add('in');
+    }
+  });
+  // Safety net: never leave content hidden — reveal everything shortly
+  // after load so static captures and fast scrollers always see the page.
+  setTimeout(function(){
+    targets.forEach(function(el){
+      el.classList.remove('pre'); el.classList.add('in');
+      io.unobserve(el);
+    });
+  }, 1400);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>FindsMart Kitchen — Premium Clean Sample</title>
+<meta name="description" content="Design sample storefront for FindsMart Kitchen. Real products, real prices." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAF7F2;
+  --forest:#1E4D3B;
+  --forest-dark:#163A2C;
+  --forest-deep:#122E23;
+  --sage:#DCE8DD;
+  --sage-soft:#EDF3ED;
+  --gold:#C9A96A;
+  --gold-soft:#F1E8D3;
+  --ink:#1A1A1A;
+  --muted:#6B7280;
+  --card:#FFFFFF;
+  --line:#E7E0D2;
+  --cream:#F6EFE3;
+  --radius:20px;
+  --radius-sm:16px;
+  --shadow:0 10px 30px rgba(30,77,59,.08);
+  --shadow-lift:0 18px 36px rgba(30,77,59,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;min-height:44px}
+img,svg{display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* TOP BAR */
+.topbar{background:var(--forest);color:#fff}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:9px 0;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color:#1A1A1A;font-size:11px;font-weight:800;letter-spacing:.14em;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.topbar-note{font-size:12.5px;line-height:1.45;color:#EAF2EC;max-width:760px}
+.topbar-note strong{color:#fff}
+
+/* HEADER */
+.header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid transparent;transition:box-shadow .25s ease,border-color .25s ease}
+.header.scrolled{box-shadow:0 8px 24px rgba(26,26,26,.08);border-bottom-color:var(--line)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 0}
+.wordmark{font-weight:800;font-size:22px;letter-spacing:-.03em;line-height:1;color:var(--ink)}
+.wordmark span{color:var(--forest)}
+.wordmark small{display:block;font-size:10px;letter-spacing:.18em;font-weight:700;color:var(--gold);text-transform:uppercase;margin-top:4px}
+.nav{display:flex;gap:6px;align-items:center}
+.nav a{font-size:14.5px;font-weight:600;padding:10px 14px;border-radius:999px;color:#2B2B2B;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover{background:var(--sage-soft);color:var(--forest)}
+.nav a.active{background:var(--forest);color:#fff}
+.header-actions{display:flex;gap:8px;align-items:center}
+.icon-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;position:relative;color:var(--ink);transition:.2s}
+.icon-btn:hover{border-color:var(--forest);color:var(--forest);transform:translateY(-1px)}
+.cart-count{position:absolute;top:-4px;right:-4px;background:var(--forest);color:#fff;font-size:11px;font-weight:800;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;border:2px solid #fff}
+.search-row{display:none;padding:0 0 14px}
+.search-row.open{display:block}
+.search-row input{width:100%;padding:13px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:15px;outline:none}
+.search-row input:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(30,77,59,.12)}
+
+/* HERO */
+.hero{padding:52px 0 28px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:stretch}
+.eyebrow{font-size:11.5px;letter-spacing:.16em;font-weight:800;color:var(--forest);text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--gold);display:inline-block;border-radius:2px}
+.hero h1{font-size:56px;line-height:.98;letter-spacing:-.045em;font-weight:800;margin:18px 0 18px;max-width:560px}
+.hero h1 em{font-family:"Fraunces",serif;font-style:italic;font-weight:600;letter-spacing:-.02em;color:var(--forest)}
+.hero p.lead{font-size:17.5px;line-height:1.65;color:#3F4540;max-width:520px;margin:0}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 24px;border-radius:999px;font-weight:700;font-size:15px;border:1.5px solid transparent;transition:.25s;min-height:52px}
+.btn-solid{background:var(--forest);color:#fff}
+.btn-solid:hover{background:var(--forest-dark);transform:translateY(-1px);box-shadow:0 10px 20px rgba(30,77,59,.22)}
+.btn-outline{background:transparent;color:var(--ink);border-color:#CFC8B8}
+.btn-outline:hover{border-color:var(--forest);color:var(--forest);background:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.chip{font-size:12.5px;font-weight:600;background:#fff;border:1px solid var(--line);padding:8px 12px;border-radius:999px;display:inline-flex;align-items:center;gap:7px;color:#333}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--gold);display:inline-block;flex:none}
+.chip:nth-child(1) i{background:var(--forest)}
+
+.hero-panel{position:relative;border-radius:28px;background:linear-gradient(145deg,#F8F1E2 0%,#EFEAD8 38%,var(--sage) 100%);overflow:hidden;min-height:420px;display:flex;align-items:flex-end;padding:32px;border:1px solid rgba(201,169,106,.35)}
+.hero-panel::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 85% 10%,rgba(255,255,255,.65),transparent 60%)}
+.leaf-stage{position:absolute;inset:0;pointer-events:none}
+.leaf{position:absolute;background:linear-gradient(160deg,#2E6B52,#1E4D3B);border-radius:100% 4px 100% 4px;opacity:.92;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.leaf::after{content:"";position:absolute;left:50%;top:8%;bottom:8%;width:1px;background:rgba(255,255,255,.35);transform:rotate(38deg);transform-origin:center}
+.leaf.l1{width:150px;height:150px;right:12%;top:10%;transform:rotate(18deg)}
+.leaf.l2{width:96px;height:96px;right:38%;top:22%;transform:rotate(-22deg);opacity:.75;background:linear-gradient(160deg,#7BA487,#4A7A61)}
+.leaf.l3{width:64px;height:64px;right:18%;top:52%;transform:rotate(48deg);opacity:.6;background:linear-gradient(160deg,#C9A96A,#A98F52)}
+.leaf.l4{width:44px;height:44px;right:52%;top:10%;transform:rotate(10deg);opacity:.5}
+@keyframes drift{0%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-10px) rotate(calc(var(--r,0deg) + 4deg))}100%{transform:translateY(0) rotate(var(--r,0deg))}}
+.leaf.l1{--r:18deg;animation:drift 7s ease-in-out infinite}
+.leaf.l2{--r:-22deg;animation:drift 8s ease-in-out infinite .6s}
+.leaf.l3{--r:48deg;animation:drift 9s ease-in-out infinite 1s}
+.leaf.l4{--r:10deg;animation:drift 6.5s ease-in-out infinite .3s}
+.hero-panel-card{position:relative;background:rgba(255,255,255,.88);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.9);border-radius:18px;padding:20px 22px;max-width:380px;box-shadow:0 12px 28px rgba(30,77,59,.12)}
+.hero-panel-card p{font-family:"Fraunces",serif;font-style:italic;font-size:26px;line-height:1.25;margin:0;color:var(--forest-deep)}
+.hero-panel-card small{display:block;margin-top:10px;font-family:"Plus Jakarta Sans",sans-serif;font-style:normal;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.hero-stats{display:flex;gap:18px;margin-top:22px;flex-wrap:wrap}
+.stat b{display:block;font-size:20px;letter-spacing:-.02em}
+.stat span{font-size:12.5px;color:var(--muted);font-weight:600}
+
+/* SECTIONS */
+.section{padding:42px 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px;flex-wrap:wrap}
+.section-head h2{font-size:32px;letter-spacing:-.03em;line-height:1.05;margin:8px 0 0;font-weight:800}
+.section-head p{color:var(--muted);max-width:520px;margin:0;font-size:15px}
+.filter-status{font-size:13.5px;font-weight:700;color:var(--forest);background:var(--sage-soft);border:1px solid var(--sage);padding:8px 12px;border-radius:999px}
+
+/* CATEGORIES */
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cat-card{text-align:left;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:14px;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;width:100%}
+.cat-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lift)}
+.cat-card.active{border-color:var(--forest);box-shadow:0 0 0 1px var(--forest),var(--shadow)}
+.cat-tile{height:110px;border-radius:14px;display:flex;align-items:flex-end;padding:14px;position:relative;overflow:hidden;margin-bottom:14px}
+.cat-tile span{font-family:"Fraunces",serif;font-style:italic;font-size:20px;color:var(--forest-deep);position:relative;z-index:1}
+.cat-tile::after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;right:-18px;top:-28px;background:rgba(255,255,255,.55)}
+.c1{background:linear-gradient(135deg,#EAF2EA,#DCE8DD)}
+.c2{background:linear-gradient(135deg,#F7EED6,#EFE3C2)}
+.c3{background:linear-gradient(135deg,#EFF3EE,#DDE8E0)}
+.c4{background:linear-gradient(135deg,#F6EFE3,#E9DFC8)}
+.cat-card h3{margin:0;font-size:17px;letter-spacing:-.02em}
+.cat-card p{margin:6px 0 0;color:var(--muted);font-size:13.5px;line-height:1.5}
+.cat-meta{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.cat-meta small{font-weight:700;color:var(--forest);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.arrow{width:32px;height:32px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;font-size:16px}
+
+/* PRODUCTS */
+.prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.prod-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .25s ease,box-shadow .25s ease;display:flex;flex-direction:column}
+.prod-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lift)}
+.prod-card.hidden{display:none}
+.prod-visual{height:190px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:20px;text-align:center}
+.prod-visual .pname{font-family:"Fraunces",serif;font-size:28px;line-height:1.1;color:var(--forest-deep);max-width:220px;position:relative;z-index:2}
+.prod-visual .psub{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:rgba(30,77,59,.65);margin-top:8px;position:relative;z-index:2}
+.prod-visual::before{content:"";position:absolute;width:210px;height:210px;border-radius:50%;background:rgba(255,255,255,.55);top:-70px;right:-50px}
+.prod-visual::after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;border:1px solid rgba(30,77,59,.12);bottom:-40px;left:-20px}
+.v1{background:linear-gradient(145deg,#EAF3EB,#DCE8DD)}
+.v2{background:linear-gradient(145deg,#F8F0DA,#EFE2BE)}
+.v3{background:linear-gradient(145deg,#EDF2ED,#D8E6DA)}
+.v4{background:linear-gradient(145deg,#F6EFE3,#EADFC6)}
+.v5{background:linear-gradient(145deg,#EAF2EA,#DCE8DD)}
+.prod-body{padding:18px 18px 20px;display:flex;flex-direction:column;flex:1}
+.prod-top{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.prod-body h3{margin:0;font-size:18px;letter-spacing:-.02em;line-height:1.2}
+.price{font-weight:800;font-size:18px;color:var(--forest);white-space:nowrap}
+.prod-body p{color:var(--muted);font-size:14.5px;line-height:1.6;margin:8px 0 0;flex:1}
+.prod-foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px}
+.cat-tag{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--forest);background:var(--sage-soft);padding:6px 9px;border-radius:999px}
+.view-btn{background:var(--ink);color:#fff;border:none;padding:11px 18px;border-radius:999px;font-weight:700;font-size:14px;transition:.2s}
+.view-btn:hover{background:var(--forest)}
+.empty-msg{display:none;background:#fff;border:1px dashed #CFC8B8;border-radius:16px;padding:28px;text-align:center;color:var(--muted)}
+.empty-msg.show{display:block}
+
+/* WHY */
+.why{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.why-card{padding:24px;border-radius:var(--radius);background:var(--bg);border:1px solid var(--line)}
+.why-num{width:40px;height:40px;border-radius:12px;background:var(--forest);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:14px}
+.why-card h3{margin:0;font-size:18px;letter-spacing:-.02em}
+.why-card p{margin:8px 0 0;color:var(--muted);font-size:14.5px;line-height:1.6}
+
+/* FOOTER */
+footer{background:var(--forest-deep);color:#DCE8DD;margin-top:10px}
+.footer-inner{padding:36px 0 28px;display:grid;grid-template-columns:1.2fr .8fr;gap:28px}
+footer .wordmark{color:#fff}
+footer .wordmark span{color:var(--gold)}
+footer p{font-size:14px;line-height:1.65;color:#C7D8CC;max-width:520px}
+.footer-links{display:flex;flex-direction:column;gap:8px}
+.footer-links a{padding:6px 0;font-size:14.5px;font-weight:600;color:#EAF2EC;min-height:36px;display:inline-flex;align-items:center}
+.footer-links a:hover{color:var(--gold)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.14);padding:16px 0 22px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12.5px;color:#A9BFAE}
+
+/* MODAL */
+.overlay{position:fixed;inset:0;background:rgba(18,46,35,.55);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:18px;z-index:80}
+.overlay.open{display:flex}
+.modal{background:#fff;border-radius:24px;max-width:520px;width:100%;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.25);animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.modal-visual{height:180px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}
+.modal-visual .pname{font-family:"Fraunces",serif;font-size:32px;color:var(--forest-deep)}
+.modal-body{padding:22px 24px 26px}
+.modal-body h3{margin:0;font-size:24px;letter-spacing:-.03em}
+.modal-price{font-size:20px;font-weight:800;color:var(--forest);margin-top:6px}
+.modal-body p{color:var(--muted);line-height:1.65}
+.modal-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.close-btn{background:var(--forest);color:#fff;border:none;padding:12px 20px;border-radius:999px;font-weight:700}
+.ghost-btn{background:#fff;border:1px solid var(--line);padding:12px 18px;border-radius:999px;font-weight:700}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:90;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero h1{font-size:42px}
+  .hero-panel{min-height:320px}
+  .cat-grid{grid-template-columns:1fr 1fr}
+  .prod-grid{grid-template-columns:1fr 1fr}
+  .why-grid{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr}
+  .nav{display:none}
+  .topbar-note{font-size:12px}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .hero{padding:32px 0 10px}
+  .hero h1{font-size:36px}
+  .cat-grid,.prod-grid{grid-template-columns:1fr}
+  .section-head h2{font-size:26px}
+  .header-inner{padding:12px 0}
+  .wordmark{font-size:19px}
+  .hero-actions .btn{flex:1}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="wrap topbar-inner">
+    <span class="pill">● DESIGN SAMPLE</span>
+    <div class="topbar-note"><strong>Design sample — demo storefront, not a live store.</strong> Products shown are FindsMart's real products with their real prices.</div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="header" id="siteHeader">
+  <div class="wrap">
+    <div class="header-inner">
+      <a href="#top" class="wordmark">FindsMart <span>Kitchen</span><small>Premium Clean · Sample 01</small></a>
+      <nav class="nav" aria-label="Main">
+        <a href="#top" data-nav="home" class="active">Home</a>
+        <a href="#products" data-nav="kitchen">Kitchen</a>
+        <a href="#products" data-nav="garden">Garden</a>
+        <a href="#products" data-nav="all">All Products</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="searchBtn" aria-label="Search products">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        </button>
+        <button class="icon-btn" id="cartBtn" aria-label="Cart, 0 items">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7L5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/></svg>
+          <span class="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+    <div class="search-row" id="searchRow">
+      <input type="search" id="searchInput" placeholder="Search the five kitchen products…" aria-label="Search products">
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Kitchen &amp; Garden Collection</div>
+        <h1>Everyday kitchen tools, <em>made simple.</em></h1>
+        <p class="lead">Five real FindsMart kitchen essentials, each with its honest price. A clean, calm storefront sample — nothing on sale, nothing exaggerated.</p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#products" id="browseBtn">Browse the Kitchen</a>
+          <a class="btn btn-outline" href="#products" id="allBtn">See All Products</a>
+        </div>
+        <div class="chips">
+          <span class="chip"><i></i>Real products, real prices</span>
+          <span class="chip"><i></i>Demo storefront — no checkout</span>
+          <span class="chip"><i></i>Prices in USD</span>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>5</b><span>Products in this sample</span></div>
+          <div class="stat"><b>4</b><span>Simple categories</span></div>
+          <div class="stat"><b>$14.99+</b><span>Starting price</span></div>
+        </div>
+      </div>
+      <div class="hero-panel" aria-label="Decorative panel">
+        <div class="leaf-stage" aria-hidden="true">
+          <div class="leaf l1"></div><div class="leaf l2"></div><div class="leaf l3"></div><div class="leaf l4"></div>
+        </div>
+        <div class="hero-panel-card">
+          <p>“Fresh tools for everyday cooking”</p>
+          <small>Calm · Clean · Uncluttered</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="section" id="categories" style="padding-top:18px">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Browse</div>
+          <h2>Shop by Category</h2>
+        </div>
+        <p>Tap a category to filter the products below. Tap it again — or choose All Products — to see everything.</p>
+      </div>
+      <div class="cat-grid">
+        <button class="cat-card" data-filter="prep">
+          <div class="cat-tile c1"><span>Prep, neatly.</span></div>
+          <h3>Kitchen Prep</h3>
+          <p>Chopping and getting ingredients ready, without the mess.</p>
+          <div class="cat-meta"><small>1 product</small><span class="arrow">→</span></div>
+        </button>
+        <button class="cat-card" data-filter="cooking">
+          <div class="cat-tile c2"><span>Cook, calmly.</span></div>
+          <h3>Cooking</h3>
+          <p>Everyday helpers for the stove, air fryer and kettle.</p>
+          <div class="cat-meta"><small>2 products</small><span class="arrow">→</span></div>
+        </button>
+        <button class="cat-card" data-filter="storage">
+          <div class="cat-tile c3"><span>Store, simply.</span></div>
+          <h3>Storage</h3>
+          <p>Cover, keep and organise what is already in your kitchen.</p>
+          <div class="cat-meta"><small>1 product</small><span class="arrow">→</span></div>
+        </button>
+        <button class="cat-card" data-filter="garden">
+          <div class="cat-tile c4"><span>Home, tidy.</span></div>
+          <h3>Garden &amp; Home</h3>
+          <p>Small, useful pieces for the sink and around the home.</p>
+          <div class="cat-meta"><small>1 product</small><span class="arrow">→</span></div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="section" id="products" style="padding-top:8px">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Featured</div>
+          <h2>Featured Kitchen Products</h2>
+        </div>
+        <span class="filter-status" id="filterStatus">Showing all 5 products</span>
+      </div>
+
+      <div class="prod-grid" id="prodGrid">
+        <article class="prod-card" data-cat="prep" data-name="veg chopper">
+          <div class="prod-visual v1"><div><div class="pname">Veg Chopper</div><div class="psub">Kitchen Prep</div></div></div>
+          <div class="prod-body">
+            <div class="prod-top"><h3>Veg Chopper</h3><span class="price">$19.99</span></div>
+            <p>A compact chopper for everyday vegetable prep.</p>
+            <div class="prod-foot"><span class="cat-tag">Kitchen Prep</span><button class="view-btn" data-view="0">View</button></div>
+          </div>
+        </article>
+
+        <article class="prod-card" data-cat="cooking" data-name="air fryer liners">
+          <div class="prod-visual v2"><div><div class="pname">Air Fryer Liners</div><div class="psub">Cooking</div></div></div>
+          <div class="prod-body">
+            <div class="prod-top"><h3>Air Fryer Liners</h3><span class="price">$17.99</span></div>
+            <p>Disposable liners that keep your air fryer basket cleaner.</p>
+            <div class="prod-foot"><span class="cat-tag">Cooking</span><button class="view-btn" data-view="1">View</button></div>
+          </div>
+        </article>
+
+        <article class="prod-card" data-cat="cooking" data-name="electric kettle">
+          <div class="prod-visual v3"><div><div class="pname">Electric Kettle</div><div class="psub">Cooking</div></div></div>
+          <div class="prod-body">
+            <div class="prod-top"><h3>Electric Kettle</h3><span class="price">$29.99</span></div>
+            <p>A simple electric kettle for hot water, tea and coffee.</p>
+            <div class="prod-foot"><span class="cat-tag">Cooking</span><button class="view-btn" data-view="2">View</button></div>
+          </div>
+        </article>
+
+        <article class="prod-card" data-cat="storage" data-name="stretch lids">
+          <div class="prod-visual v4"><div><div class="pname">Stretch Lids</div><div class="psub">Storage</div></div></div>
+          <div class="prod-body">
+            <div class="prod-top"><h3>Stretch Lids</h3><span class="price">$14.99</span></div>
+            <p>Reusable stretch lids to cover bowls and containers.</p>
+            <div class="prod-foot"><span class="cat-tag">Storage</span><button class="view-btn" data-view="3">View</button></div>
+          </div>
+        </article>
+
+        <article class="prod-card" data-cat="garden" data-name="sink caddy">
+          <div class="prod-visual v5"><div><div class="pname">Sink Caddy</div><div class="psub">Garden &amp; Home</div></div></div>
+          <div class="prod-body">
+            <div class="prod-top"><h3>Sink Caddy</h3><span class="price">$14.99</span></div>
+            <p>A small caddy to keep sponges and brushes by the sink.</p>
+            <div class="prod-foot"><span class="cat-tag">Garden &amp; Home</span><button class="view-btn" data-view="4">View</button></div>
+          </div>
+        </article>
+      </div>
+      <div class="empty-msg" id="emptyMsg">No products match that search. <button class="ghost-btn" id="clearSearch" style="margin-left:8px;padding:8px 14px">Clear search</button></div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="why section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">About this sample</div>
+          <h2>Why this sample</h2>
+        </div>
+      </div>
+      <div class="why-grid">
+        <div class="why-card"><div class="why-num">01</div><h3>Honest prices</h3><p>Every price shown is the product's real FindsMart price. No discounts, no crossed-out prices, no pressure tactics.</p></div>
+        <div class="why-card"><div class="why-num">02</div><h3>Real FindsMart products</h3><p>All five items are real products from the FindsMart range, presented plainly with short, honest descriptions.</p></div>
+        <div class="why-card"><div class="why-num">03</div><h3>Clean, fast design</h3><p>A light, uncluttered layout with soft sage and forest green, built to load fast and read easily on any phone.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <div>
+        <div class="wordmark">FindsMart <span>Kitchen</span></div>
+        <p>Design sample — demo storefront, not a live store. Products shown are FindsMart's real products with their real prices.</p>
+        <p style="margin-top:10px">Built as a design sample for Ahmed Sumon's portfolio.</p>
+      </div>
+      <div>
+        <div style="font-size:11px;letter-spacing:.14em;font-weight:800;text-transform:uppercase;color:var(--gold);margin-bottom:10px">Explore this sample</div>
+        <div class="footer-links">
+          <a href="#top">Home</a>
+          <a href="#categories">Shop by Category</a>
+          <a href="#products">Featured Kitchen Products</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Template Sample 01 — Premium Clean</span>
+      <span>Prices in USD · Demo only — no checkout</span>
+    </div>
+  </div>
+</footer>
+
+<!-- DETAIL OVERLAY -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="modal-visual" id="modalVisual"><div class="pname" id="modalVisualName"></div></div>
+    <div class="modal-body">
+      <span class="cat-tag" id="modalCat"></span>
+      <h3 id="modalTitle" style="margin-top:12px"></h3>
+      <div class="modal-price" id="modalPrice"></div>
+      <p id="modalDesc"></p>
+      <p style="font-size:13px;background:var(--sage-soft);border:1px solid var(--sage);border-radius:12px;padding:10px 12px;color:var(--forest)">This is a design sample. There is no checkout here — the price and description are shown exactly as listed for FindsMart.</p>
+      <div class="modal-actions">
+        <button class="close-btn" id="modalClose">Close</button>
+        <button class="ghost-btn" id="modalAll">See all products</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Demo storefront — cart is decorative, no checkout.</div>
+
+<script>
+(function(){
+  var products=[
+    {name:"Veg Chopper",price:"$19.99",desc:"A compact chopper for everyday vegetable prep.",cat:"Kitchen Prep",cls:"v1"},
+    {name:"Air Fryer Liners",price:"$17.99",desc:"Disposable liners that keep your air fryer basket cleaner.",cat:"Cooking",cls:"v2"},
+    {name:"Electric Kettle",price:"$29.99",desc:"A simple electric kettle for hot water, tea and coffee.",cat:"Cooking",cls:"v3"},
+    {name:"Stretch Lids",price:"$14.99",desc:"Reusable stretch lids to cover bowls and containers.",cat:"Storage",cls:"v4"},
+    {name:"Sink Caddy",price:"$14.99",desc:"A small caddy to keep sponges and brushes by the sink.",cat:"Garden & Home",cls:"v5"}
+  ];
+  var cards=Array.prototype.slice.call(document.querySelectorAll('.prod-card'));
+  var catCards=Array.prototype.slice.call(document.querySelectorAll('.cat-card'));
+  var statusEl=document.getElementById('filterStatus');
+  var emptyMsg=document.getElementById('emptyMsg');
+  var currentFilter='all';
+  var searchTerm='';
+
+  var labels={all:'All Products',prep:'Kitchen Prep',cooking:'Cooking',storage:'Storage',garden:'Garden & Home',kitchen:'Kitchen',search:'Search results'};
+
+  function applyFilter(){
+    var visible=0;
+    cards.forEach(function(c){
+      var matchCat = currentFilter==='all' || c.getAttribute('data-cat')===currentFilter || (currentFilter==='kitchen' && (c.getAttribute('data-cat')==='prep'||c.getAttribute('data-cat')==='cooking'));
+      var matchSearch = !searchTerm || c.getAttribute('data-name').indexOf(searchTerm)!==-1;
+      var show = matchCat && matchSearch;
+      c.classList.toggle('hidden',!show);
+      if(show) visible++;
+    });
+    emptyMsg.classList.toggle('show',visible===0);
+    if(searchTerm){
+      statusEl.textContent='Showing '+visible+' of 5 products for “'+searchTerm+'”';
+    } else if(currentFilter==='all'){
+      statusEl.textContent='Showing all 5 products';
+    } else {
+      statusEl.textContent='Showing '+visible+' product'+(visible===1?'':'s')+' in '+ (labels[currentFilter]||currentFilter);
+    }
+    catCards.forEach(function(cc){
+      cc.classList.toggle('active', cc.getAttribute('data-filter')===currentFilter);
+    });
+    document.querySelectorAll('[data-nav]').forEach(function(a){
+      var v=a.getAttribute('data-nav');
+      var isActive = (v==='home' && currentFilter==='all') || (v==='kitchen' && currentFilter==='kitchen') || (v==='garden' && currentFilter==='garden');
+      a.classList.toggle('active', isActive);
+    });
+  }
+
+  catCards.forEach(function(cc){
+    cc.addEventListener('click',function(){
+      var f=cc.getAttribute('data-filter');
+      currentFilter = (currentFilter===f)?'all':f;
+      applyFilter();
+      document.getElementById('products').scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  });
+
+  document.querySelectorAll('[data-nav]').forEach(function(a){
+    a.addEventListener('click',function(){
+      var v=a.getAttribute('data-nav');
+      if(v==='all'||v==='home') currentFilter='all';
+      else if(v==='kitchen') currentFilter='kitchen';
+      else if(v==='garden') currentFilter='garden';
+      applyFilter();
+    });
+  });
+  document.getElementById('allBtn').addEventListener('click',function(){currentFilter='all';applyFilter();});
+  document.getElementById('browseBtn').addEventListener('click',function(){currentFilter='kitchen';applyFilter();});
+
+  // Search
+  var searchRow=document.getElementById('searchRow');
+  var searchInput=document.getElementById('searchInput');
+  document.getElementById('searchBtn').addEventListener('click',function(){
+    searchRow.classList.toggle('open');
+    if(searchRow.classList.contains('open')) searchInput.focus();
+  });
+  searchInput.addEventListener('input',function(){
+    searchTerm=searchInput.value.trim().toLowerCase();
+    applyFilter();
+  });
+  document.getElementById('clearSearch').addEventListener('click',function(){
+    searchInput.value='';searchTerm='';applyFilter();
+  });
+
+  // Cart toast
+  var toast=document.getElementById('toast'); var toastTimer;
+  document.getElementById('cartBtn').addEventListener('click',function(){
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show')},2600);
+  });
+
+  // Header shadow
+  var header=document.getElementById('siteHeader');
+  function onScroll(){ header.classList.toggle('scrolled', window.scrollY>8); }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  // Modal
+  var overlay=document.getElementById('overlay');
+  function openModal(i){
+    var p=products[i];
+    document.getElementById('modalTitle').textContent=p.name;
+    document.getElementById('modalPrice').textContent=p.price+' · USD';
+    document.getElementById('modalDesc').textContent=p.desc;
+    document.getElementById('modalCat').textContent=p.cat;
+    document.getElementById('modalVisualName').textContent=p.name;
+    var mv=document.getElementById('modalVisual');
+    mv.className='modal-visual '+p.cls;
+    overlay.classList.add('open');
+    document.body.style.overflow='hidden';
+    document.getElementById('modalClose').focus();
+  }
+  function closeModal(){ overlay.classList.remove('open'); document.body.style.overflow=''; }
+  document.querySelectorAll('[data-view]').forEach(function(b){
+    b.addEventListener('click',function(){ openModal(parseInt(b.getAttribute('data-view'),10)); });
+  });
+  document.getElementById('modalClose').addEventListener('click',closeModal);
+  document.getElementById('modalAll').addEventListener('click',function(){ closeModal(); currentFilter='all'; searchTerm=''; searchInput.value=''; applyFilter(); document.getElementById('products').scrollIntoView({behavior:'smooth'}); });
+  overlay.addEventListener('click',function(e){ if(e.target===overlay) closeModal(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeModal(); });
+
+  applyFilter();
+})();
+</script>
+</body>
+</html>

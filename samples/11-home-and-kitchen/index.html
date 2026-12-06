@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Template Sample 11 — Home &amp; Kitchen · FindsMart Design Sample</title>
+    <meta name="description" content="A premium design sample storefront for home and kitchen, showing FindsMart's real products with real prices." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --green:#14532D;
+        --green-dark:#0E3D21;
+        --cream:#F5F0E6;
+        --sage:#DCE8D8;
+        --ink:#222222;
+        --leaf:#5B8C6A;
+        --white:#FFFFFF;
+        --ink-soft:#4A4A44;
+        --shadow-sm:0 2px 10px rgba(20,83,45,.08);
+        --shadow-md:0 14px 34px rgba(20,83,45,.14);
+        --radius:16px;
+      }
+      *{ box-sizing:border-box; }
+      html{ scroll-behavior:smooth; }
+      body{
+        margin:0;
+        font-family:"Inter",system-ui,-apple-system,sans-serif;
+        font-size:16px;
+        line-height:1.6;
+        color:var(--ink);
+        background:var(--cream);
+      }
+      h1,h2,h3{ font-family:"Poppins","Inter",sans-serif; color:var(--ink); margin:0; line-height:1.15; }
+      p{ margin:0; }
+      a{ color:var(--green); }
+      button{ font-family:inherit; cursor:pointer; }
+      .wrap{ max-width:1180px; margin:0 auto; padding:0 24px; }
+
+      /* ---------- Top sample bar ---------- */
+      .sample-bar{
+        background:var(--green-dark);
+        color:#EAF3EA;
+        text-align:center;
+        font-size:12px;
+        font-weight:600;
+        letter-spacing:2px;
+        text-transform:uppercase;
+        padding:9px 16px;
+      }
+
+      /* ---------- Sticky nav ---------- */
+      .nav{
+        position:sticky; top:0; z-index:50;
+        background:var(--green);
+        transition:box-shadow .25s ease;
+      }
+      .nav.scrolled{ box-shadow:0 6px 20px rgba(14,61,33,.35); }
+      .nav-inner{
+        display:flex; align-items:center; justify-content:space-between;
+        gap:20px; min-height:64px;
+      }
+      .wordmark{
+        font-family:"Poppins",sans-serif; font-weight:700; font-size:22px;
+        color:#fff; letter-spacing:.3px; white-space:nowrap;
+      }
+      .wordmark span{ color:var(--sage); }
+      .nav-links{ display:flex; gap:6px; }
+      .nav-links a{
+        color:#EAF3EA; text-decoration:none; font-weight:500; font-size:15px;
+        padding:10px 14px; border-radius:10px; min-height:40px;
+        display:inline-flex; align-items:center;
+        transition:background .2s ease,color .2s ease;
+      }
+      .nav-links a:hover{ background:rgba(255,255,255,.14); color:#fff; }
+      .btn{
+        display:inline-flex; align-items:center; justify-content:center;
+        background:var(--green); color:#fff; border:none;
+        font-weight:600; font-size:15px;
+        padding:12px 26px; border-radius:12px; min-height:48px;
+        text-decoration:none;
+        transition:background .2s ease, transform .2s ease, box-shadow .2s ease;
+        box-shadow:0 6px 16px rgba(20,83,45,.22);
+      }
+      .btn:hover{ background:var(--green-dark); }
+      .btn:active{ transform:translateY(1px); }
+      .btn-nav{
+        background:#fff; color:var(--green); box-shadow:none;
+        padding:9px 20px; min-height:42px; border-radius:10px;
+      }
+      .btn-nav:hover{ background:var(--sage); color:var(--green-dark); }
+
+      /* ---------- Hero ---------- */
+      .hero{ padding:72px 0 56px; overflow:hidden; }
+      .hero-grid{
+        display:grid; grid-template-columns:1.05fr 1fr; gap:48px; align-items:center;
+      }
+      .hero-copy{ animation:heroIn .8s ease both; }
+      .eyebrow{
+        color:var(--leaf); font-size:12px; font-weight:600;
+        letter-spacing:2px; text-transform:uppercase; margin-bottom:18px;
+        display:flex; align-items:center; gap:10px;
+      }
+      .eyebrow::before{ content:""; width:34px; height:2px; background:var(--leaf); border-radius:2px; }
+      .hero h1{ font-size:52px; font-weight:700; letter-spacing:-.5px; margin-bottom:20px; }
+      .hero h1 .accent{ color:var(--green); }
+      .hero-sub{ font-size:17px; color:var(--ink-soft); max-width:480px; margin-bottom:30px; }
+      @keyframes heroIn{
+        from{ opacity:0; transform:translateY(18px); }
+        to{ opacity:1; transform:translateY(0); }
+      }
+      .hero-panel{
+        position:relative;
+        background:linear-gradient(140deg,#EAF1E4 0%,var(--sage) 55%,#C9DCC4 100%);
+        border-radius:24px;
+        min-height:380px;
+        display:flex; align-items:center; justify-content:center;
+        box-shadow:var(--shadow-md);
+        overflow:hidden;
+        animation:heroIn .8s ease .15s both;
+      }
+      .hero-panel-label{
+        position:relative; z-index:3; text-align:center;
+        font-family:"Poppins",sans-serif;
+      }
+      .hero-panel-label .big{
+        display:block; font-size:40px; font-weight:700; color:var(--green-dark);
+        letter-spacing:-.5px;
+      }
+      .hero-panel-label .small{
+        display:block; margin-top:8px; font-size:13px; font-weight:600;
+        letter-spacing:3px; text-transform:uppercase; color:var(--leaf);
+      }
+      /* CSS shapes inside the hero panel */
+      .shape{ position:absolute; z-index:1; }
+      .shape-house{
+        width:120px; height:96px; left:9%; bottom:14%;
+        background:rgba(255,255,255,.55); border-radius:10px;
+        animation:floaty 7s ease-in-out infinite;
+      }
+      .shape-house::before{
+        content:""; position:absolute; left:50%; top:-38px; transform:translateX(-50%);
+        border-left:72px solid transparent; border-right:72px solid transparent;
+        border-bottom:40px solid rgba(20,83,45,.35);
+      }
+      .shape-house::after{
+        content:""; position:absolute; left:50%; bottom:0; transform:translateX(-50%);
+        width:34px; height:52px; background:rgba(20,83,45,.4);
+        border-radius:8px 8px 0 0;
+      }
+      .shape-pot{
+        width:104px; height:70px; right:10%; top:16%;
+        background:rgba(91,140,106,.5); border-radius:12px 12px 26px 26px;
+        animation:floaty 8s ease-in-out .8s infinite;
+      }
+      .shape-pot::before{
+        content:""; position:absolute; left:8px; right:8px; top:-12px; height:14px;
+        background:rgba(20,83,45,.45); border-radius:8px;
+      }
+      .shape-pot::after{
+        content:""; position:absolute; left:50%; top:-30px; transform:translateX(-50%);
+        width:12px; height:12px; border-radius:50%;
+        background:rgba(20,83,45,.45);
+      }
+      .shape-mug{
+        width:56px; height:48px; right:16%; bottom:16%;
+        background:rgba(255,255,255,.65); border-radius:8px 8px 14px 14px;
+        animation:floaty 6.5s ease-in-out .4s infinite;
+      }
+      .shape-mug::after{
+        content:""; position:absolute; right:-20px; top:10px;
+        width:22px; height:24px; border:6px solid rgba(255,255,255,.65);
+        border-left:none; border-radius:0 12px 12px 0;
+      }
+      .shape-dot{
+        width:22px; height:22px; border-radius:50%;
+        background:rgba(20,83,45,.28);
+      }
+      .shape-dot.d1{ left:16%; top:14%; animation:floaty 9s ease-in-out infinite; }
+      .shape-dot.d2{ right:34%; bottom:9%; width:14px; height:14px; animation:floaty 7.5s ease-in-out 1.2s infinite; }
+      .shape-leaf{
+        width:52px; height:52px; left:38%; top:10%;
+        background:rgba(91,140,106,.45);
+        border-radius:0 60% 0 60%;
+        animation:floaty 10s ease-in-out .6s infinite;
+      }
+      @keyframes floaty{
+        0%,100%{ transform:translateY(0); }
+        50%{ transform:translateY(-12px); }
+      }
+
+      /* ---------- Honest icon row ---------- */
+      .honest-row{ padding:8px 0 8px; }
+      .honest-grid{
+        display:grid; grid-template-columns:repeat(3,1fr); gap:20px;
+      }
+      .honest-item{
+        display:flex; align-items:center; gap:14px;
+        background:var(--white); border-radius:var(--radius);
+        padding:20px 22px; box-shadow:var(--shadow-sm);
+      }
+      .honest-icon{
+        flex:0 0 auto; width:46px; height:46px; border-radius:12px;
+        background:var(--sage); display:flex; align-items:center; justify-content:center;
+      }
+      .honest-icon svg{ width:24px; height:24px; stroke:var(--green); }
+      .honest-item strong{ display:block; font-family:"Poppins",sans-serif; font-size:16px; font-weight:600; }
+      .honest-item span{ font-size:13.5px; color:var(--ink-soft); }
+
+      /* ---------- Sections ---------- */
+      section{ padding:56px 0 8px; scroll-margin-top:76px; }
+      .section-head{ margin-bottom:26px; }
+      .section-head h2{ font-size:30px; font-weight:700; letter-spacing:-.3px; }
+      .section-head p{ color:var(--ink-soft); margin-top:8px; max-width:560px; }
+
+      /* ---------- Category chips ---------- */
+      .chips{ display:flex; flex-wrap:wrap; gap:12px; }
+      .chip{
+        display:inline-flex; align-items:center; gap:9px;
+        background:var(--white); color:var(--ink);
+        border:2px solid var(--sage);
+        border-radius:999px; padding:10px 20px; min-height:48px;
+        font-size:15px; font-weight:600;
+        transition:background .2s ease, color .2s ease, border-color .2s ease, transform .15s ease;
+      }
+      .chip svg{ width:19px; height:19px; stroke:var(--leaf); transition:stroke .2s ease; }
+      .chip:hover{ border-color:var(--leaf); transform:translateY(-1px); }
+      .chip.active{ background:var(--green); border-color:var(--green); color:#fff; }
+      .chip.active svg{ stroke:#fff; }
+
+      /* ---------- Feature tiles ---------- */
+      .tiles{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+      .tile{
+        border-radius:20px; padding:30px 28px;
+        background:linear-gradient(150deg,var(--white) 0%,var(--sage) 130%);
+        box-shadow:var(--shadow-sm);
+        transition:transform .25s ease, box-shadow .25s ease;
+        display:flex; flex-direction:column; gap:10px;
+      }
+      .tile:nth-child(2){ background:linear-gradient(150deg,#EFF4E9 0%,var(--sage) 120%); }
+      .tile:nth-child(3){ background:linear-gradient(150deg,var(--cream) 0%,var(--sage) 140%); }
+      .tile:hover{ transform:translateY(-5px); box-shadow:var(--shadow-md); }
+      .tile-icon{
+        width:48px; height:48px; border-radius:12px; background:var(--green);
+        display:flex; align-items:center; justify-content:center;
+      }
+      .tile-icon svg{ width:24px; height:24px; stroke:#fff; }
+      .tile h3{ font-size:20px; font-weight:600; }
+      .tile p{ color:var(--ink-soft); font-size:15px; flex:1; }
+      .tile-link{
+        align-self:flex-start; background:none; border:none; padding:8px 2px;
+        color:var(--green); font-weight:600; font-size:15px; min-height:40px;
+        text-decoration:none;
+      }
+      .tile-link:hover{ text-decoration:underline; text-underline-offset:4px; }
+
+      /* ---------- Products ---------- */
+      .grid{
+        display:grid; grid-template-columns:repeat(3,1fr); gap:24px;
+        transition:opacity .25s ease;
+      }
+      .grid.fading{ opacity:0; }
+      .card{
+        background:var(--white); border-radius:var(--radius);
+        box-shadow:var(--shadow-sm); overflow:hidden;
+        display:flex; flex-direction:column;
+        transition:transform .25s ease, box-shadow .25s ease;
+      }
+      .card:hover{ transform:translateY(-6px); box-shadow:var(--shadow-md); }
+      .card-visual{
+        height:170px; display:flex; align-items:center; justify-content:center;
+        background:linear-gradient(145deg,#F1EEDF 0%,var(--sage) 100%);
+        position:relative;
+      }
+      .card-visual .initials{
+        font-family:"Poppins",sans-serif; font-weight:700; font-size:44px;
+        color:var(--green); letter-spacing:1px;
+        background:rgba(255,255,255,.65);
+        width:92px; height:92px; border-radius:50%;
+        display:flex; align-items:center; justify-content:center;
+        box-shadow:0 8px 20px rgba(20,83,45,.12);
+      }
+      .card-cat{
+        position:absolute; top:14px; left:14px;
+        background:rgba(255,255,255,.85); color:var(--green-dark);
+        font-size:11.5px; font-weight:600; letter-spacing:.6px; text-transform:uppercase;
+        padding:5px 11px; border-radius:999px;
+      }
+      .card-body{ padding:22px 22px 24px; display:flex; flex-direction:column; gap:8px; flex:1; }
+      .card-body h3{ font-size:19px; font-weight:600; }
+      .card-body p{ color:var(--ink-soft); font-size:14.5px; flex:1; }
+      .card-foot{ display:flex; align-items:center; justify-content:space-between; margin-top:10px; }
+      .price{ font-family:"Poppins",sans-serif; font-weight:700; font-size:21px; color:var(--green); }
+      .btn-view{
+        background:var(--green); color:#fff; border:none;
+        font-weight:600; font-size:14.5px;
+        padding:10px 22px; border-radius:10px; min-height:44px;
+        transition:background .2s ease;
+      }
+      .btn-view:hover{ background:var(--green-dark); }
+      .grid-empty{
+        grid-column:1/-1; text-align:center; color:var(--ink-soft);
+        background:var(--white); border-radius:var(--radius);
+        padding:34px 20px; box-shadow:var(--shadow-sm);
+      }
+
+      /* ---------- Demo note + footer ---------- */
+      .demo-note{
+        margin:64px 0 0;
+        background:var(--sage); border-radius:var(--radius);
+        padding:22px 26px; font-size:15px; color:var(--green-dark);
+        display:flex; gap:14px; align-items:flex-start;
+      }
+      .demo-note svg{ flex:0 0 auto; width:22px; height:22px; stroke:var(--green); margin-top:2px; }
+      footer{
+        margin-top:28px; background:var(--green); color:#DDEBD9;
+        padding:38px 0 42px;
+      }
+      .footer-inner{ display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; }
+      footer .f-brand{ font-family:"Poppins",sans-serif; font-weight:700; font-size:19px; color:#fff; }
+      footer p{ font-size:14px; max-width:520px; }
+
+      /* ---------- Product modal ---------- */
+      .modal-backdrop{
+        position:fixed; inset:0; background:rgba(20,40,24,.55);
+        display:none; align-items:center; justify-content:center;
+        padding:20px; z-index:100;
+      }
+      .modal-backdrop.open{ display:flex; }
+      .modal{
+        background:var(--white); border-radius:20px; max-width:420px; width:100%;
+        padding:30px 30px 28px; box-shadow:0 24px 60px rgba(0,0,0,.3);
+        animation:heroIn .3s ease both;
+      }
+      .modal .card-visual{ border-radius:14px; margin-bottom:20px; }
+      .modal h3{ font-size:23px; font-weight:700; margin-bottom:8px; }
+      .modal p{ color:var(--ink-soft); font-size:15px; }
+      .modal .price{ font-size:24px; display:block; margin:16px 0 6px; }
+      .modal .modal-note{ font-size:13px; color:var(--ink-soft); margin-top:12px; }
+      .modal-close{
+        margin-top:20px; width:100%;
+        background:var(--green); color:#fff; border:none;
+        font-weight:600; font-size:15px; padding:13px; border-radius:12px; min-height:48px;
+      }
+      .modal-close:hover{ background:var(--green-dark); }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width:900px){
+        .hero h1{ font-size:42px; }
+        .hero-grid{ grid-template-columns:1fr; gap:34px; }
+        .hero-panel{ min-height:300px; }
+        .tiles{ grid-template-columns:1fr; }
+        .grid{ grid-template-columns:repeat(2,1fr); }
+        .honest-grid{ grid-template-columns:1fr; }
+      }
+      @media (max-width:600px){
+        .hero{ padding:44px 0 36px; }
+        .hero h1{ font-size:36px; }
+        .hero-panel-label .big{ font-size:32px; }
+        .grid{ grid-template-columns:1fr; }
+        .nav-links{ display:none; }
+        .section-head h2{ font-size:26px; }
+        .wrap{ padding:0 18px; }
+      }
+      @media (prefers-reduced-motion: reduce){
+        html{ scroll-behavior:auto; }
+        *, *::before, *::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+      }
+    </style>
+  </head>
+  <body id="top">
+
+    <!-- (1) Top sample bar -->
+    <div class="sample-bar">Design Sample — FindsMart demo storefront</div>
+
+    <!-- (2) Sticky nav -->
+    <header class="nav" id="nav">
+      <div class="wrap nav-inner">
+        <div class="wordmark">Finds<span>Mart</span></div>
+        <nav class="nav-links" aria-label="Main">
+          <a href="#top">Home</a>
+          <a href="#featured">Shop</a>
+          <a href="#categories">Categories</a>
+          <a href="#featured">Featured</a>
+        </nav>
+        <a class="btn btn-nav" href="#featured">Shop now</a>
+      </div>
+    </header>
+
+    <!-- (3) Hero -->
+    <div class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Make Your Home Better</p>
+          <h1>Smart Solutions For <span class="accent">Every Home</span></h1>
+          <p class="hero-sub">Discover high-quality, practical, and stylish products for your home and kitchen — real FindsMart products with real prices.</p>
+          <a class="btn" href="#featured">Shop now</a>
+        </div>
+        <div class="hero-panel" aria-hidden="true">
+          <div class="shape shape-house"></div>
+          <div class="shape shape-pot"></div>
+          <div class="shape shape-mug"></div>
+          <div class="shape shape-leaf"></div>
+          <div class="shape shape-dot d1"></div>
+          <div class="shape shape-dot d2"></div>
+          <div class="hero-panel-label">
+            <span class="big">Home &amp; Kitchen</span>
+            <span class="small">FindsMart Picks</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- (4) Honest icon row -->
+    <div class="honest-row">
+      <div class="wrap honest-grid">
+        <div class="honest-item">
+          <div class="honest-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg>
+          </div>
+          <div><strong>Real products</strong><span>Actual FindsMart catalogue items</span></div>
+        </div>
+        <div class="honest-item">
+          <div class="honest-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 6.5c-.8-1.2-2.6-2-5-2-3 0-5 1.3-5 3.2 0 4.6 10 2.4 10 6.6 0 1.9-2 3.2-5 3.2-2.4 0-4.2-.8-5-2"/></svg>
+          </div>
+          <div><strong>Real prices</strong><span>The same prices as the live store</span></div>
+        </div>
+        <div class="honest-item">
+          <div class="honest-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l1.5-4h13L20 7"/><path d="M4 7h16v3a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0A2.5 2.5 0 0 1 4 10V7z"/><path d="M6 13v7h12v-7"/></svg>
+          </div>
+          <div><strong>Demo storefront</strong><span>A design sample — nothing is sold here</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- (5) Shop by Category -->
+    <section id="categories">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Shop by Category</h2>
+          <p>Pick a category to filter the featured products below.</p>
+        </div>
+        <div class="chips" role="group" aria-label="Filter products by category">
+          <button class="chip" type="button" data-filter="cooking">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M2 11h20"/><path d="M9 7c0-1.5 1.5-1.5 1.5-3M14 7c0-1.5 1.5-1.5 1.5-3"/></svg>
+            Cooking
+          </button>
+          <button class="chip" type="button" data-filter="prep">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3"/><path d="M8 3v18"/><path d="M18 3c-1.8 1.2-2.5 3.4-2.5 5.5 0 1.9 1 3 2.5 3V21"/></svg>
+            Prep
+          </button>
+          <button class="chip" type="button" data-filter="storage">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M3 12h18"/><path d="M8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            Storage &amp; Covers
+          </button>
+          <button class="chip" type="button" data-filter="comfort">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11a2 2 0 0 1 4 0v1H5v-1z"/><path d="M3 12h18v3a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-3z"/><path d="M5 21v-2M19 21v-2"/></svg>
+            Home Comfort
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- (6) Feature tiles -->
+    <section id="tiles">
+      <div class="wrap">
+        <div class="tiles">
+          <article class="tile">
+            <div class="tile-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.4L12 15l-1.9-4.6L5.5 9l4.6-1.4L12 3z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z"/></svg>
+            </div>
+            <h3>New in the sample</h3>
+            <p>The newest-added FindsMart items in this design sample — browse the full set of six.</p>
+            <button class="tile-link" type="button" data-tile-filter="all">Browse →</button>
+          </article>
+          <article class="tile">
+            <div class="tile-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M2 11h20"/><path d="M9 7c0-1.5 1.5-1.5 1.5-3M14 7c0-1.5 1.5-1.5 1.5-3"/></svg>
+            </div>
+            <h3>For the kitchen</h3>
+            <p>Practical picks for cooking, prep and the sink — the kitchen side of the sample.</p>
+            <button class="tile-link" type="button" data-tile-filter="kitchen">Browse →</button>
+          </article>
+          <article class="tile">
+            <div class="tile-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>
+            </div>
+            <h3>For the home</h3>
+            <p>Small comforts for the rest of the house — light and ambience for any room.</p>
+            <button class="tile-link" type="button" data-tile-filter="home">Browse →</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- (7) Featured Products -->
+    <section id="featured">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Featured Products</h2>
+          <p>Six real FindsMart products with their real prices, presented in this home &amp; kitchen sample layout.</p>
+        </div>
+        <div class="grid" id="productGrid">
+
+          <article class="card" data-cat="prep" data-group="kitchen">
+            <div class="card-visual"><span class="card-cat">Prep</span><span class="initials">VC</span></div>
+            <div class="card-body">
+              <h3>Veg Chopper</h3>
+              <p>A hand chopper for cutting vegetables into smaller pieces.</p>
+              <div class="card-foot">
+                <span class="price">$19.99</span>
+                <button class="btn-view" type="button" data-view="Veg Chopper" data-price="$19.99" data-cat-label="Prep" data-initials="VC" data-desc="A hand chopper for cutting vegetables into smaller pieces.">View</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-cat="cooking" data-group="kitchen">
+            <div class="card-visual"><span class="card-cat">Cooking</span><span class="initials">EK</span></div>
+            <div class="card-body">
+              <h3>Electric Kettle</h3>
+              <p>An electric kettle for heating water.</p>
+              <div class="card-foot">
+                <span class="price">$29.99</span>
+                <button class="btn-view" type="button" data-view="Electric Kettle" data-price="$29.99" data-cat-label="Cooking" data-initials="EK" data-desc="An electric kettle for heating water.">View</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-cat="storage" data-group="kitchen">
+            <div class="card-visual"><span class="card-cat">Storage &amp; Covers</span><span class="initials">SC</span></div>
+            <div class="card-body">
+              <h3>Sink Caddy</h3>
+              <p>A caddy to hold sponges and brushes by the sink.</p>
+              <div class="card-foot">
+                <span class="price">$14.99</span>
+                <button class="btn-view" type="button" data-view="Sink Caddy" data-price="$14.99" data-cat-label="Storage &amp; Covers" data-initials="SC" data-desc="A caddy to hold sponges and brushes by the sink.">View</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-cat="storage" data-group="kitchen">
+            <div class="card-visual"><span class="card-cat">Storage &amp; Covers</span><span class="initials">SL</span></div>
+            <div class="card-body">
+              <h3>Stretch Lids</h3>
+              <p>Flexible lids to cover bowls and containers.</p>
+              <div class="card-foot">
+                <span class="price">$14.99</span>
+                <button class="btn-view" type="button" data-view="Stretch Lids" data-price="$14.99" data-cat-label="Storage &amp; Covers" data-initials="SL" data-desc="Flexible lids to cover bowls and containers.">View</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-cat="comfort" data-group="home">
+            <div class="card-visual"><span class="card-cat">Home Comfort</span><span class="initials">LB</span></div>
+            <div class="card-body">
+              <h3>LED Light Bar</h3>
+              <p>A slim light bar for extra light on a desk or shelf.</p>
+              <div class="card-foot">
+                <span class="price">$16.99</span>
+                <button class="btn-view" type="button" data-view="LED Light Bar" data-price="$16.99" data-cat-label="Home Comfort" data-initials="LB" data-desc="A slim light bar for extra light on a desk or shelf.">View</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-cat="comfort" data-group="home">
+            <div class="card-visual"><span class="card-cat">Home Comfort</span><span class="initials">SP</span></div>
+            <div class="card-body">
+              <h3>Star Projector</h3>
+              <p>A projector that shows star patterns on a ceiling or wall.</p>
+              <div class="card-foot">
+                <span class="price">$29.99</span>
+                <button class="btn-view" type="button" data-view="Star Projector" data-price="$29.99" data-cat-label="Home Comfort" data-initials="SP" data-desc="A projector that shows star patterns on a ceiling or wall.">View</button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Demo note -->
+        <div class="demo-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
+          <p>Design Sample: this is a demo storefront showing FindsMart's real products with real prices. It is not a live store and nothing here is for sale.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- (8) Footer -->
+    <footer>
+      <div class="wrap footer-inner">
+        <div>
+          <div class="f-brand">FindsMart — Design Sample</div>
+          <p style="margin-top:6px;">Template Sample 11 · Home &amp; Kitchen layout, built as a portfolio design sample.</p>
+        </div>
+        <p>Demo storefront only — the products and prices shown are real, but nothing on this page is for sale.</p>
+      </div>
+    </footer>
+
+    <!-- Product detail modal -->
+    <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal">
+        <div class="card-visual"><span class="card-cat" id="modalCat"></span><span class="initials" id="modalInitials"></span></div>
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc"></p>
+        <span class="price" id="modalPrice"></span>
+        <p class="modal-note">Shown in this design sample at its real FindsMart price. This demo page is not a live store, so this item can't be bought here.</p>
+        <button class="modal-close" type="button" id="modalClose">Close</button>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var nav = document.getElementById('nav');
+        var grid = document.getElementById('productGrid');
+        var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
+        var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+        var activeFilter = 'all';
+
+        // Sticky nav shadow on scroll
+        function onScroll() {
+          if (window.scrollY > 8) { nav.classList.add('scrolled'); }
+          else { nav.classList.remove('scrolled'); }
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        // Filtering with a smooth fade
+        function applyFilter(key) {
+          activeFilter = key;
+          grid.classList.add('fading');
+          window.setTimeout(function () {
+            cards.forEach(function (card) {
+              var show = key === 'all' ||
+                card.getAttribute('data-cat') === key ||
+                card.getAttribute('data-group') === key;
+              card.style.display = show ? '' : 'none';
+            });
+            grid.classList.remove('fading');
+          }, 200);
+          chips.forEach(function (chip) {
+            chip.classList.toggle('active', chip.getAttribute('data-filter') === key);
+          });
+        }
+
+        chips.forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            var key = chip.getAttribute('data-filter');
+            // Clicking the active chip again clears back to all products
+            applyFilter(activeFilter === key ? 'all' : key);
+            document.getElementById('featured').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        });
+
+        // Feature tiles: filter + scroll to the grid
+        Array.prototype.forEach.call(document.querySelectorAll('[data-tile-filter]'), function (btn) {
+          btn.addEventListener('click', function () {
+            applyFilter(btn.getAttribute('data-tile-filter'));
+            document.getElementById('featured').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        });
+
+        // Product detail modal
+        var backdrop = document.getElementById('modalBackdrop');
+        var lastFocus = null;
+        function openModal(btn) {
+          lastFocus = btn;
+          document.getElementById('modalTitle').textContent = btn.getAttribute('data-view');
+          document.getElementById('modalDesc').textContent = btn.getAttribute('data-desc');
+          document.getElementById('modalPrice').textContent = btn.getAttribute('data-price');
+          document.getElementById('modalCat').textContent = btn.getAttribute('data-cat-label');
+          document.getElementById('modalInitials').textContent = btn.getAttribute('data-initials');
+          backdrop.classList.add('open');
+          document.getElementById('modalClose').focus();
+        }
+        function closeModal() {
+          backdrop.classList.remove('open');
+          if (lastFocus) { lastFocus.focus(); }
+        }
+        Array.prototype.forEach.call(document.querySelectorAll('[data-view]'), function (btn) {
+          btn.addEventListener('click', function () { openModal(btn); });
+        });
+        document.getElementById('modalClose').addEventListener('click', closeModal);
+        backdrop.addEventListener('click', function (e) { if (e.target === backdrop) { closeModal(); } });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && backdrop.classList.contains('open')) { closeModal(); }
+        });
+      })();
+    </script>
+  </body>
+</html>

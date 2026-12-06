@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="Design sample — a clean minimal FindsMart storefront with real products and real prices." />
+    <link rel="icon" href="data:," />
+    <title>FindsMart — Minimal Storefront Sample</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #FFFFFF;
+        --panel: #F4F2EE;
+        --ink: #1F1F1F;
+        --muted: #6E6E6E;
+        --btn: #111111;
+        --sand: #E8DFD3;
+        --line: #E7E3DC;
+        --radius-card: 12px;
+        --radius-panel: 24px;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Inter", system-ui, -apple-system, sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3, .wordmark { font-family: "Manrope", "Inter", system-ui, sans-serif; }
+      button, a { font-family: inherit; }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
+
+      .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+      /* ---------- Top sample bar ---------- */
+      .sample-bar {
+        background: var(--panel);
+        border-bottom: 1px solid var(--line);
+      }
+      .sample-bar .wrap {
+        display: flex; align-items: center; gap: 14px;
+        padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap;
+      }
+      .pill {
+        flex: none;
+        font-family: "Manrope", sans-serif;
+        font-size: 11px; font-weight: 800; letter-spacing: 0.12em;
+        background: var(--btn); color: #fff;
+        padding: 5px 12px; border-radius: 999px;
+      }
+      .sample-note { font-size: 13px; color: var(--muted); margin: 0; }
+
+      /* ---------- Header ---------- */
+      header.site {
+        position: sticky; top: 0; z-index: 40;
+        background: rgba(255,255,255,0.96);
+        backdrop-filter: blur(8px);
+        transition: box-shadow 0.25s ease;
+      }
+      header.site.scrolled { box-shadow: 0 6px 24px rgba(31,31,31,0.10); }
+      .header-in {
+        display: flex; align-items: center; gap: 28px;
+        height: 68px;
+      }
+      .wordmark {
+        font-size: 24px; font-weight: 800; letter-spacing: -0.02em;
+        color: var(--ink); text-decoration: none; white-space: nowrap;
+      }
+      nav.main { display: flex; align-items: center; gap: 6px; margin-left: 8px; }
+      nav.main > a, .nav-drop-btn {
+        color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 500;
+        padding: 10px 14px; border-radius: 999px; background: none; border: 0; cursor: pointer;
+        display: inline-flex; align-items: center; gap: 6px; min-height: 40px;
+      }
+      nav.main > a:hover, .nav-drop-btn:hover { background: var(--panel); }
+      .nav-drop { position: relative; }
+      .nav-drop-btn svg { transition: transform 0.2s ease; }
+      .nav-drop.open .nav-drop-btn svg { transform: rotate(180deg); }
+      .drop-menu {
+        position: absolute; top: calc(100% + 8px); left: 0;
+        background: #fff; border: 1px solid var(--line); border-radius: 14px;
+        box-shadow: 0 18px 40px rgba(31,31,31,0.12);
+        padding: 8px; min-width: 190px;
+        opacity: 0; visibility: hidden; transform: translateY(-4px);
+        transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+      }
+      .nav-drop.open .drop-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+      .drop-menu button {
+        display: flex; width: 100%; align-items: center; justify-content: space-between;
+        background: none; border: 0; cursor: pointer; text-align: left;
+        padding: 10px 12px; border-radius: 8px; font-size: 15px; color: var(--ink); min-height: 40px;
+      }
+      .drop-menu button:hover { background: var(--panel); }
+      .drop-menu button .cnt { color: var(--muted); font-size: 13px; }
+      .header-icons { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+      .icon-btn {
+        position: relative; width: 44px; height: 44px; border-radius: 999px;
+        border: 0; background: none; cursor: pointer; color: var(--ink);
+        display: inline-flex; align-items: center; justify-content: center;
+      }
+      .icon-btn:hover { background: var(--panel); }
+      .cart-count {
+        position: absolute; top: 4px; right: 2px;
+        background: var(--btn); color: #fff; font-size: 11px; font-weight: 700;
+        min-width: 18px; height: 18px; border-radius: 999px;
+        display: inline-flex; align-items: center; justify-content: center; padding: 0 4px;
+      }
+
+      /* ---------- Hero ---------- */
+      .hero-outer { padding: 20px 24px 0; max-width: 1248px; margin: 0 auto; }
+      .hero {
+        background: var(--panel);
+        border-radius: var(--radius-panel);
+        display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px;
+        padding: 64px 56px; align-items: center; overflow: hidden;
+      }
+      .hero h1 {
+        font-size: 48px; line-height: 1.08; font-weight: 800; letter-spacing: -0.03em;
+        margin: 0 0 20px;
+      }
+      .hero p.sub { font-size: 17px; color: var(--muted); margin: 0 0 32px; max-width: 46ch; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        border-radius: 999px; font-weight: 600; font-size: 15px; cursor: pointer;
+        padding: 13px 28px; min-height: 48px; text-decoration: none; border: 1px solid transparent;
+        transition: transform 0.15s ease, background 0.15s ease;
+      }
+      .btn-dark { background: var(--btn); color: #fff; }
+      .btn-dark:hover { background: #2b2b2b; }
+      .btn-light { background: #fff; color: var(--ink); border-color: var(--ink); }
+      .btn-light:hover { background: var(--panel); }
+
+      .hero-visual { position: relative; min-height: 320px; }
+      .glow {
+        position: absolute; right: 6%; top: 2%;
+        width: 190px; height: 190px; border-radius: 50%;
+        background: radial-gradient(circle, #F6D9A8 0%, #EFDDBE 45%, rgba(232,223,211,0) 72%);
+        animation: pulse 6s ease-in-out infinite;
+      }
+      @keyframes pulse { 0%, 100% { opacity: 0.7; } 50% { opacity: 1; } }
+      .books { position: absolute; left: 4%; bottom: 34px; width: 78%; }
+      .book {
+        border-radius: 10px; margin-top: 10px;
+        box-shadow: 0 10px 24px rgba(31,31,31,0.10);
+        display: flex; align-items: center; padding: 0 18px;
+        font-family: "Manrope", sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.06em;
+      }
+      .book.b1 { height: 52px; width: 88%; background: #111111; color: #F4F2EE; }
+      .book.b2 { height: 48px; width: 100%; background: #E8DFD3; color: #1F1F1F; }
+      .book.b3 { height: 44px; width: 76%; background: #FFFFFF; color: #1F1F1F; border: 1px solid var(--line); }
+      .book.b4 { height: 40px; width: 94%; background: #D8CBB8; color: #1F1F1F; }
+      .hero-caption {
+        position: absolute; left: 4%; bottom: 0; margin: 0;
+        font-size: 13px; color: var(--muted);
+      }
+
+      /* ---------- Sections ---------- */
+      section.block { padding: 72px 0 8px; }
+      .section-head {
+        display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+        margin-bottom: 8px;
+      }
+      .section-head h2 { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
+      .view-all {
+        background: none; border: 0; cursor: pointer; color: var(--ink);
+        font-size: 15px; font-weight: 600; padding: 10px 6px; min-height: 40px;
+        display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+      }
+      .view-all:hover { text-decoration: underline; }
+      .filter-status { font-size: 14px; color: var(--muted); margin: 0 0 20px; min-height: 21px; }
+      .filter-status strong { color: var(--ink); }
+      .filter-status button {
+        background: none; border: 0; color: var(--ink); font-weight: 600; cursor: pointer;
+        text-decoration: underline; padding: 4px 2px; font-size: 14px;
+      }
+
+      /* ---------- Product grid ---------- */
+      .grid {
+        display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+      }
+      .card {
+        background: #fff; border: 1px solid var(--line); border-radius: var(--radius-card);
+        overflow: hidden; display: flex; flex-direction: column;
+        transition: transform 0.22s ease, box-shadow 0.22s ease, opacity 0.3s ease;
+      }
+      .card:hover { transform: translateY(-5px); box-shadow: 0 16px 34px rgba(31,31,31,0.12); }
+      .card.fading { opacity: 0; }
+      .card.hidden { display: none; }
+      .tile {
+        aspect-ratio: 4 / 3; position: relative;
+        display: flex; align-items: flex-end; padding: 16px;
+      }
+      .tile .tile-name {
+        font-family: "Manrope", sans-serif; font-weight: 800; font-size: 19px;
+        letter-spacing: -0.01em; line-height: 1.2; color: var(--ink);
+        background: rgba(255,255,255,0.82); padding: 6px 12px; border-radius: 8px;
+      }
+      .tile .deco { position: absolute; border-radius: 50%; opacity: 0.55; }
+      .t-star    { background: linear-gradient(135deg, #2B2B33 0%, #4A4557 55%, #8A7FA8 100%); }
+      .t-star .tile-name { background: rgba(20,20,26,0.55); color: #fff; }
+      .t-power   { background: linear-gradient(135deg, #E8DFD3, #CDBFA8); }
+      .t-warmer  { background: linear-gradient(135deg, #F2E4D5, #E3B98F); }
+      .t-feeder  { background: linear-gradient(135deg, #EDEBE4, #CFC9B8); }
+      .t-rope    { background: linear-gradient(135deg, #E4E7E2, #A9B8A4); }
+      .t-bands   { background: linear-gradient(135deg, #EFE3E0, #C9A49B); }
+      .t-light   { background: linear-gradient(135deg, #F7EFD8, #EFD98F); }
+      .t-chopper { background: linear-gradient(135deg, #E6EFE4, #A7C39B); }
+      .card-body { padding: 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+      .chip {
+        align-self: flex-start;
+        font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+        background: var(--sand); color: var(--ink); border-radius: 999px; padding: 4px 10px;
+      }
+      .card-body h3 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+      .card-body p { margin: 0; font-size: 14px; color: var(--muted); flex: 1; }
+      .card-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 6px; }
+      .price { font-family: "Manrope", sans-serif; font-size: 18px; font-weight: 800; }
+      .view-btn {
+        background: var(--btn); color: #fff; border: 0; cursor: pointer;
+        border-radius: 999px; padding: 9px 20px; font-size: 14px; font-weight: 600; min-height: 38px;
+      }
+      .view-btn:hover { background: #2b2b2b; }
+      .empty-note {
+        display: none; border: 1px dashed var(--line); border-radius: var(--radius-card);
+        padding: 28px; text-align: center; color: var(--muted); font-size: 15px; margin-top: 4px;
+      }
+      .empty-note.show { display: block; }
+
+      /* ---------- Categories ---------- */
+      .cat-row {
+        display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; margin-top: 20px;
+      }
+      .cat-tile {
+        border: 0; cursor: pointer; text-align: left;
+        border-radius: var(--radius-card); padding: 22px 20px; min-height: 118px;
+        background: linear-gradient(135deg, #EFE9DF 0%, #E8DFD3 55%, #DCD0BE 100%);
+        color: var(--ink); display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .cat-tile:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(31,31,31,0.12); }
+      .cat-tile.active { box-shadow: inset 0 0 0 2px var(--ink); }
+      .cat-tile .cat-name { font-family: "Manrope", sans-serif; font-size: 19px; font-weight: 800; letter-spacing: -0.01em; }
+      .cat-tile .cat-count { font-size: 13px; color: #55524C; }
+
+      /* ---------- About strip ---------- */
+      .about-strip {
+        margin-top: 72px; background: var(--panel); border-radius: var(--radius-panel);
+        padding: 40px 44px;
+      }
+      .about-strip h2 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 10px; }
+      .about-strip p { margin: 0; color: var(--muted); font-size: 16px; max-width: 72ch; }
+
+      /* ---------- Footer ---------- */
+      footer.site {
+        margin-top: 72px; background: #1F1F1F; color: #EDEAE4;
+      }
+      .footer-in { padding: 52px 0 36px; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; }
+      footer .wordmark { color: #fff; }
+      footer p { color: #B9B4AA; font-size: 14px; margin: 12px 0 0; max-width: 42ch; }
+      footer h3 { font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; margin: 4px 0 14px; color: #fff; }
+      footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+      footer ul button, footer ul a {
+        background: none; border: 0; padding: 8px 0; min-height: 36px; cursor: pointer;
+        color: #EDEAE4; font-size: 15px; text-decoration: none; text-align: left;
+        display: inline-flex; align-items: center;
+      }
+      footer ul button:hover, footer ul a:hover { text-decoration: underline; }
+      .footer-bottom {
+        border-top: 1px solid #3A3A3A; padding: 20px 0 26px;
+        display: flex; gap: 14px; align-items: center; flex-wrap: wrap;
+      }
+      .footer-bottom .pill { background: #fff; color: #1F1F1F; }
+      .footer-bottom p { margin: 0; color: #B9B4AA; font-size: 13px; }
+
+      /* ---------- Detail overlay ---------- */
+      .overlay {
+        position: fixed; inset: 0; z-index: 80; display: none;
+        align-items: center; justify-content: center; padding: 20px;
+        background: rgba(20,20,20,0.55);
+      }
+      .overlay.open { display: flex; }
+      .dialog {
+        background: #fff; border-radius: 20px; max-width: 520px; width: 100%;
+        overflow: hidden; box-shadow: 0 30px 70px rgba(0,0,0,0.3);
+        animation: rise 0.22s ease;
+      }
+      @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+      .dialog .tile { aspect-ratio: 16 / 9; }
+      .dialog .tile .tile-name { font-size: 24px; }
+      .dialog-body { padding: 26px 28px 30px; }
+      .dialog-body .chip { margin-bottom: 12px; }
+      .dialog-body h3 { margin: 0 0 6px; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; font-family: "Manrope", sans-serif; }
+      .dialog-body .d-price { font-family: "Manrope", sans-serif; font-size: 22px; font-weight: 800; margin: 0 0 12px; }
+      .dialog-body p.desc { color: var(--muted); margin: 0 0 20px; font-size: 15px; }
+      .demo-note {
+        background: var(--panel); border-radius: 10px; padding: 12px 16px;
+        font-size: 14px; font-weight: 600; margin: 0 0 22px;
+      }
+      .dialog-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+      .close-x {
+        position: absolute; top: 14px; right: 14px; z-index: 2;
+        width: 40px; height: 40px; border-radius: 999px; border: 0; cursor: pointer;
+        background: rgba(255,255,255,0.9); color: var(--ink);
+        display: inline-flex; align-items: center; justify-content: center;
+      }
+      .dialog-wrap { position: relative; }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .glow { animation: none; }
+        .card, .cat-tile, .dialog { transition: none; animation: none; }
+      }
+
+      /* ---------- Mobile ---------- */
+      @media (max-width: 900px) {
+        .hero { grid-template-columns: 1fr; padding: 40px 28px; gap: 36px; }
+        .hero h1 { font-size: 36px; }
+        .grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+        .cat-row {
+          display: flex; overflow-x: auto; gap: 14px; padding-bottom: 10px;
+          scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+        }
+        .cat-tile { flex: 0 0 62%; scroll-snap-align: start; }
+        .footer-in { grid-template-columns: 1fr; gap: 28px; }
+        nav.main > a:not(.keep), nav.main .nav-drop { display: none; }
+        .about-strip { padding: 30px 24px; }
+        section.block { padding-top: 52px; }
+      }
+      @media (max-width: 420px) {
+        .hero-outer { padding: 14px 14px 0; }
+        .wrap { padding: 0 16px; }
+        .hero { padding: 32px 22px; }
+        .hero h1 { font-size: 32px; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- Sample label bar -->
+    <div class="sample-bar">
+      <div class="wrap">
+        <span class="pill">DESIGN SAMPLE</span>
+        <p class="sample-note">Design sample — demo storefront, not a live store. Products shown are FindsMart's real products with their real prices.</p>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="site" id="siteHeader">
+      <div class="wrap header-in">
+        <a class="wordmark" href="#top">FindsMart</a>
+        <nav class="main" aria-label="Main">
+          <a href="#products">Shop</a>
+          <div class="nav-drop" id="navDrop">
+            <button class="nav-drop-btn" id="dropBtn" aria-haspopup="true" aria-expanded="false">
+              Categories
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="drop-menu" role="menu" id="dropMenu"></div>
+          </div>
+          <a href="#about">About</a>
+          <a href="#footer">Contact</a>
+        </nav>
+        <div class="header-icons">
+          <button class="icon-btn" type="button" aria-label="Search (decorative)">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.8-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <button class="icon-btn" type="button" aria-label="Cart, 0 items (decorative)">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h2.2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.2L21 8H6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="21" r="1.4" fill="currentColor"/><circle cx="18" cy="21" r="1.4" fill="currentColor"/></svg>
+            <span class="cart-count">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero -->
+      <div class="hero-outer">
+        <section class="hero" aria-label="Intro">
+          <div>
+            <h1>Useful things. Honest prices.</h1>
+            <p class="sub">A mixed collection of FindsMart's real products — kitchen, beauty, pet, fitness and home — each with its real price. A clean minimal sample storefront.</p>
+            <a class="btn btn-dark" href="#products">Shop Now</a>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="glow"></div>
+            <div class="books">
+              <div class="book b1">KITCHEN</div>
+              <div class="book b2">BEAUTY &amp; HOME</div>
+              <div class="book b3">PET</div>
+              <div class="book b4">FITNESS</div>
+            </div>
+            <p class="hero-caption">Everyday gadgets, simply shown.</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- Featured Collection -->
+      <section class="block wrap" id="products">
+        <div class="section-head">
+          <h2>Featured Collection</h2>
+          <button class="view-all" type="button" id="viewAllBtn">View all
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <p class="filter-status" id="filterStatus" aria-live="polite"></p>
+        <div class="grid" id="productGrid"></div>
+        <p class="empty-note" id="emptyNote">No products from this category are in this sample's featured mix.</p>
+      </section>
+
+      <!-- Shop by Category -->
+      <section class="block wrap" id="categories">
+        <div class="section-head">
+          <h2>Shop by Category</h2>
+        </div>
+        <div class="cat-row" id="catRow"></div>
+      </section>
+
+      <!-- About -->
+      <section class="wrap" id="about">
+        <div class="about-strip">
+          <h2>About this sample</h2>
+          <p>This page is a design sample. It shows a mix of FindsMart's real products across categories, with their real prices, to demonstrate how a clean minimal storefront can look.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site" id="footer">
+      <div class="wrap">
+        <div class="footer-in">
+          <div>
+            <span class="wordmark">FindsMart</span>
+            <p>A clean minimal storefront sample, built with FindsMart's real products and real prices across kitchen, beauty, pet, fitness and home.</p>
+          </div>
+          <div>
+            <h3>Categories</h3>
+            <ul id="footerCats"></ul>
+          </div>
+          <div>
+            <h3>Explore</h3>
+            <ul>
+              <li><a href="#products">Shop</a></li>
+              <li><a href="#categories">Categories</a></li>
+              <li><a href="#about">About this sample</a></li>
+              <li><a href="#top">Back to top</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span class="pill">DESIGN SAMPLE</span>
+          <p>Design sample — demo storefront, not a live store. Products shown are FindsMart's real products with their real prices.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Detail overlay -->
+    <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="dlgName">
+      <div class="dialog-wrap">
+        <div class="dialog">
+          <div class="tile" id="dlgTile"><span class="tile-name" id="dlgTileName"></span></div>
+          <div class="dialog-body">
+            <span class="chip" id="dlgChip"></span>
+            <h3 id="dlgName"></h3>
+            <p class="d-price" id="dlgPrice"></p>
+            <p class="desc" id="dlgDesc"></p>
+            <p class="demo-note">Demo — no checkout. This is a design sample storefront.</p>
+            <div class="dialog-actions">
+              <button class="btn btn-dark" type="button" id="dlgClose">Back to products</button>
+            </div>
+          </div>
+        </div>
+        <button class="close-x" type="button" id="dlgX" aria-label="Close product details">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <script>
+      var CATEGORIES = [
+        { name: "Kitchen", count: 5 },
+        { name: "Beauty", count: 8 },
+        { name: "Pet", count: 1 },
+        { name: "Fitness", count: 2 },
+        { name: "Home", count: 4 }
+      ];
+
+      var PRODUCTS = [
+        { name: "Star Projector", price: "$29.99", cat: "Home", tile: "t-star",
+          desc: "A star projector that casts a soft starry glow in a room." },
+        { name: "Power Bank", price: "$19.99", cat: "Home", tile: "t-power",
+          desc: "A portable power bank for charging phones on the go." },
+        { name: "Hand Warmer", price: "$19.99", cat: "Home", tile: "t-warmer",
+          desc: "A rechargeable hand warmer for cold days." },
+        { name: "Slow Feeder", price: "$14.99", cat: "Pet", tile: "t-feeder",
+          desc: "A slow-feeder bowl that helps pets eat more slowly." },
+        { name: "Jump Rope", price: "$14.99", cat: "Fitness", tile: "t-rope",
+          desc: "A simple jump rope for home workouts." },
+        { name: "Resistance Bands", price: "$16.99", cat: "Fitness", tile: "t-bands",
+          desc: "A set of resistance bands for home exercise." },
+        { name: "LED Light Bar", price: "$16.99", cat: "Home", tile: "t-light",
+          desc: "An LED light bar for desks and shelves." },
+        { name: "Veg Chopper", price: "$19.99", cat: "Kitchen", tile: "t-chopper",
+          desc: "A compact chopper for everyday vegetable prep." }
+      ];
+
+      var grid = document.getElementById("productGrid");
+      var filterStatus = document.getElementById("filterStatus");
+      var emptyNote = document.getElementById("emptyNote");
+      var currentFilter = "All";
+
+      function buildCards() {
+        PRODUCTS.forEach(function (p, i) {
+          var card = document.createElement("article");
+          card.className = "card";
+          card.setAttribute("data-cat", p.cat);
+
+          var tile = document.createElement("div");
+          tile.className = "tile " + p.tile;
+          var tname = document.createElement("span");
+          tname.className = "tile-name";
+          tname.textContent = p.name;
+          tile.appendChild(tname);
+
+          var body = document.createElement("div");
+          body.className = "card-body";
+          var chip = document.createElement("span");
+          chip.className = "chip";
+          chip.textContent = p.cat;
+          var h = document.createElement("h3");
+          h.textContent = p.name;
+          var d = document.createElement("p");
+          d.textContent = p.desc;
+          var foot = document.createElement("div");
+          foot.className = "card-foot";
+          var price = document.createElement("span");
+          price.className = "price";
+          price.textContent = p.price;
+          var btn = document.createElement("button");
+          btn.className = "view-btn";
+          btn.type = "button";
+          btn.textContent = "View";
+          btn.setAttribute("aria-label", "View details for " + p.name);
+          btn.addEventListener("click", function () { openDialog(i); });
+          foot.appendChild(price);
+          foot.appendChild(btn);
+          body.appendChild(chip);
+          body.appendChild(h);
+          body.appendChild(d);
+          body.appendChild(foot);
+          card.appendChild(tile);
+          card.appendChild(body);
+          grid.appendChild(card);
+        });
+      }
+
+      function applyFilter(cat, scroll) {
+        currentFilter = cat;
+        var cards = grid.querySelectorAll(".card");
+        cards.forEach(function (c) { c.classList.add("fading"); });
+        setTimeout(function () {
+          var visible = 0;
+          cards.forEach(function (c) {
+            var show = cat === "All" || c.getAttribute("data-cat") === cat;
+            c.classList.toggle("hidden", !show);
+            if (show) visible++;
+            c.classList.remove("fading");
+          });
+          emptyNote.classList.toggle("show", visible === 0);
+          if (cat === "All") {
+            filterStatus.textContent = "";
+          } else {
+            filterStatus.innerHTML = "";
+            var t = document.createTextNode("Showing ");
+            var s = document.createElement("strong");
+            s.textContent = cat;
+            var t2 = document.createTextNode(" products. ");
+            var b = document.createElement("button");
+            b.type = "button";
+            b.textContent = "Show all";
+            b.addEventListener("click", function () { applyFilter("All", false); });
+            filterStatus.appendChild(t);
+            filterStatus.appendChild(s);
+            filterStatus.appendChild(t2);
+            filterStatus.appendChild(b);
+          }
+          document.querySelectorAll(".cat-tile").forEach(function (tile) {
+            tile.classList.toggle("active", tile.getAttribute("data-cat") === cat);
+          });
+        }, 180);
+        if (scroll) {
+          document.getElementById("products").scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+
+      function buildCategories() {
+        var row = document.getElementById("catRow");
+        CATEGORIES.forEach(function (c) {
+          var tile = document.createElement("button");
+          tile.className = "cat-tile";
+          tile.type = "button";
+          tile.setAttribute("data-cat", c.name);
+          tile.setAttribute("aria-label", "Filter by " + c.name);
+          var n = document.createElement("span");
+          n.className = "cat-name";
+          n.textContent = c.name;
+          var cnt = document.createElement("span");
+          cnt.className = "cat-count";
+          cnt.textContent = c.count + (c.count === 1 ? " product" : " products");
+          tile.appendChild(n);
+          tile.appendChild(cnt);
+          tile.addEventListener("click", function () {
+            applyFilter(currentFilter === c.name ? "All" : c.name, true);
+          });
+          row.appendChild(tile);
+        });
+
+        var menu = document.getElementById("dropMenu");
+        CATEGORIES.forEach(function (c) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.setAttribute("role", "menuitem");
+          var label = document.createElement("span");
+          label.textContent = c.name;
+          var cnt = document.createElement("span");
+          cnt.className = "cnt";
+          cnt.textContent = c.count;
+          b.appendChild(label);
+          b.appendChild(cnt);
+          b.addEventListener("click", function () {
+            closeDrop();
+            applyFilter(c.name, true);
+          });
+          menu.appendChild(b);
+        });
+
+        var fc = document.getElementById("footerCats");
+        CATEGORIES.forEach(function (c) {
+          var li = document.createElement("li");
+          var b = document.createElement("button");
+          b.type = "button";
+          b.textContent = c.name;
+          b.addEventListener("click", function () { applyFilter(c.name, true); });
+          li.appendChild(b);
+          fc.appendChild(li);
+        });
+      }
+
+      /* Dropdown */
+      var navDrop = document.getElementById("navDrop");
+      var dropBtn = document.getElementById("dropBtn");
+      function closeDrop() {
+        navDrop.classList.remove("open");
+        dropBtn.setAttribute("aria-expanded", "false");
+      }
+      dropBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var open = navDrop.classList.toggle("open");
+        dropBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      document.addEventListener("click", function (e) {
+        if (!navDrop.contains(e.target)) closeDrop();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") { closeDrop(); closeDialog(); }
+      });
+
+      document.getElementById("viewAllBtn").addEventListener("click", function () {
+        applyFilter("All", false);
+      });
+
+      /* Detail overlay */
+      var overlay = document.getElementById("overlay");
+      var lastFocus = null;
+      function openDialog(i) {
+        var p = PRODUCTS[i];
+        lastFocus = document.activeElement;
+        var tile = document.getElementById("dlgTile");
+        tile.className = "tile " + p.tile;
+        document.getElementById("dlgTileName").textContent = p.name;
+        document.getElementById("dlgChip").textContent = p.cat;
+        document.getElementById("dlgName").textContent = p.name;
+        document.getElementById("dlgPrice").textContent = p.price;
+        document.getElementById("dlgDesc").textContent = p.desc;
+        overlay.classList.add("open");
+        document.body.style.overflow = "hidden";
+        document.getElementById("dlgClose").focus();
+      }
+      function closeDialog() {
+        if (!overlay.classList.contains("open")) return;
+        overlay.classList.remove("open");
+        document.body.style.overflow = "";
+        if (lastFocus) lastFocus.focus();
+      }
+      document.getElementById("dlgClose").addEventListener("click", closeDialog);
+      document.getElementById("dlgX").addEventListener("click", closeDialog);
+      overlay.addEventListener("click", function (e) {
+        if (e.target === overlay) closeDialog();
+      });
+
+      /* Header shadow on scroll */
+      var header = document.getElementById("siteHeader");
+      window.addEventListener("scroll", function () {
+        header.classList.toggle("scrolled", window.scrollY > 8);
+      }, { passive: true });
+
+      buildCards();
+      buildCategories();
+    </script>
+  </body>
+</html>

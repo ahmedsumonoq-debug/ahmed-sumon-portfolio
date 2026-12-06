@@ -1,0 +1,1029 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="Minimal Luxe — a warm-neutral skincare storefront design sample for Ahmed Sumon's portfolio, featuring FindsMart's real products and prices." />
+<link rel="icon" href="data:," />
+<title>Template Sample 03 — Minimal Luxe · FindsMart Skincare</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --brown:#2B211A;
+    --cream:#F5EFE6;
+    --stone:#E9DFD2;
+    --stone-deep:#DCCDB6;
+    --espresso:#2B211A;
+    --taupe:#8A7B6B;
+    --bronze:#A97E50;
+    --bronze-soft:rgba(169,126,80,.35);
+    --line:rgba(43,33,26,.16);
+    --serif:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --sans:"Jost", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--espresso);
+    font-family:var(--sans);
+    font-weight:300;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--bronze);color:var(--cream);}
+  a{color:inherit;}
+  button{font-family:var(--sans);cursor:pointer;}
+  button, a, [role="button"]{min-height:36px;}
+
+  .label{
+    font-family:var(--sans);
+    font-size:12px;
+    font-weight:500;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    background:var(--cream);
+    border-bottom:1px solid var(--line);
+    position:sticky;
+    top:0;
+    z-index:40;
+  }
+  .header-inner{
+    max-width:1240px;
+    margin:0 auto;
+    padding:0 32px;
+    min-height:72px;
+    display:flex;
+    align-items:center;
+    gap:32px;
+  }
+  .wordmark{
+    font-family:var(--serif);
+    font-size:21px;
+    font-weight:600;
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    white-space:nowrap;
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    min-height:44px;
+  }
+  .wordmark span{color:var(--bronze);}
+  nav.main-nav{
+    display:flex;
+    gap:6px;
+    margin-left:auto;
+  }
+  nav.main-nav a{
+    font-size:12px;
+    font-weight:500;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    text-decoration:none;
+    color:var(--espresso);
+    padding:10px 12px;
+    display:inline-flex;
+    align-items:center;
+    border-bottom:1px solid transparent;
+    transition:color .25s ease, border-color .25s ease;
+  }
+  nav.main-nav a:hover, nav.main-nav a:focus-visible{color:var(--bronze);border-bottom-color:var(--bronze);}
+  .header-icons{
+    display:flex;
+    align-items:center;
+    gap:4px;
+    margin-left:8px;
+  }
+  .icon-btn{
+    width:44px;height:44px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    background:none;
+    border:1px solid transparent;
+    border-radius:8px;
+    color:var(--espresso);
+    position:relative;
+    transition:border-color .25s ease, color .25s ease;
+  }
+  .icon-btn:hover{border-color:var(--line);color:var(--bronze);}
+  .icon-btn svg{width:19px;height:19px;display:block;}
+  .cart-count{
+    position:absolute;
+    top:4px;right:2px;
+    min-width:17px;height:17px;
+    padding:0 4px;
+    border-radius:999px;
+    background:var(--bronze);
+    color:var(--cream);
+    font-size:10px;
+    font-weight:600;
+    letter-spacing:.05em;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    line-height:1;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:var(--brown);
+    color:var(--cream);
+  }
+  .hero-inner{
+    max-width:1240px;
+    margin:0 auto;
+    padding:56px 32px 72px;
+  }
+  .hero-top{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:14px 20px;
+    padding-bottom:28px;
+    border-bottom:1px solid rgba(245,239,230,.14);
+    margin-bottom:56px;
+  }
+  .pill{
+    display:inline-flex;
+    align-items:center;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--cream);
+    border:1px solid var(--bronze);
+    border-radius:999px;
+    padding:8px 16px;
+    min-height:36px;
+  }
+  .hero-note{
+    margin:0;
+    font-size:14px;
+    color:rgba(245,239,230,.72);
+    max-width:640px;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.05fr .95fr;
+    gap:64px;
+    align-items:center;
+  }
+  .hero-eyebrow{color:var(--bronze);margin:0 0 20px;}
+  .hero h1{
+    font-family:var(--serif);
+    font-size:48px;
+    line-height:1.12;
+    font-weight:500;
+    margin:0 0 22px;
+    max-width:12ch;
+  }
+  .hero h1 em{font-style:italic;color:var(--stone);}
+  .hero-sub{
+    margin:0 0 36px;
+    font-size:17px;
+    color:rgba(245,239,230,.78);
+    max-width:46ch;
+  }
+  .btn-bronze-outline{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    font-size:12px;
+    font-weight:500;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--cream);
+    background:transparent;
+    border:1px solid var(--bronze);
+    border-radius:8px;
+    padding:15px 30px;
+    min-height:48px;
+    text-decoration:none;
+    transition:background .3s ease, color .3s ease;
+  }
+  .btn-bronze-outline:hover, .btn-bronze-outline:focus-visible{
+    background:var(--bronze);
+    color:var(--cream);
+  }
+  .hero-meta{
+    margin-top:40px;
+    display:flex;
+    gap:36px;
+    flex-wrap:wrap;
+  }
+  .hero-meta div{border-left:1px solid rgba(245,239,230,.2);padding-left:16px;}
+  .hero-meta .num{font-family:var(--serif);font-size:26px;font-weight:500;line-height:1.1;display:block;}
+  .hero-meta .cap{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(245,239,230,.55);}
+
+  /* Plinth panel */
+  .plinth-wrap{perspective:900px;}
+  .plinth{
+    background:linear-gradient(150deg, #F0E6D6 0%, var(--stone) 45%, var(--stone-deep) 100%);
+    border-radius:8px;
+    box-shadow:0 30px 60px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.5);
+    min-height:420px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:48px 32px;
+    position:relative;
+    overflow:hidden;
+    animation:plinthZoom 10s ease-in-out infinite alternate;
+    will-change:transform;
+  }
+  .plinth::before{
+    content:"";
+    position:absolute;
+    inset:18px;
+    border:1px solid rgba(43,33,26,.18);
+    border-radius:6px;
+    pointer-events:none;
+  }
+  .plinth::after{
+    content:"";
+    position:absolute;
+    left:50%;bottom:52px;
+    transform:translateX(-50%);
+    width:56%;
+    height:14px;
+    border-radius:50%;
+    background:radial-gradient(ellipse at center, rgba(43,33,26,.28), transparent 70%);
+  }
+  .plinth .amp{
+    font-family:var(--serif);
+    font-style:italic;
+    font-size:150px;
+    line-height:.9;
+    color:var(--brown);
+    display:block;
+  }
+  .plinth .plinth-rule{width:44px;height:1px;background:var(--bronze);margin:26px auto 18px;}
+  .plinth .plinth-words{
+    font-family:var(--serif);
+    font-size:26px;
+    font-weight:500;
+    color:var(--brown);
+    margin:0;
+  }
+  .plinth .plinth-cap{
+    margin:8px 0 0;
+    font-size:11px;
+    letter-spacing:.24em;
+    text-transform:uppercase;
+    color:var(--taupe);
+  }
+  @keyframes plinthZoom{
+    from{transform:scale(1.00);}
+    to{transform:scale(1.03);}
+  }
+
+  /* ---------- Sections ---------- */
+  .section{
+    max-width:1240px;
+    margin:0 auto;
+    padding:88px 32px;
+  }
+  .section-head{
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:24px;
+    margin-bottom:44px;
+  }
+  .section-head .label{color:var(--bronze);margin:0 0 12px;}
+  .section-head h2{
+    font-family:var(--serif);
+    font-size:38px;
+    font-weight:500;
+    line-height:1.15;
+    margin:0;
+  }
+  .view-all{
+    font-size:12px;
+    font-weight:500;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    text-decoration:none;
+    color:var(--espresso);
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:10px 2px;
+    border-bottom:1px solid var(--bronze);
+    white-space:nowrap;
+    transition:color .25s ease;
+  }
+  .view-all:hover{color:var(--bronze);}
+
+  /* Product cards */
+  .cards{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:22px;
+  }
+  .card{
+    background:transparent;
+    border:none;
+    padding:0;
+    text-align:left;
+    width:100%;
+    font-family:var(--sans);
+    color:var(--espresso);
+    border-radius:8px;
+  }
+  .card:focus-visible{outline:2px solid var(--bronze);outline-offset:4px;}
+  .card .tile{
+    background:linear-gradient(155deg, #EFE4D3 0%, var(--stone) 55%, #DFCFB4 100%);
+    border:1px solid var(--line);
+    border-radius:8px;
+    aspect-ratio:4/4.4;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    padding:24px 18px;
+    text-align:center;
+    transition:filter .3s ease, box-shadow .3s ease;
+    position:relative;
+    overflow:hidden;
+  }
+  .card .tile::before{
+    content:"";
+    position:absolute;inset:12px;
+    border:1px solid rgba(43,33,26,.12);
+    border-radius:6px;
+    pointer-events:none;
+  }
+  .card:hover .tile, .card:focus-visible .tile{
+    filter:brightness(.93);
+    box-shadow:0 14px 28px rgba(43,33,26,.12);
+  }
+  .tile .glyph{
+    font-family:var(--serif);
+    font-style:italic;
+    font-size:52px;
+    line-height:1;
+    color:var(--bronze);
+  }
+  .tile .tile-name{
+    font-family:var(--serif);
+    font-size:23px;
+    font-weight:500;
+    line-height:1.2;
+    color:var(--brown);
+  }
+  .tile .tile-cap{
+    font-size:10px;
+    letter-spacing:.24em;
+    text-transform:uppercase;
+    color:var(--taupe);
+  }
+  .card .card-body{padding:18px 2px 0;}
+  .card .card-name{
+    font-family:var(--serif);
+    font-size:22px;
+    font-weight:600;
+    margin:0;
+    display:inline;
+    background-image:linear-gradient(var(--bronze), var(--bronze));
+    background-size:0% 1px;
+    background-repeat:no-repeat;
+    background-position:0 100%;
+    transition:background-size .35s ease;
+    padding-bottom:2px;
+  }
+  .card:hover .card-name, .card:focus-visible .card-name{background-size:100% 1px;}
+  .card .card-desc{margin:8px 0 10px;font-size:14.5px;color:var(--taupe);line-height:1.55;}
+  .card .card-price{font-size:16px;font-weight:500;letter-spacing:.06em;margin:0;}
+  .card .card-hint{
+    margin:10px 0 0;
+    font-size:11px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--bronze);
+    opacity:0;
+    transition:opacity .3s ease;
+  }
+  .card:hover .card-hint, .card:focus-visible .card-hint{opacity:1;}
+  .card.is-active .tile{box-shadow:inset 0 0 0 1px var(--bronze), 0 14px 28px rgba(43,33,26,.10);}
+
+  /* ---------- Spotlight ---------- */
+  .spotlight-section{padding-top:16px;}
+  .spotlight{
+    border:1px solid var(--line);
+    border-radius:8px;
+    background:#FBF7F0;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    overflow:hidden;
+  }
+  .spot-tile{
+    background:linear-gradient(155deg, #F0E6D6 0%, var(--stone) 50%, #D9C6A8 100%);
+    min-height:440px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:48px 32px;
+    position:relative;
+  }
+  .spot-tile::before{
+    content:"";
+    position:absolute;inset:16px;
+    border:1px solid rgba(43,33,26,.15);
+    border-radius:6px;
+    pointer-events:none;
+  }
+  .spot-tile .glyph{
+    font-family:var(--serif);
+    font-style:italic;
+    font-size:84px;
+    line-height:1;
+    color:var(--bronze);
+  }
+  .spot-tile .spot-tile-name{
+    font-family:var(--serif);
+    font-size:40px;
+    font-weight:500;
+    color:var(--brown);
+    margin:18px 0 6px;
+    line-height:1.15;
+  }
+  .spot-tile .tile-cap{
+    font-size:11px;
+    letter-spacing:.24em;
+    text-transform:uppercase;
+    color:var(--taupe);
+    margin:0;
+  }
+  .spot-info{
+    padding:52px 48px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    transition:opacity .3s ease, transform .3s ease;
+  }
+  .spot-info.fading{opacity:0;transform:translateY(6px);}
+  .spot-info .label{color:var(--bronze);margin:0 0 14px;}
+  .spot-info h3{
+    font-family:var(--serif);
+    font-size:36px;
+    font-weight:500;
+    line-height:1.15;
+    margin:0 0 12px;
+  }
+  .spot-price{font-size:20px;font-weight:500;letter-spacing:.05em;margin:0 0 18px;}
+  .spot-desc{margin:0 0 30px;color:var(--taupe);font-size:16px;max-width:42ch;}
+  .spot-row{
+    display:flex;
+    align-items:stretch;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .stepper{
+    display:inline-flex;
+    align-items:center;
+    border:1px solid var(--line);
+    border-radius:8px;
+    overflow:hidden;
+    background:var(--cream);
+  }
+  .stepper button{
+    width:44px;height:48px;
+    border:none;
+    background:transparent;
+    font-size:20px;
+    font-weight:400;
+    color:var(--espresso);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:background .2s ease, color .2s ease;
+  }
+  .stepper button:hover{background:var(--stone);color:var(--bronze);}
+  .stepper .qty{
+    min-width:40px;
+    text-align:center;
+    font-size:16px;
+    font-weight:500;
+    border-left:1px solid var(--line);
+    border-right:1px solid var(--line);
+    align-self:stretch;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .qty-label{
+    font-size:11px;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--taupe);
+    margin:0 0 10px;
+  }
+  .demo-btn-wrap{position:relative;display:inline-block;}
+  .btn-demo{
+    font-size:12px;
+    font-weight:500;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--taupe);
+    background:var(--stone);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:0 28px;
+    min-height:48px;
+    height:48px;
+    cursor:not-allowed;
+    display:inline-flex;
+    align-items:center;
+  }
+  .tooltip{
+    position:absolute;
+    left:50%;
+    bottom:calc(100% + 10px);
+    transform:translateX(-50%) translateY(4px);
+    background:var(--brown);
+    color:var(--cream);
+    font-size:13px;
+    font-weight:400;
+    letter-spacing:.02em;
+    text-transform:none;
+    padding:9px 14px;
+    border-radius:8px;
+    white-space:nowrap;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .25s ease, transform .25s ease;
+    z-index:5;
+  }
+  .tooltip::after{
+    content:"";
+    position:absolute;
+    top:100%;left:50%;
+    transform:translateX(-50%);
+    border:6px solid transparent;
+    border-top-color:var(--brown);
+  }
+  .demo-btn-wrap:hover .tooltip,
+  .demo-btn-wrap:focus-within .tooltip,
+  .demo-btn-wrap.show-tip .tooltip{
+    opacity:1;
+    transform:translateX(-50%) translateY(0);
+  }
+  .spot-caption{
+    margin:18px 2px 0;
+    font-family:var(--serif);
+    font-style:italic;
+    font-size:18px;
+    color:var(--taupe);
+  }
+
+  /* ---------- Editorial band ---------- */
+  .editorial{
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .editorial .section{padding-top:72px;padding-bottom:72px;text-align:center;}
+  .editorial p{
+    font-family:var(--serif);
+    font-size:34px;
+    font-weight:500;
+    line-height:1.3;
+    margin:0 auto;
+    max-width:26ch;
+  }
+  .editorial p em{font-style:italic;color:var(--bronze);}
+  .editorial .rule{width:44px;height:1px;background:var(--bronze);margin:0 auto 26px;}
+
+  /* ---------- Collection strip ---------- */
+  .strip{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+  }
+  .strip-item{
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:30px 28px;
+    background:#FBF7F0;
+  }
+  .strip-item .label{color:var(--bronze);margin:0 0 12px;}
+  .strip-item h3{font-family:var(--serif);font-size:24px;font-weight:500;margin:0 0 8px;line-height:1.2;}
+  .strip-item p{margin:0;color:var(--taupe);font-size:15px;}
+
+  /* ---------- Footer ---------- */
+  footer{
+    background:var(--brown);
+    color:var(--cream);
+  }
+  .footer-inner{
+    max-width:1240px;
+    margin:0 auto;
+    padding:64px 32px 48px;
+    text-align:center;
+  }
+  .footer-inner .wordmark{color:var(--cream);justify-content:center;}
+  .footer-note{
+    margin:22px auto 0;
+    max-width:560px;
+    font-size:14.5px;
+    color:rgba(245,239,230,.7);
+  }
+  .footer-credit{
+    margin:30px 0 0;
+    padding-top:26px;
+    border-top:1px solid rgba(245,239,230,.14);
+    font-size:12px;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:rgba(245,239,230,.55);
+  }
+  .footer-pill{margin-bottom:26px;}
+
+  /* ---------- Reveal ---------- */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:none;}
+  .reveal.d1{transition-delay:.08s;}
+  .reveal.d2{transition-delay:.16s;}
+  .reveal.d3{transition-delay:.24s;}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:960px){
+    .hero-grid{grid-template-columns:1fr;gap:44px;}
+    .plinth{min-height:340px;}
+    .cards{grid-template-columns:repeat(2,1fr);}
+    .spotlight{grid-template-columns:1fr;}
+    .spot-tile{min-height:320px;}
+    .spot-info{padding:40px 30px;}
+    .strip{grid-template-columns:1fr;}
+    nav.main-nav{display:none;}
+    .header-inner{gap:16px;}
+    .header-icons{margin-left:auto;}
+  }
+  @media (max-width:640px){
+    .header-inner{padding:0 20px;}
+    .wordmark{font-size:16px;letter-spacing:.2em;}
+    .hero-inner{padding:40px 20px 56px;}
+    .hero h1{font-size:40px;}
+    .section{padding:60px 20px;}
+    .section-head{flex-direction:column;align-items:flex-start;gap:10px;margin-bottom:30px;}
+    .section-head h2{font-size:32px;}
+    /* Cards become a horizontal swipe row */
+    .cards{
+      display:flex;
+      overflow-x:auto;
+      scroll-snap-type:x mandatory;
+      -webkit-overflow-scrolling:touch;
+      padding-bottom:14px;
+      margin:0 -20px;
+      padding-left:20px;
+      padding-right:20px;
+      scrollbar-width:thin;
+      scrollbar-color:var(--bronze) transparent;
+    }
+    .card{flex:0 0 74%;scroll-snap-align:start;}
+    .editorial p{font-size:27px;}
+    .spot-tile .spot-tile-name{font-size:32px;}
+    .spot-info h3{font-size:30px;}
+    .footer-inner{padding:52px 20px 40px;}
+    .hero-meta{gap:22px;}
+    .tooltip{white-space:normal;width:210px;text-align:center;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .plinth{animation:none;}
+    .reveal{opacity:1;transform:none;transition:none;}
+    .spot-info{transition:none;}
+    *{transition-duration:.01ms !important;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header>
+  <div class="header-inner">
+    <a class="wordmark" href="#top" aria-label="FindsMart Skincare — home">FindsMart <span>&nbsp;Skincare</span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="#top">Home</a>
+      <a href="#featured">Shop</a>
+      <a href="#collections">Collections</a>
+      <a href="#spotlight">About</a>
+      <a href="#footer">Contact</a>
+    </nav>
+    <div class="header-icons">
+      <button class="icon-btn" type="button" aria-label="Search (decorative in this design sample)" title="Search is decorative in this design sample">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+      </button>
+      <button class="icon-btn" type="button" aria-label="Cart, 0 items (decorative in this design sample)" title="Cart is decorative in this design sample">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16l-1.4 10.2a1.8 1.8 0 0 1-1.8 1.5H7.6a1.8 1.8 0 0 1-1.8-1.5L4 7Z"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/></svg>
+        <span class="cart-count" aria-hidden="true">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-top">
+        <span class="pill">Design Sample</span>
+        <p class="hero-note">Design sample — demo storefront, not a live store. Products shown are FindsMart's real products with their real prices.</p>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <p class="label hero-eyebrow">FindsMart · Beauty Tools</p>
+          <h1>Simple skincare, <em>beautifully kept.</em></h1>
+          <p class="hero-sub">A small, honest collection of FindsMart beauty tools — real products, real prices, in a calm minimal storefront.</p>
+          <a class="btn-bronze-outline" href="#featured">Shop the Collection</a>
+          <div class="hero-meta" aria-hidden="true">
+            <div><span class="num">5</span><span class="cap">Products shown</span></div>
+            <div><span class="num">1</span><span class="cap">Calm collection</span></div>
+            <div><span class="num">0</span><span class="cap">Hidden extras</span></div>
+          </div>
+        </div>
+
+        <div class="plinth-wrap" aria-hidden="true">
+          <div class="plinth">
+            <span class="amp">&amp;</span>
+            <div class="plinth-rule"></div>
+            <p class="plinth-words">Skincare, simplified.</p>
+            <p class="plinth-cap">The Minimal Luxe Look</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FEATURED COLLECTION ================= -->
+  <section class="section" id="featured">
+    <div class="section-head reveal">
+      <div>
+        <p class="label">The Edit</p>
+        <h2>Featured Collection</h2>
+      </div>
+      <a class="view-all" href="#featured-grid">View all <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="cards" id="featured-grid" role="list">
+      <button class="card reveal" type="button" role="listitem"
+        data-name="Facial Brush" data-price="$16.99"
+        data-desc="A soft facial cleansing brush for daily skincare."
+        data-glyph="F" data-cap="Daily Care"
+        aria-label="View Facial Brush in the spotlight panel">
+        <span class="tile">
+          <span class="glyph" aria-hidden="true">F</span>
+          <span class="tile-name">Facial Brush</span>
+          <span class="tile-cap">Daily Care</span>
+        </span>
+        <span class="card-body">
+          <span class="card-name">Facial Brush</span>
+          <span class="card-desc" style="display:block;">A soft facial cleansing brush for daily skincare.</span>
+          <span class="card-price">$16.99</span>
+          <span class="card-hint" style="display:block;">View in spotlight ↓</span>
+        </span>
+      </button>
+
+      <button class="card reveal d1" type="button" role="listitem"
+        data-name="Makeup Pads" data-price="$14.99"
+        data-desc="Reusable makeup remover pads for everyday use."
+        data-glyph="M" data-cap="Everyday Use"
+        aria-label="View Makeup Pads in the spotlight panel">
+        <span class="tile">
+          <span class="glyph" aria-hidden="true">M</span>
+          <span class="tile-name">Makeup Pads</span>
+          <span class="tile-cap">Everyday Use</span>
+        </span>
+        <span class="card-body">
+          <span class="card-name">Makeup Pads</span>
+          <span class="card-desc" style="display:block;">Reusable makeup remover pads for everyday use.</span>
+          <span class="card-price">$14.99</span>
+          <span class="card-hint" style="display:block;">View in spotlight ↓</span>
+        </span>
+      </button>
+
+      <button class="card reveal d2" type="button" role="listitem"
+        data-name="Nail Clippers" data-price="$12.99"
+        data-desc="A compact nail clipper set for home grooming."
+        data-glyph="N" data-cap="Home Grooming"
+        aria-label="View Nail Clippers in the spotlight panel">
+        <span class="tile">
+          <span class="glyph" aria-hidden="true">N</span>
+          <span class="tile-name">Nail Clippers</span>
+          <span class="tile-cap">Home Grooming</span>
+        </span>
+        <span class="card-body">
+          <span class="card-name">Nail Clippers</span>
+          <span class="card-desc" style="display:block;">A compact nail clipper set for home grooming.</span>
+          <span class="card-price">$12.99</span>
+          <span class="card-hint" style="display:block;">View in spotlight ↓</span>
+        </span>
+      </button>
+
+      <button class="card reveal d3" type="button" role="listitem"
+        data-name="Scalp Massager" data-price="$24.99"
+        data-desc="A handheld scalp massager for hair-wash days."
+        data-glyph="S" data-cap="Hair-Wash Days"
+        aria-label="View Scalp Massager in the spotlight panel">
+        <span class="tile">
+          <span class="glyph" aria-hidden="true">S</span>
+          <span class="tile-name">Scalp Massager</span>
+          <span class="tile-cap">Hair-Wash Days</span>
+        </span>
+        <span class="card-body">
+          <span class="card-name">Scalp Massager</span>
+          <span class="card-desc" style="display:block;">A handheld scalp massager for hair-wash days.</span>
+          <span class="card-price">$24.99</span>
+          <span class="card-hint" style="display:block;">View in spotlight ↓</span>
+        </span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= SPOTLIGHT ================= -->
+  <section class="section spotlight-section" id="spotlight">
+    <div class="section-head reveal">
+      <div>
+        <p class="label">Product Page Preview</p>
+        <h2>In the Spotlight</h2>
+      </div>
+    </div>
+
+    <div class="spotlight reveal">
+      <div class="spot-tile" aria-hidden="true">
+        <span class="glyph" id="spotGlyph">L</span>
+        <p class="spot-tile-name" id="spotTileName">LED Face Mask</p>
+        <p class="tile-cap" id="spotTileCap">At-Home Skincare</p>
+      </div>
+
+      <div class="spot-info" id="spotInfo">
+        <p class="label">Spotlight Product</p>
+        <h3 id="spotName">LED Face Mask</h3>
+        <p class="spot-price" id="spotPrice">$64.99</p>
+        <p class="spot-desc" id="spotDesc">A red-light therapy face mask for at-home skincare routines.</p>
+
+        <p class="qty-label" id="qtyLabel">Quantity</p>
+        <div class="spot-row">
+          <div class="stepper" role="group" aria-labelledby="qtyLabel">
+            <button type="button" id="qtyMinus" aria-label="Decrease quantity">−</button>
+            <span class="qty" id="qtyValue" aria-live="polite">1</span>
+            <button type="button" id="qtyPlus" aria-label="Increase quantity">+</button>
+          </div>
+          <span class="demo-btn-wrap" id="demoWrap">
+            <button class="btn-demo" type="button" id="demoBtn" aria-disabled="true" aria-describedby="demoTip">Demo — No Checkout</button>
+            <span class="tooltip" id="demoTip" role="tooltip">Checkout is disabled in this design sample.</span>
+          </span>
+        </div>
+      </div>
+    </div>
+    <p class="spot-caption reveal">This is how a product page in this style would look.</p>
+  </section>
+
+  <!-- ================= EDITORIAL BAND ================= -->
+  <section class="editorial">
+    <div class="section reveal">
+      <div class="rule" aria-hidden="true"></div>
+      <p>Fewer products. <em>Honest prices.</em> Nothing hidden.</p>
+    </div>
+  </section>
+
+  <!-- ================= COLLECTIONS STRIP ================= -->
+  <section class="section" id="collections">
+    <div class="section-head reveal">
+      <div>
+        <p class="label">Browse the Mood</p>
+        <h2>Collections</h2>
+      </div>
+    </div>
+    <div class="strip">
+      <article class="strip-item reveal">
+        <p class="label">01</p>
+        <h3>Daily Rituals</h3>
+        <p>The quiet basics — a facial brush and makeup pads that earn their place on the shelf.</p>
+      </article>
+      <article class="strip-item reveal d1">
+        <p class="label">02</p>
+        <h3>Home Grooming</h3>
+        <p>Small, well-kept tools for home grooming, starting with a compact nail clipper set.</p>
+      </article>
+      <article class="strip-item reveal d2">
+        <p class="label">03</p>
+        <h3>Slow Evenings</h3>
+        <p>End-of-day pieces — a scalp massager for hair-wash days and the LED face mask.</p>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer id="footer">
+  <div class="footer-inner">
+    <span class="pill footer-pill">Design Sample</span>
+    <div>
+      <a class="wordmark" href="#top">FindsMart <span>&nbsp;Skincare</span></a>
+    </div>
+    <p class="footer-note">Design sample — demo storefront, not a live store. Products shown are FindsMart's real products with their real prices.</p>
+    <p class="footer-credit">Design sample for Ahmed Sumon's portfolio.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Scroll reveal ---------- */
+  var revealEls = document.querySelectorAll(".reveal");
+  function revealAll(){
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  }
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) {
+          e.target.classList.add("in");
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.05, rootMargin: "0px 0px 12% 0px" });
+    revealEls.forEach(function(el){ io.observe(el); });
+    /* Failsafe: nothing stays hidden if the observer never fires
+       (print, full-page capture, or a very fast scroll to the bottom). */
+    window.setTimeout(revealAll, 2200);
+  } else {
+    revealAll();
+  }
+
+  /* ---------- Spotlight swap ---------- */
+  var spotInfo   = document.getElementById("spotInfo");
+  var spotName   = document.getElementById("spotName");
+  var spotPrice  = document.getElementById("spotPrice");
+  var spotDesc   = document.getElementById("spotDesc");
+  var spotGlyph  = document.getElementById("spotGlyph");
+  var spotTileName = document.getElementById("spotTileName");
+  var spotTileCap  = document.getElementById("spotTileCap");
+  var spotlight  = document.getElementById("spotlight");
+  var qtyValue   = document.getElementById("qtyValue");
+  var qty = 1;
+
+  function setQty(n){
+    qty = Math.max(1, Math.min(9, n));
+    qtyValue.textContent = qty;
+  }
+
+  var cards = document.querySelectorAll(".card");
+  cards.forEach(function(card){
+    card.addEventListener("click", function(){
+      cards.forEach(function(c){ c.classList.remove("is-active"); });
+      card.classList.add("is-active");
+
+      spotInfo.classList.add("fading");
+      window.setTimeout(function(){
+        spotName.textContent  = card.getAttribute("data-name");
+        spotPrice.textContent = card.getAttribute("data-price");
+        spotDesc.textContent  = card.getAttribute("data-desc");
+        spotGlyph.textContent = card.getAttribute("data-glyph");
+        spotTileName.textContent = card.getAttribute("data-name");
+        spotTileCap.textContent  = card.getAttribute("data-cap");
+        setQty(1);
+        spotInfo.classList.remove("fading");
+      }, 300);
+
+      spotlight.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  });
+
+  /* ---------- Quantity stepper (visual only) ---------- */
+  document.getElementById("qtyMinus").addEventListener("click", function(){ setQty(qty - 1); });
+  document.getElementById("qtyPlus").addEventListener("click", function(){ setQty(qty + 1); });
+
+  /* ---------- Demo button tooltip (tap support) ---------- */
+  var demoWrap = document.getElementById("demoWrap");
+  var demoBtn  = document.getElementById("demoBtn");
+  demoBtn.addEventListener("click", function(){
+    demoWrap.classList.add("show-tip");
+    window.setTimeout(function(){ demoWrap.classList.remove("show-tip"); }, 2600);
+  });
+})();
+</script>
+</body>
+</html>

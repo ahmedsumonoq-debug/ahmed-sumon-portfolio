@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="FindsMart design sample — a warm lifestyle demo storefront with real products and real prices." />
+<link rel="icon" href="data:," />
+<title>FindsMart — Lifestyle Essentials · Design Sample 09</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#E9CFC2;
+    --blush-deep:#DFBBA6;
+    --cream:#FAF6F1;
+    --cream-2:#F3EBE2;
+    --ink:#232323;
+    --ink-soft:#5A554F;
+    --terra:#B85C38;
+    --terra-dark:#9C4A2C;
+    --sage:#7A9A7E;
+    --sage-soft:#E7EFE6;
+    --white:#FFFFFF;
+    --line:#EADFD3;
+    --shadow:0 18px 40px rgba(35,35,35,.10);
+    --shadow-sm:0 8px 22px rgba(35,35,35,.08);
+    --radius:22px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:"Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    font-size:16.5px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.wordmark{font-family:"Poppins","Inter",sans-serif;letter-spacing:-.02em;line-height:1.15;margin:0}
+  a{color:inherit}
+  button{font-family:inherit;cursor:pointer;min-height:44px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  .eyebrow{
+    font-size:12px;letter-spacing:2px;text-transform:uppercase;
+    font-weight:600;color:var(--terra);margin:0 0 12px;
+  }
+
+  /* ---------- Top sample bar ---------- */
+  .sample-bar{
+    background:var(--terra);color:#fff;text-align:center;
+    font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:600;
+    padding:9px 16px;
+  }
+
+  /* ---------- Nav ---------- */
+  header.site-nav{
+    position:sticky;top:0;z-index:50;background:var(--white);
+    border-bottom:1px solid var(--line);
+    transition:box-shadow .25s ease;
+  }
+  header.site-nav.scrolled{box-shadow:0 10px 30px rgba(35,35,35,.08)}
+  .nav-inner{
+    max-width:1180px;margin:0 auto;padding:18px 24px;
+    display:flex;align-items:center;gap:20px;
+    transition:padding .25s ease;
+  }
+  header.site-nav.scrolled .nav-inner{padding-top:11px;padding-bottom:11px}
+  .wordmark{font-size:24px;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}
+  .wordmark span{color:var(--terra)}
+  nav.main-links{
+    display:flex;gap:6px;margin:0 auto;flex-wrap:wrap;justify-content:center;
+  }
+  nav.main-links a{
+    text-decoration:none;font-weight:500;font-size:15px;color:var(--ink-soft);
+    padding:10px 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;
+    transition:background .2s,color .2s;
+  }
+  nav.main-links a:hover{background:var(--cream-2);color:var(--ink)}
+  .nav-actions{display:flex;align-items:center;gap:10px;margin-left:auto}
+  .icon-btn{
+    width:44px;height:44px;border-radius:50%;border:1px solid var(--line);
+    background:var(--white);display:inline-flex;align-items:center;justify-content:center;
+    color:var(--ink);flex:0 0 auto;
+  }
+  .icon-btn:hover{border-color:var(--terra);color:var(--terra)}
+  .btn-nav{
+    background:var(--terra);color:#fff;border:none;border-radius:999px;
+    padding:11px 20px;font-weight:600;font-size:14.5px;white-space:nowrap;
+    transition:background .2s, transform .2s;
+  }
+  .btn-nav:hover{background:var(--terra-dark);transform:translateY(-1px)}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:linear-gradient(135deg,#F0DCD0 0%,var(--blush) 46%,var(--blush-deep) 100%);
+  }
+  .shape{position:absolute;border-radius:50%;pointer-events:none;will-change:transform}
+  .shape-a{width:560px;height:560px;right:-140px;top:-180px;background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.75),rgba(255,255,255,0) 68%);animation:drift1 22s ease-in-out infinite alternate}
+  .shape-b{width:420px;height:420px;right:16%;bottom:-220px;background:radial-gradient(circle at 40% 40%,rgba(122,154,126,.34),rgba(122,154,126,0) 70%);animation:drift2 26s ease-in-out infinite alternate}
+  .shape-c{width:300px;height:300px;left:-90px;top:-110px;background:radial-gradient(circle at 40% 40%,rgba(184,92,56,.20),rgba(184,92,56,0) 70%);animation:drift1 30s ease-in-out infinite alternate-reverse}
+  .shape-ring{
+    width:190px;height:190px;right:9%;top:16%;border:2px solid rgba(255,255,255,.55);
+    background:transparent;animation:drift2 24s ease-in-out infinite alternate;
+  }
+  @keyframes drift1{from{transform:translate(0,0) scale(1)}to{transform:translate(-36px,26px) scale(1.07)}}
+  @keyframes drift2{from{transform:translate(0,0) scale(1.04)}to{transform:translate(30px,-22px) scale(.97)}}
+  .hero-inner{
+    position:relative;z-index:2;max-width:1180px;margin:0 auto;
+    padding:96px 24px 84px;min-height:520px;
+    display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;
+  }
+  .hero-chip{
+    display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.72);
+    border:1px solid rgba(255,255,255,.9);color:var(--ink);
+    font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:600;
+    padding:8px 14px;border-radius:999px;margin-bottom:20px;
+  }
+  .hero-chip i{width:8px;height:8px;border-radius:50%;background:var(--sage);display:inline-block}
+  .hero h1{
+    font-size:clamp(38px,5.4vw,60px);font-weight:700;color:var(--ink);
+    max-width:640px;
+  }
+  .hero h1 em{font-style:normal;color:var(--terra)}
+  .hero p.sub{
+    margin:18px 0 0;max-width:560px;font-size:17.5px;color:#4A423B;line-height:1.65;
+  }
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+  .btn-pill{
+    background:var(--white);color:var(--ink);border:none;border-radius:999px;
+    padding:14px 26px;font-weight:600;font-size:15.5px;min-height:50px;
+    box-shadow:0 10px 24px rgba(35,35,35,.12);
+    display:inline-flex;align-items:center;gap:9px;
+    transition:transform .2s, box-shadow .2s, color .2s;
+  }
+  .btn-pill:hover{transform:translateY(-2px);box-shadow:0 16px 30px rgba(35,35,35,.16);color:var(--terra)}
+  .btn-pill .dot{width:9px;height:9px;border-radius:50%;background:var(--terra);flex:0 0 auto}
+  .btn-pill.sage .dot{background:var(--sage)}
+  .fade-up{opacity:0;transform:translateY(22px);animation:fadeUp .9s cubic-bezier(.22,.8,.3,1) forwards}
+  .fade-up.d1{animation-delay:.08s}.fade-up.d2{animation-delay:.2s}.fade-up.d3{animation-delay:.34s}.fade-up.d4{animation-delay:.48s}
+  @keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+
+  /* ---------- Demo note ---------- */
+  .demo-note{
+    background:var(--white);border-bottom:1px solid var(--line);
+  }
+  .demo-note .wrap{
+    display:flex;gap:12px;align-items:flex-start;padding-top:18px;padding-bottom:18px;
+    font-size:14.5px;color:var(--ink-soft);
+  }
+  .demo-note svg{flex:0 0 auto;margin-top:2px;color:var(--terra)}
+
+  /* ---------- Tabs + grid ---------- */
+  section.favourites{padding:72px 0 30px}
+  .section-head{max-width:640px}
+  .section-head h2{font-size:clamp(27px,3.4vw,32px);font-weight:700}
+  .section-head p{color:var(--ink-soft);margin:12px 0 0}
+  .tabs{
+    display:flex;gap:4px;flex-wrap:wrap;margin-top:30px;
+    border-bottom:2px solid var(--line);
+  }
+  .tab{
+    background:none;border:none;padding:13px 20px;min-height:48px;
+    font-size:12.5px;letter-spacing:1.6px;text-transform:uppercase;font-weight:600;
+    color:var(--ink-soft);position:relative;border-radius:10px 10px 0 0;
+    transition:color .2s, background .2s;
+  }
+  .tab:hover{color:var(--ink);background:rgba(255,255,255,.7)}
+  .tab[aria-selected="true"]{color:var(--terra)}
+  .tab[aria-selected="true"]::after{
+    content:"";position:absolute;left:14px;right:14px;bottom:-2px;height:3px;
+    background:var(--terra);border-radius:3px 3px 0 0;
+  }
+  .tab-note{font-size:14.5px;color:var(--ink-soft);margin:16px 0 0;min-height:24px}
+
+  .grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px;
+  }
+  .card{
+    background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;display:flex;flex-direction:column;
+    transition:transform .28s ease, box-shadow .28s ease, opacity .35s ease;
+  }
+  .card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+  .card.fading{opacity:0;transform:translateY(10px)}
+  .card.spotlight{border-color:var(--terra);box-shadow:0 0 0 2px rgba(184,92,56,.22), var(--shadow-sm)}
+  .tile{
+    height:190px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
+  }
+  .tile .initial{
+    font-family:"Poppins",sans-serif;font-size:92px;font-weight:700;color:rgba(255,255,255,.92);
+    text-shadow:0 10px 26px rgba(35,35,35,.18);line-height:1;
+    transition:transform .35s ease;
+  }
+  .card:hover .tile .initial{transform:scale(1.08)}
+  .tile .ring{position:absolute;border-radius:50%;border:2px solid rgba(255,255,255,.45)}
+  .tile .ring.r1{width:150px;height:150px;right:-44px;top:-44px}
+  .tile .ring.r2{width:90px;height:90px;left:-26px;bottom:-30px}
+  .t-blush{background:linear-gradient(140deg,#F2D9CB,#E3B79E)}
+  .t-sage{background:linear-gradient(140deg,#B9CDB6,#7A9A7E)}
+  .t-cream{background:linear-gradient(140deg,#F6E7D3,#E9CFC2)}
+  .t-terra{background:linear-gradient(140deg,#D98A63,#B85C38)}
+  .t-sand{background:linear-gradient(140deg,#EFE0C8,#D9B98C)}
+  .t-rose{background:linear-gradient(140deg,#EFCDBB,#D89B7D)}
+  .card-body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .chip{
+    align-self:flex-start;background:var(--sage-soft);color:#46644B;
+    font-size:11.5px;letter-spacing:1.4px;text-transform:uppercase;font-weight:600;
+    padding:5px 11px;border-radius:999px;
+  }
+  .chip.warm{background:#F7E8DE;color:var(--terra-dark)}
+  .card h3{font-size:20px;font-weight:600}
+  .card p.desc{margin:0;color:var(--ink-soft);font-size:15px;flex:1}
+  .card-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+  .price{font-size:21px;font-weight:700;font-family:"Poppins",sans-serif}
+  .btn-view{
+    background:var(--ink);color:#fff;border:none;border-radius:999px;
+    padding:10px 20px;font-weight:600;font-size:14px;min-height:44px;
+    transition:background .2s, transform .2s;
+  }
+  .btn-view:hover{background:var(--terra);transform:translateY(-1px)}
+  .grid-caption{
+    text-align:center;color:var(--ink-soft);font-size:13.5px;margin:26px 0 0;font-style:italic;
+  }
+
+  /* ---------- Lifestyle strip ---------- */
+  .strip{
+    margin-top:64px;background:linear-gradient(120deg,var(--sage-soft),#F1EBDD);
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  }
+  .strip .wrap{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:26px;padding-top:44px;padding-bottom:44px;
+  }
+  .strip-item{display:flex;gap:16px;align-items:flex-start}
+  .strip-icon{
+    width:52px;height:52px;flex:0 0 auto;border-radius:16px;background:var(--white);
+    display:flex;align-items:center;justify-content:center;color:var(--sage);
+    box-shadow:var(--shadow-sm);
+  }
+  .strip-item h3{font-size:17px;font-weight:600}
+  .strip-item p{margin:5px 0 0;color:var(--ink-soft);font-size:14.5px}
+
+  /* ---------- Footer ---------- */
+  footer{
+    background:var(--ink);color:#EDE7E0;margin-top:0;
+  }
+  footer .wrap{padding-top:52px;padding-bottom:40px}
+  .foot-top{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start;justify-content:space-between}
+  .foot-brand{font-family:"Poppins",sans-serif;font-size:22px;font-weight:700;color:#fff}
+  .foot-brand span{color:#E8A583}
+  .foot-tag{color:#B9B0A6;font-size:14.5px;max-width:420px;margin:8px 0 0}
+  .foot-links{display:flex;gap:8px;flex-wrap:wrap}
+  .foot-links a{
+    color:#EDE7E0;text-decoration:none;font-size:14.5px;font-weight:500;
+    padding:10px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);
+    min-height:44px;display:inline-flex;align-items:center;transition:border-color .2s,color .2s;
+  }
+  .foot-links a:hover{border-color:#E8A583;color:#fff}
+  .foot-note{
+    border-top:1px solid rgba(255,255,255,.14);margin-top:36px;padding-top:22px;
+    font-size:13.5px;color:#B9B0A6;max-width:760px;
+  }
+  .foot-small{margin-top:10px;font-size:12.5px;color:#8E857B}
+
+  @media (max-width:900px){
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .strip .wrap{grid-template-columns:1fr;gap:20px}
+    nav.main-links{display:none}
+    .nav-actions{margin-left:auto}
+  }
+  @media (max-width:600px){
+    .grid{grid-template-columns:1fr}
+    .hero-inner{padding:64px 20px 60px;min-height:460px}
+    .wrap{padding:0 20px}
+    .btn-nav{padding:11px 16px}
+    .wordmark{font-size:21px}
+    .tabs{gap:0}
+    .tab{padding:12px 13px;font-size:11.5px;letter-spacing:1.2px}
+    section.favourites{padding:54px 0 24px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .shape{animation:none}
+    .fade-up{animation:none;opacity:1;transform:none}
+    html{scroll-behavior:auto}
+    *{transition:none !important}
+  }
+</style>
+</head>
+<body id="top">
+
+<div class="sample-bar">DESIGN SAMPLE — FindsMart demo storefront</div>
+
+<header class="site-nav" id="siteNav">
+  <div class="nav-inner">
+    <a class="wordmark" href="#top">Finds<span>Mart</span></a>
+    <nav class="main-links" aria-label="Main">
+      <a href="#top">Home</a>
+      <a href="#favourites" data-goto-tab="moving">Fitness</a>
+      <a href="#favourites" data-goto-tab="home">Home Comfort</a>
+      <a href="#favourites" data-goto-tab="everyday">Everyday</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" type="button" aria-label="Search (decorative)" title="Search">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+      </button>
+      <button class="btn-nav" type="button" data-scroll="#favourites">View products</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="shape shape-a"></div>
+  <div class="shape shape-b"></div>
+  <div class="shape shape-c"></div>
+  <div class="shape shape-ring"></div>
+  <div class="hero-inner">
+    <p class="hero-chip fade-up d1"><i></i> Home &amp; fitness essentials</p>
+    <h1 class="fade-up d2">Small things that make <em>home</em> and <em>movement</em> easier.</h1>
+    <p class="sub fade-up d3">A small collection of FindsMart&rsquo;s real home and fitness products, with real prices — made to fit an ordinary day.</p>
+    <div class="hero-cta fade-up d4">
+      <button class="btn-pill" type="button" data-scroll="#favourites" data-goto-tab="moving"><span class="dot"></span>Shop Fitness</button>
+      <button class="btn-pill sage" type="button" data-scroll="#favourites" data-goto-tab="home"><span class="dot"></span>Shop Home Comfort</button>
+    </div>
+  </div>
+</section>
+
+<div class="demo-note" role="note">
+  <div class="wrap">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
+    <span>Design Sample: this is a demo storefront showing FindsMart's real products with real prices. It is not a live store and nothing here is for sale.</span>
+  </div>
+</div>
+
+<!-- FAVOURITES -->
+<section class="favourites" id="favourites">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Made for your day</p>
+      <h2>Our Favourites</h2>
+      <p>Six simple products, grouped by how they fit into a day. Pick a tab to bring the matching pair to the front.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Use cases">
+      <button class="tab" role="tab" id="tab-moving" aria-selected="true" data-tab="moving">For Moving</button>
+      <button class="tab" role="tab" id="tab-home" aria-selected="false" data-tab="home">For Home</button>
+      <button class="tab" role="tab" id="tab-everyday" aria-selected="false" data-tab="everyday">For Everyday</button>
+    </div>
+    <p class="tab-note" id="tabNote">For moving and warm-ups — the Jump Rope and Resistance Bands lead this view.</p>
+
+    <div class="grid" id="productGrid">
+
+      <article class="card" data-groups="moving">
+        <div class="tile t-blush"><span class="ring r1"></span><span class="ring r2"></span><span class="initial">J</span></div>
+        <div class="card-body">
+          <span class="chip warm">Fitness</span>
+          <h3>Jump Rope</h3>
+          <p class="desc">A skipping rope for home workouts and warm-ups.</p>
+          <div class="card-foot"><span class="price">$14.99</span><button class="btn-view" type="button" data-scroll="#favourites">View</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-groups="moving">
+        <div class="tile t-sage"><span class="ring r1"></span><span class="ring r2"></span><span class="initial">R</span></div>
+        <div class="card-body">
+          <span class="chip">Fitness</span>
+          <h3>Resistance Bands</h3>
+          <p class="desc">Stretch bands for simple strength and stretching exercises at home.</p>
+          <div class="card-foot"><span class="price">$16.99</span><button class="btn-view" type="button" data-scroll="#favourites">View</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-groups="everyday">
+        <div class="tile t-terra"><span class="ring r1"></span><span class="ring r2"></span><span class="initial">H</span></div>
+        <div class="card-body">
+          <span class="chip warm">Everyday</span>
+          <h3>Hand Warmer</h3>
+          <p class="desc">A small hand warmer for cold hands outdoors or at home.</p>
+          <div class="card-foot"><span class="price">$19.99</span><button class="btn-view" type="button" data-scroll="#favourites">View</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-groups="everyday">
+        <div class="tile t-sand"><span class="ring r1"></span><span class="ring r2"></span><span class="initial">P</span></div>
+        <div class="card-body">
+          <span class="chip warm">Everyday</span>
+          <h3>Power Bank</h3>
+          <p class="desc">A portable power bank for charging a phone while out.</p>
+          <div class="card-foot"><span class="price">$19.99</span><button class="btn-view" type="button" data-scroll="#favourites">View</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-groups="home">
+        <div class="tile t-cream"><span class="ring r1"></span><span class="ring r2"></span><span class="initial">L</span></div>
+        <div class="card-body">
+          <span class="chip">Home Comfort</span>
+          <h3>LED Light Bar</h3>
+          <p class="desc">A slim light bar for extra light on a desk or shelf.</p>
+          <div class="card-foot"><span class="price">$16.99</span><button class="btn-view" type="button" data-scroll="#favourites">View</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-groups="home">
+        <div class="tile t-rose"><span class="ring r1"></span><span class="ring r2"></span><span class="initial">S</span></div>
+        <div class="card-body">
+          <span class="chip">Home Comfort</span>
+          <h3>Star Projector</h3>
+          <p class="desc">A projector that shows star patterns on a ceiling or wall.</p>
+          <div class="card-foot"><span class="price">$29.99</span><button class="btn-view" type="button" data-scroll="#favourites">View</button></div>
+        </div>
+      </article>
+
+    </div>
+    <p class="grid-caption">Product images shown as illustrated cards.</p>
+  </div>
+</section>
+
+<!-- LIFESTYLE STRIP -->
+<section class="strip" aria-label="About this collection">
+  <div class="wrap">
+    <div class="strip-item">
+      <div class="strip-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5L12 4l9 7.5"/><path d="M5.5 10v9h13v-9"/><path d="M10 19v-5h4v5"/></svg>
+      </div>
+      <div>
+        <h3>Simple everyday items</h3>
+        <p>Ordinary, useful things for the home and for staying active — nothing complicated.</p>
+      </div>
+    </div>
+    <div class="strip-item">
+      <div class="strip-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M16.5 6.5c-.8-1-2.5-1.5-4.5-1.5-2.8 0-4.5 1.3-4.5 3 0 4.5 9 2.5 9 6.5 0 1.7-1.9 3-4.5 3-2 0-3.7-.6-4.5-1.5"/></svg>
+      </div>
+      <div>
+        <h3>Real prices shown</h3>
+        <p>Every card shows the product&rsquo;s real FindsMart price, exactly as listed.</p>
+      </div>
+    </div>
+    <div class="strip-item">
+      <div class="strip-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.6a5 5 0 0 0-8.8-3.1A5 5 0 0 0 3.2 8.6c0 5 8.8 10.4 8.8 10.4s8.8-5.4 8.8-10.4z"/></svg>
+      </div>
+      <div>
+        <h3>Picked for home and active life</h3>
+        <p>A short list chosen to sit comfortably between a quiet evening and a morning workout.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <div class="foot-brand">Finds<span>Mart</span> — Design Sample</div>
+        <p class="foot-tag">A warm lifestyle storefront sample, built for the FindsMart portfolio.</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="#top">Home</a>
+        <a href="#favourites" data-goto-tab="moving">Fitness</a>
+        <a href="#favourites" data-goto-tab="home">Home Comfort</a>
+        <a href="#favourites" data-goto-tab="everyday">Everyday</a>
+      </nav>
+    </div>
+    <p class="foot-note">Design Sample: this is a demo storefront showing FindsMart's real products with real prices. It is not a live store and nothing here is for sale.</p>
+    <p class="foot-small">Template Sample 09 — Lifestyle Essentials · FindsMart portfolio sample</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* Sticky nav shrink */
+  var nav = document.getElementById('siteNav');
+  var onScroll = function(){
+    if (window.scrollY > 24) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  };
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* Tabs: reorder grid so the matching pair leads, with a soft fade */
+  var grid = document.getElementById('productGrid');
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var note = document.getElementById('tabNote');
+  var notes = {
+    moving: 'For moving and warm-ups — the Jump Rope and Resistance Bands lead this view.',
+    home: 'For home comfort — the LED Light Bar and Star Projector lead this view.',
+    everyday: 'For everyday carry — the Hand Warmer and Power Bank lead this view.'
+  };
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function activateTab(key, focusTab){
+    tabs.forEach(function(t){
+      t.setAttribute('aria-selected', t.getAttribute('data-tab') === key ? 'true' : 'false');
+    });
+    if (note) note.textContent = notes[key] || '';
+
+    var apply = function(){
+      var first = cards.filter(function(c){ return (c.getAttribute('data-groups')||'').split(' ').indexOf(key) !== -1; });
+      var rest = cards.filter(function(c){ return first.indexOf(c) === -1; });
+      first.concat(rest).forEach(function(c){ grid.appendChild(c); });
+      cards.forEach(function(c){
+        c.classList.toggle('spotlight', first.indexOf(c) !== -1);
+        c.classList.remove('fading');
+      });
+    };
+
+    if (reduceMotion) { apply(); return; }
+    cards.forEach(function(c){ c.classList.add('fading'); });
+    setTimeout(apply, 180);
+    if (focusTab) {
+      var el = document.getElementById('tab-' + key);
+      if (el) el.focus({preventScroll:true});
+    }
+  }
+
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){ activateTab(t.getAttribute('data-tab'), false); });
+  });
+
+  /* Smooth scroll helpers + tab-linked navigation */
+  function scrollToTarget(sel){
+    var el = document.querySelector(sel);
+    if (el) el.scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth', block:'start'});
+  }
+  document.querySelectorAll('[data-scroll]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var tab = btn.getAttribute('data-goto-tab');
+      if (tab) activateTab(tab, false);
+      scrollToTarget(btn.getAttribute('data-scroll'));
+    });
+  });
+  document.querySelectorAll('a[data-goto-tab]').forEach(function(link){
+    link.addEventListener('click', function(){
+      activateTab(link.getAttribute('data-goto-tab'), false);
+    });
+  });
+
+  /* Start with "For Moving" ordering applied (no animation) */
+  cards.forEach(function(c){
+    c.classList.toggle('spotlight', (c.getAttribute('data-groups')||'').indexOf('moving') !== -1);
+  });
+})();
+</script>
+</body>
+</html>
