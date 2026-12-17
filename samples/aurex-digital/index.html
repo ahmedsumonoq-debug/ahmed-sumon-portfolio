@@ -1,5 +1,359 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AUREX Digital — Ahmed Sumon</title><meta name="description" content="AUREX Digital premium website sample by Ahmed Sumon."><style>*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#0b0b10;color:#fff}header{padding:80px 8vw;background:linear-gradient(135deg,#101828,#4f7ddf)}.tag{letter-spacing:3px;text-transform:uppercase;font-size:13px;opacity:.9}h1{font-size:clamp(40px,7vw,76px);margin:12px 0}p.lead{font-size:20px;max-width:680px;line-height:1.6}.btn{display:inline-block;background:#fff;color:#111;padding:14px 26px;border-radius:30px;text-decoration:none;font-weight:700;margin:8px 8px 0 0}.ghost{background:transparent;color:#fff;border:2px solid #fff}section{padding:50px 8vw}h2{font-size:34px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}.card{background:#17171f;border:1px solid #2a2a35;border-radius:20px;padding:18px}.visual{height:170px;border-radius:14px;display:flex;align-items:center;justify-content:center}.visual span{font-size:64px;font-weight:800;color:rgba(255,255,255,.85)}.price{color:#4f7ddf;font-weight:800;font-size:20px}button{background:#4f7ddf;border:0;padding:12px 20px;border-radius:24px;font-weight:700;cursor:pointer;width:100%}.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}.feat div{background:#17171f;border-radius:18px;padding:24px}footer{padding:40px 8vw;border-top:1px solid #2a2a35;color:#bbb}a{color:#4f7ddf}</style></head><body><header><div class="tag">Digital Agency · Premium Sample</div><h1>AUREX Digital</h1><p class="lead">A full digital-agency website — services, portfolio, pricing, FAQ and a WhatsApp lead form.</p><a class="btn" href="https://wa.me/8801721413184?text=I%20want%20a%20website%20like%20AUREX Digital">Order on WhatsApp</a><a class="btn ghost" href="../../">← Back to Portfolio</a><p>Cart: <b id="cart">0</b> item(s)</p></header>
-<section><h2>Collection</h2><div class="grid"><article class="card"><div class="visual" style="background:linear-gradient(135deg,#101828,#4f7ddf)"><span>W</span></div><h3>Website Package</h3><p class="price">from $50</p><button onclick="add(this)">Add to Cart</button></article><article class="card"><div class="visual" style="background:linear-gradient(135deg,#101828,#4f7ddf)"><span>F</span></div><h3>Facebook Marketing</h3><p class="price">from $80/mo</p><button onclick="add(this)">Add to Cart</button></article><article class="card"><div class="visual" style="background:linear-gradient(135deg,#101828,#4f7ddf)"><span>S</span></div><h3>Social Management</h3><p class="price">from $100/mo</p><button onclick="add(this)">Add to Cart</button></article><article class="card"><div class="visual" style="background:linear-gradient(135deg,#101828,#4f7ddf)"><span>S</span></div><h3>SEO Setup</h3><p class="price">from $60</p><button onclick="add(this)">Add to Cart</button></article></div></section>
-<section><h2>Why this design sells</h2><div class="feat"><div><h3>Mobile-first</h3><p>Fast, clean layout that looks premium on every phone.</p></div><div><h3>WhatsApp ordering</h3><p>Customers order in one tap — no complicated checkout.</p></div><div><h3>SEO ready</h3><p>Proper titles, structure and speed for Google visibility.</p></div></div></section>
-<footer>Sample website designed by <b>Ahmed Sumon</b> — Premium Website + Facebook Marketing for Small Business. Prices shown are sample prices. <a href="../../">Back to Portfolio</a></footer>
-<script>let c=0;function add(b){c++;document.getElementById('cart').textContent=c;b.textContent='Added ✓';setTimeout(()=>b.textContent='Add to Cart',1200)}</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>AUREX Digital — Premium Website &amp; Brand Agency (Sample)</title>
+<meta name="description" content="AUREX Digital sample agency website: premium 3D websites, e-commerce stores, branding and social media design for fashion, luxury, restaurant and automotive brands.">
+<meta property="og:title" content="AUREX Digital — We Build Websites That Sell">
+<meta property="og:description" content="Premium 3D websites, online stores and brand design. See the sample portfolio, process and pricing.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/hero.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"AUREX Digital (Sample)","description":"Premium website, e-commerce and brand design agency sample.","areaServed":"Worldwide","priceRange":"$$"}</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#07060d;--bg2:#0e0b1c;--card:#141024;--line:rgba(255,255,255,.09);--txt:#f5f2ff;--mut:#a79fc4;--gold:#e8b34b;--vio:#8b5cf6;--pink:#ec4899;--grad:linear-gradient(92deg,#e8b34b,#ec4899 55%,#8b5cf6)}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:Manrope,system-ui,sans-serif;overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3,.logo{font-family:Sora,sans-serif}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.announce{background:var(--grad);color:#14081f;text-align:center;font-weight:800;font-size:13px;padding:9px 14px}
+.announce a{text-decoration:underline}
+nav{position:sticky;top:0;z-index:50;background:rgba(7,6,13,.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:66px;gap:14px}
+.logo{font-size:22px;font-weight:800;letter-spacing:.5px}.logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.links{display:flex;gap:26px;font-weight:600;font-size:15px;color:var(--mut)}
+.links a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--grad);color:#160a24;font-weight:800;padding:13px 24px;border-radius:999px;border:0;cursor:pointer;font-family:inherit;font-size:15px;transition:transform .25s,box-shadow .25s;min-height:44px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(236,72,153,.35)}
+.btn.ghost{background:transparent;color:#fff;border:1px solid var(--line)}
+.burger{display:none;background:none;border:1px solid var(--line);color:#fff;border-radius:10px;width:44px;height:44px;font-size:20px;cursor:pointer}
+/* HERO */
+.hero{position:relative;padding:70px 0 60px;background:radial-gradient(700px 420px at 85% 0%,rgba(139,92,246,.35),transparent 60%),radial-gradient(600px 400px at 5% 30%,rgba(232,179,75,.16),transparent 60%)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.pill{display:inline-block;border:1px solid rgba(232,179,75,.5);color:var(--gold);border-radius:999px;padding:7px 16px;font-size:13px;font-weight:700;margin-bottom:20px}
+h1{font-size:clamp(38px,6vw,68px);line-height:1.04;font-weight:800}
+h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);font-size:18px;line-height:1.65;margin:22px 0 30px;max-width:540px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero-proof{display:flex;gap:28px;margin-top:38px;flex-wrap:wrap}
+.hero-proof b{font-family:Sora;font-size:24px;display:block}
+.hero-proof span{color:var(--mut);font-size:13px}
+.stage{position:relative;perspective:1100px}
+.stage img.main{border-radius:26px;border:1px solid var(--line);box-shadow:0 40px 90px rgba(0,0,0,.6);transition:transform .3s ease-out;width:100%;aspect-ratio:4/3.4;object-fit:cover}
+.float{position:absolute;background:rgba(20,16,36,.9);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;padding:12px 16px;font-size:13px;font-weight:700;box-shadow:0 18px 40px rgba(0,0,0,.5);animation:floaty 5s ease-in-out infinite}
+.float small{display:block;color:var(--mut);font-weight:600}
+.f1{top:16px;left:-14px}.f2{bottom:26px;right:-10px;animation-delay:1.4s}.f3{bottom:-16px;left:34px;animation-delay:2.6s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+/* marquee */
+.marquee{border-block:1px solid var(--line);padding:20px 0;overflow:hidden;background:var(--bg2)}
+.marquee-track{display:flex;gap:54px;width:max-content;animation:scroll 26s linear infinite;font-family:Sora;font-weight:700;color:var(--mut);font-size:17px;white-space:nowrap}
+@keyframes scroll{to{transform:translateX(-50%)}}
+section{padding:84px 0}
+.kicker{color:var(--gold);font-weight:800;letter-spacing:2.5px;font-size:12px;text-transform:uppercase;margin-bottom:14px}
+h2{font-size:clamp(30px,4.4vw,46px);line-height:1.12;font-weight:800;max-width:720px}
+.lead{color:var(--mut);font-size:17px;line-height:1.65;margin-top:16px;max-width:640px}
+.reveal{transform:translateY(26px);transition:transform .8s ease}
+.reveal.in{transform:none}
+/* about */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.about-grid img{border-radius:24px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.checks{margin-top:26px;display:grid;gap:14px}
+.checks li{list-style:none;display:flex;gap:12px;color:var(--mut);line-height:1.55}
+.checks b{color:#fff}
+.tick{flex:none;width:26px;height:26px;border-radius:50%;background:var(--grad);color:#160a24;display:grid;place-items:center;font-weight:900;font-size:14px}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.card{background:linear-gradient(160deg,var(--card),#0c0918);border:1px solid var(--line);border-radius:22px;padding:30px;transition:transform .3s,border-color .3s}
+.card:hover{transform:translateY(-6px);border-color:rgba(232,179,75,.55)}
+.icon{width:54px;height:54px;border-radius:16px;background:rgba(139,92,246,.16);display:grid;place-items:center;font-size:26px;margin-bottom:18px}
+.card h3{font-size:20px;margin-bottom:10px}
+.card p{color:var(--mut);line-height:1.6;font-size:15px}
+.card .price{margin-top:18px;color:var(--gold);font-weight:800}
+/* portfolio */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:34px 0 26px}
+.filters button{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:10px 20px;font-weight:700;cursor:pointer;font-family:inherit;min-height:42px}
+.filters button.on{background:var(--grad);color:#160a24;border-color:transparent}
+.works{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.work{border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--card);transition:transform .3s}
+.work:hover{transform:translateY(-6px)}
+.work .thumb{height:210px;overflow:hidden;position:relative}
+.work .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.work:hover .thumb img{transform:scale(1.08)}
+.work .thumb .css{height:100%;display:grid;place-items:center;font-family:Sora;font-weight:800;font-size:26px;text-align:center;padding:20px}
+.work .body{padding:20px}
+.work .tag{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}
+.work h3{font-size:19px;margin:8px 0}
+.work p{color:var(--mut);font-size:14px;line-height:1.55}
+.hide{display:none}
+/* case + why */
+.case{background:var(--bg2);border-block:1px solid var(--line)}
+.case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.metric{font-family:Sora;font-size:40px;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
+.step{padding:28px;border:1px solid var(--line);border-radius:22px;background:var(--card)}
+.step .num{font-family:Sora;font-size:15px;font-weight:800;color:#160a24;background:var(--grad);width:38px;height:38px;border-radius:50%;display:grid;place-items:center;margin-bottom:16px}
+.step h3{margin-bottom:8px}.step p{color:var(--mut);font-size:14px;line-height:1.6}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;text-align:center}
+.stats b{font-family:Sora;font-size:44px;display:block}
+.stats span{color:var(--mut);font-size:14px}
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px;align-items:stretch}
+.plan{border:1px solid var(--line);border-radius:24px;padding:34px;background:var(--card);display:flex;flex-direction:column}
+.plan.hot{border:2px solid var(--gold);position:relative;transform:scale(1.03)}
+.badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--grad);color:#160a24;font-weight:800;font-size:12px;padding:6px 16px;border-radius:999px;white-space:nowrap}
+.plan .amt{font-family:Sora;font-size:42px;font-weight:800;margin:14px 0 4px}
+.plan ul{list-style:none;margin:22px 0 28px;display:grid;gap:11px;color:var(--mut);font-size:15px;flex:1}
+.plan li::before{content:"✓ ";color:var(--gold);font-weight:900}
+.plan .btn{justify-content:center}
+/* faq */
+.faq{max-width:820px;margin:40px auto 0;display:grid;gap:12px}
+.faq details{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:6px 22px}
+.faq summary{cursor:pointer;font-weight:700;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:14px;min-height:44px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq p{color:var(--mut);line-height:1.65;padding-bottom:18px}
+/* contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:48px}
+form{display:grid;gap:14px}
+label{font-weight:700;font-size:14px;display:grid;gap:7px}
+input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:13px;color:#fff;padding:14px 16px;font-family:inherit;font-size:15px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--vio)}
+.note{color:var(--mut);font-size:13px;line-height:1.55}
+#formMsg{color:#7ee2a8;font-weight:700;min-height:20px}
+footer{border-top:1px solid var(--line);background:var(--bg2);padding:56px 0 34px}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:34px}
+.foot h4{margin-bottom:16px;font-family:Sora}
+.foot a,.foot p{display:block;color:var(--mut);margin-bottom:11px;font-size:15px;line-height:1.6;padding:2px 0}
+.copy{border-top:1px solid var(--line);margin-top:40px;padding-top:22px;color:var(--mut);font-size:13px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@media(max-width:900px){
+ .links{display:none;position:absolute;top:66px;left:0;right:0;background:var(--bg2);flex-direction:column;padding:20px;gap:4px;border-bottom:1px solid var(--line)}
+ .links.open{display:flex}.links a{padding:13px 6px}
+ .burger{display:block}.nav-cta{display:none}
+ .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+ .svc,.works,.case-grid,.plans{grid-template-columns:1fr}
+ .steps,.stats{grid-template-columns:1fr 1fr}
+ .plan.hot{transform:none}
+ .foot{grid-template-columns:1fr 1fr}
+ section{padding:58px 0}.hero{padding:44px 0 50px}
+ .f1{left:6px}.f2{right:6px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="announce">✨ Sample agency website — your brand, colours &amp; prices go here. <a href="#pricing">See packages →</a></div>
+<nav><div class="wrap nav-in">
+<a class="logo" href="#top">AUREX<span>.</span></a>
+<div class="links" id="menu">
+<a href="#about">About</a><a href="#services">Services</a><a href="#work">Portfolio</a><a href="#process">Process</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+</div>
+<a class="btn nav-cta" href="#contact">Start a Project</a>
+<button class="burger" id="burger" aria-label="Open menu">☰</button>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap hero-grid">
+<div>
+<span class="pill">● Premium Digital Agency — Sample</span>
+<h1>We build websites that <span class="g">look expensive</span> &amp; sell like crazy.</h1>
+<p>3D animated stores, luxury brand sites and scroll-stopping social design — made for fashion, perfume, watch, restaurant and car brands that refuse to look ordinary.</p>
+<div class="hero-cta"><a class="btn" href="#work">View Our Work →</a><a class="btn ghost" href="#pricing">See Pricing</a></div>
+<div class="hero-proof">
+<div><b>7</b><span>Industry store concepts</span></div>
+<div><b>3D</b><span>Animated hero sections</span></div>
+<div><b>100%</b><span>Mobile-first design</span></div>
+</div>
+</div>
+<div class="stage" id="stage">
+<img class="main" id="heroImg" src="assets/hero.webp" alt="Floating 3D website and phone mockups with gold and violet holographic panels">
+<div class="float f1">🛒 New Order<small>Online store checkout</small></div>
+<div class="float f2">📈 Sales Growth<small>Design that converts</small></div>
+<div class="float f3">⭐ Premium Brand<small>Luxury look &amp; feel</small></div>
+</div>
+</div></header>
+
+<div class="marquee" aria-label="Industries we design for"><div class="marquee-track" id="track">
+<span>FASHION ✦</span><span>PERFUME ✦</span><span>WATCHES ✦</span><span>RESTAURANTS ✦</span><span>SNEAKERS ✦</span><span>HANDBAGS ✦</span><span>LUXURY CARS ✦</span><span>BEAUTY ✦</span>
+</div></div>
+
+<section id="about"><div class="wrap about-grid reveal">
+<img src="assets/fashion.webp" alt="Luxury fashion boutique with garments arranged on a gold rail">
+<div>
+<p class="kicker">About the agency</p>
+<h2>Not another template. A storefront your customers remember.</h2>
+<p class="lead">Most small brands lose sales because their page looks cheap. We fix that with cinematic visuals, arranged product displays and one-tap WhatsApp ordering — the same style big brands pay thousands for.</p>
+<ul class="checks">
+<li><span class="tick">✓</span><span><b>Arranged like a real boutique</b> — rails, shelves &amp; showcases, not boring grids.</span></li>
+<li><span class="tick">✓</span><span><b>Motion everywhere</b> — floating products, parallax and smooth scroll reveals.</span></li>
+<li><span class="tick">✓</span><span><b>Built to sell</b> — cart, size select and WhatsApp order on every product.</span></li>
+</ul>
+</div></div></section>
+
+<section id="services" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap reveal">
+<p class="kicker">What we do</p><h2>Services that make brands look premium</h2>
+<div class="svc">
+<article class="card"><div class="icon">🛍️</div><h3>Online Store Design</h3><p>Full e-commerce storefront with arranged products, cart, checkout flow and WhatsApp ordering.</p><p class="price">From $499</p></article>
+<article class="card"><div class="icon">🎬</div><h3>3D Animated Websites</h3><p>Floating products, cinematic hero sections and scroll animations that stop thumbs mid-feed.</p><p class="price">From $699</p></article>
+<article class="card"><div class="icon">👑</div><h3>Brand Identity</h3><p>Logo, colour system, typography and a luxury visual language across every touchpoint.</p><p class="price">From $299</p></article>
+<article class="card"><div class="icon">📱</div><h3>Social Media Design</h3><p>Reels covers, posters, product creatives and ad visuals in one consistent premium style.</p><p class="price">From $149/mo</p></article>
+<article class="card"><div class="icon">🎥</div><h3>Product Video Ads</h3><p>Short promo videos with hooks, captions and motion graphics made for Reels &amp; TikTok.</p><p class="price">From $99/video</p></article>
+<article class="card"><div class="icon">🔍</div><h3>SEO &amp; Google Setup</h3><p>Meta tags, structured data, speed optimisation and search-ready pages from day one.</p><p class="price">From $199</p></article>
+</div></div></section>
+
+<section id="work"><div class="wrap reveal">
+<p class="kicker">Featured portfolio</p><h2>Sample stores, made to be remembered</h2>
+<p class="lead">Concept samples in the style we build for clients. Tap a category to filter.</p>
+<div class="filters" id="filters">
+<button class="on" data-f="all">All Work</button><button data-f="fashion">Fashion</button><button data-f="luxury">Luxury</button><button data-f="food">Food</button><button data-f="auto">Auto &amp; Sport</button>
+</div>
+<div class="works" id="works">
+<article class="work" data-c="fashion"><div class="thumb"><img src="assets/fashion.webp" alt="Clothing boutique sample store"></div><div class="body"><span class="tag">Fashion Store</span><h3>NOIR THREADS — Clothing</h3><p>Gold rail boutique, arranged hoodies, size select &amp; WhatsApp order.</p></div></article>
+<article class="work" data-c="luxury"><div class="thumb"><img src="assets/luxury.webp" alt="Perfume and watch luxury sample store"></div><div class="body"><span class="tag">Luxury Store</span><h3>NOIR ESSENCE — Perfume</h3><p>Floating bottle hero, shelf-arranged fragrances, black-gold luxury.</p></div></article>
+<article class="work" data-c="luxury"><div class="thumb"><div class="css" style="background:radial-gradient(circle at 50% 35%,#3a2a10,#0c0918 70%);color:#e8b34b">⌚<br>AURELION</div></div><div class="body"><span class="tag">Luxury Store</span><h3>AURELION — Watches</h3><p>Floating watch hero, showcase grid and premium checkout flow.</p></div></article>
+<article class="work" data-c="food"><div class="thumb"><div class="css" style="background:radial-gradient(circle at 50% 35%,#40220d,#120806 70%);color:#f0c06a">🍽️<br>ZAIQA</div></div><div class="body"><span class="tag">Restaurant</span><h3>ZAIQA — Royal Table</h3><p>Floating dish hero, arranged menu, table booking on WhatsApp.</p></div></article>
+<article class="work" data-c="auto"><div class="thumb"><img src="assets/auto.webp" alt="Sneaker and luxury car sample store"></div><div class="body"><span class="tag">Sport Store</span><h3>VELOCITY — Sneakers</h3><p>Dynamic floating shoe, neon trails and drop-style product pages.</p></div></article>
+<article class="work" data-c="fashion"><div class="thumb"><div class="css" style="background:radial-gradient(circle at 50% 35%,#33102a,#0d0612 70%);color:#f2a7c8">👜<br>MAISON</div></div><div class="body"><span class="tag">Fashion Store</span><h3>MAISON — Handbags</h3><p>Editorial gallery, colour variants and one-tap ordering.</p></div></article>
+<article class="work" data-c="auto"><div class="thumb"><div class="css" style="background:radial-gradient(circle at 50% 35%,#101d3d,#05070f 70%);color:#9fc2ff">🏎️<br>APEX MOTORS</div></div><div class="body"><span class="tag">Auto Dealer</span><h3>APEX — Luxury Cars</h3><p>Cinematic car hero, spec sheets and test-drive booking.</p></div></article>
+</div></div></section>
+
+<section><div class="wrap reveal">
+<p class="kicker">Case studies — sample</p><h2>How a premium rebuild changes a store</h2>
+<p class="lead">Sample case-study format. Replace with your real client stories and results when you have them.</p>
+<div class="case-grid">
+<article class="card"><span class="tag" style="color:var(--gold);font-weight:800;font-size:12px;letter-spacing:1.6px">SAMPLE · FASHION</span><h3 style="margin:10px 0">Clothing page → boutique store</h3><p><b style="color:#fff">Problem:</b> products posted as loose photos, orders lost in comments.<br><b style="color:#fff">Build:</b> gold-rail arranged store, size select, WhatsApp order.<br><b style="color:#fff">Result slot:</b> your real numbers go here.</p></article>
+<article class="card"><span class="tag" style="color:var(--gold);font-weight:800;font-size:12px;letter-spacing:1.6px">SAMPLE · RESTAURANT</span><h3 style="margin:10px 0">Menu photo → royal table site</h3><p><b style="color:#fff">Problem:</b> blurry menu images, booking by phone only.<br><b style="color:#fff">Build:</b> floating dish hero, arranged menu, table booking.<br><b style="color:#fff">Result slot:</b> your real numbers go here.</p></article>
+<article class="card"><span class="tag" style="color:var(--gold);font-weight:800;font-size:12px;letter-spacing:1.6px">SAMPLE · LUXURY</span><h3 style="margin:10px 0">Perfume seller → luxury brand</h3><p><b style="color:#fff">Problem:</b> premium product, cheap-looking page.<br><b style="color:#fff">Build:</b> black-gold floating bottle hero, shelf showcase.<br><b style="color:#fff">Result slot:</b> your real numbers go here.</p></article>
+</div></div></section>
+
+<section class="case"><div class="wrap reveal">
+<p class="kicker">Why choose us</p><h2>Premium design is a sales tool, not decoration</h2>
+<div class="case-grid">
+<article class="card"><p class="metric">3 sec</p><h3>To make a first impression</h3><p>Visitors judge your brand instantly. A luxury hero earns trust before they read a word.</p></article>
+<article class="card"><p class="metric">1 tap</p><h3>From product to WhatsApp</h3><p>No account, no friction. Customers order where they already chat — so more of them finish.</p></article>
+<article class="card"><p class="metric">24/7</p><h3>Your shop never closes</h3><p>An arranged, animated storefront sells while you sleep, on any phone, anywhere.</p></article>
+</div></div></section>
+
+<section id="process"><div class="wrap reveal">
+<p class="kicker">Our process</p><h2>From idea to live store in four steps</h2>
+<div class="steps">
+<div class="step"><div class="num">1</div><h3>Discover</h3><p>We learn your products, customers and the look you want — luxury, minimal or bold.</p></div>
+<div class="step"><div class="num">2</div><h3>Design</h3><p>Hero, product arrangement and animations designed as a sample you approve first.</p></div>
+<div class="step"><div class="num">3</div><h3>Build</h3><p>Cart, WhatsApp order, SEO and speed — tested on phone, tablet and desktop.</p></div>
+<div class="step"><div class="num">4</div><h3>Launch &amp; Grow</h3><p>Go live with social creatives and video ads that send buyers to your store.</p></div>
+</div>
+<div class="stats" style="margin-top:64px">
+<div><b data-count="7">7</b><span>Store concepts designed</span></div>
+<div><b data-count="16">16</b><span>Sections per agency site</span></div>
+<div><b data-count="100">100</b><span>% mobile responsive</span></div>
+<div><b data-count="4">4</b><span>Steps to launch</span></div>
+</div>
+</div></section>
+
+<section id="pricing" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap reveal">
+<p class="kicker">Pricing</p><h2>Sample packages — set your own prices</h2>
+<div class="plans">
+<article class="plan"><h3>Starter Store</h3><p class="amt">$499</p><p class="note">One-time · sample price</p>
+<ul><li>Premium store homepage</li><li>Up to 12 products arranged</li><li>WhatsApp ordering</li><li>Mobile-first design</li><li>Basic SEO setup</li></ul>
+<a class="btn ghost" href="#contact" data-plan="Starter Store ($499)">Choose Starter</a></article>
+<article class="plan hot"><span class="badge">MOST POPULAR</span><h3>Premium 3D Store</h3><p class="amt">$999</p><p class="note">One-time · sample price</p>
+<ul><li>Everything in Starter</li><li>3D animated hero section</li><li>Cart + size / colour select</li><li>Up to 40 products</li><li>Social media starter kit</li><li>Launch support</li></ul>
+<a class="btn" href="#contact" data-plan="Premium 3D Store ($999)">Choose Premium</a></article>
+<article class="plan"><h3>Brand + Store</h3><p class="amt">$1,799</p><p class="note">One-time · sample price</p>
+<ul><li>Everything in Premium</li><li>Logo &amp; brand identity</li><li>Product video ad (1)</li><li>Poster &amp; Reels templates</li><li>30 days priority support</li></ul>
+<a class="btn ghost" href="#contact" data-plan="Brand + Store ($1,799)">Choose Brand</a></article>
+</div></div></section>
+
+<section id="faq"><div class="wrap reveal">
+<p class="kicker" style="text-align:center">FAQ</p><h2 style="margin:0 auto;text-align:center">Questions, answered</h2>
+<div class="faq">
+<details><summary>How long does a store take? <span>＋</span></summary><p>A starter store sample is typically ready in a few days. Premium 3D stores take longer depending on product count and animations.</p></details>
+<details><summary>Can customers order on WhatsApp? <span>＋</span></summary><p>Yes. Every product can send a ready-made order message to your WhatsApp — name, size and price included.</p></details>
+<details><summary>Will it work on phones? <span>＋</span></summary><p>Every design is mobile-first and tested on phone, tablet and desktop before launch.</p></details>
+<details><summary>Can I change colours and prices later? <span>＋</span></summary><p>Yes — brand name, colours, products and prices are all yours to change. This page itself is a sample with placeholder pricing.</p></details>
+<details><summary>Do you also make videos and posters? <span>＋</span></summary><p>Yes: product video ads, Reels covers and posters in the same premium style as your store.</p></details>
+</div></div></section>
+
+<section id="contact" style="background:var(--bg2);border-top:1px solid var(--line)"><div class="wrap contact-grid reveal">
+<div>
+<p class="kicker">Start a project</p>
+<h2>Tell us what you sell. We'll make it look expensive.</h2>
+<p class="lead">Fill the form and send it on WhatsApp, or copy the message and paste it anywhere. Your number and email replace these sample details.</p>
+<p class="lead">📧 hello@youragency.com<br>💬 WhatsApp: +880 1XXX-XXXXXX<br>🌍 Serving clients worldwide</p>
+</div>
+<form id="leadForm">
+<label>Your name<input name="name" required placeholder="e.g. Rahim Uddin" autocomplete="name"></label>
+<label>Business type<select name="type"><option>Clothing / Fashion</option><option>Perfume / Beauty</option><option>Watch / Luxury</option><option>Restaurant / Food</option><option>Sneakers / Sport</option><option>Handbags</option><option>Luxury Cars</option><option>Other</option></select></label>
+<label>Package<select name="plan" id="planSelect"><option>Starter Store ($499)</option><option selected>Premium 3D Store ($999)</option><option>Brand + Store ($1,799)</option><option>Not sure yet</option></select></label>
+<label>Message<textarea name="msg" rows="4" placeholder="I sell… I want a store like…"></textarea></label>
+<button class="btn" type="submit" style="justify-content:center">💬 Prepare WhatsApp Message</button>
+<button class="btn ghost" type="button" id="copyBtn" style="justify-content:center">Copy Message Instead</button>
+<p id="formMsg" role="status"></p>
+<p class="note">Sample form: it prepares your message on this device — nothing is sent until you paste it into WhatsApp.</p>
+</form>
+</div></section>
+
+<footer><div class="wrap">
+<div class="foot">
+<div><a class="logo" href="#top">AUREX<span>.</span></a><p style="margin-top:14px">Premium websites, online stores and brand design for businesses that refuse to look ordinary. Sample agency site.</p></div>
+<div><h4>Services</h4><a href="#services">Online Stores</a><a href="#services">3D Websites</a><a href="#services">Brand Identity</a><a href="#services">Video Ads</a></div>
+<div><h4>Agency</h4><a href="#about">About</a><a href="#work">Portfolio</a><a href="#process">Process</a><a href="#pricing">Pricing</a></div>
+<div><h4>Contact</h4><a href="#contact">Start a Project</a><a href="#faq">FAQ</a><a href="#top">Back to Top ↑</a></div>
+</div>
+<div class="copy"><span>© 2026 AUREX Digital — sample website.</span><span>Made with premium 3D design ✦</span></div>
+</div></footer>
+
+<script>
+// mobile menu
+var burger=document.getElementById('burger'),menu=document.getElementById('menu');
+burger.addEventListener('click',function(){menu.classList.toggle('open')});
+menu.addEventListener('click',function(e){if(e.target.tagName==='A')menu.classList.remove('open')});
+// marquee duplicate for seamless loop
+var track=document.getElementById('track');track.innerHTML+=track.innerHTML;
+// reveal on scroll
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+// counters
+var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;cio.unobserve(e.target);
+var end=+e.target.dataset.count,t0=null;
+function step(t){if(!t0)t0=t;var p=Math.min((t-t0)/1200,1);e.target.textContent=Math.round(end*p);if(p<1)requestAnimationFrame(step)}
+requestAnimationFrame(step)})},{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(function(el){cio.observe(el)});
+// hero tilt (desktop pointer only)
+var stage=document.getElementById('stage'),heroImg=document.getElementById('heroImg');
+stage.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;
+var r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+heroImg.style.transform='rotateY('+(x*10)+'deg) rotateX('+(-y*10)+'deg) scale(1.02)'});
+stage.addEventListener('pointerleave',function(){heroImg.style.transform=''});
+// portfolio filter
+document.getElementById('filters').addEventListener('click',function(e){
+if(e.target.tagName!=='BUTTON')return;
+this.querySelectorAll('button').forEach(function(b){b.classList.remove('on')});
+e.target.classList.add('on');var f=e.target.dataset.f;
+document.querySelectorAll('.work').forEach(function(w){w.classList.toggle('hide',f!=='all'&&w.dataset.c!==f)})});
+// pricing -> preselect plan
+document.querySelectorAll('[data-plan]').forEach(function(a){a.addEventListener('click',function(){
+document.getElementById('planSelect').value=a.dataset.plan})});
+// lead form -> WhatsApp-ready message (copied; no fake send)
+function buildMsg(){var f=document.getElementById('leadForm');
+return 'Hello! I want a premium website.\nName: '+f.name.value+'\nBusiness: '+f.type.value+'\nPackage: '+f.plan.value+'\nMessage: '+(f.msg.value||'-')}
+function copyMsg(){var m=buildMsg();
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(m).then(function(){
+document.getElementById('formMsg').textContent='✓ Message copied — paste it into WhatsApp to send.'},function(){fallback()})}
+else fallback();
+function fallback(){var ta=document.createElement('textarea');ta.value=m;document.body.appendChild(ta);ta.select();
+try{document.execCommand('copy');document.getElementById('formMsg').textContent='✓ Message copied — paste it into WhatsApp to send.'}
+catch(err){document.getElementById('formMsg').textContent=m}
+ta.remove()}}
+document.getElementById('leadForm').addEventListener('submit',function(e){e.preventDefault();copyMsg()});
+document.getElementById('copyBtn').addEventListener('click',copyMsg);
+</script>
+</body>
+</html>
