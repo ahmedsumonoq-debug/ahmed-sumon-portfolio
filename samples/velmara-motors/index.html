@@ -1,5 +1,719 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VELMARA MOTORS — Ahmed Sumon</title><meta name="description" content="VELMARA MOTORS premium website sample by Ahmed Sumon."><style>*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#0b0b10;color:#fff}header{padding:80px 8vw;background:linear-gradient(135deg,#000000,#d4af37)}.tag{letter-spacing:3px;text-transform:uppercase;font-size:13px;opacity:.9}h1{font-size:clamp(40px,7vw,76px);margin:12px 0}p.lead{font-size:20px;max-width:680px;line-height:1.6}.btn{display:inline-block;background:#fff;color:#111;padding:14px 26px;border-radius:30px;text-decoration:none;font-weight:700;margin:8px 8px 0 0}.ghost{background:transparent;color:#fff;border:2px solid #fff}section{padding:50px 8vw}h2{font-size:34px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}.card{background:#17171f;border:1px solid #2a2a35;border-radius:20px;padding:18px}.visual{height:170px;border-radius:14px;display:flex;align-items:center;justify-content:center}.visual span{font-size:64px;font-weight:800;color:rgba(255,255,255,.85)}.price{color:#d4af37;font-weight:800;font-size:20px}button{background:#d4af37;border:0;padding:12px 20px;border-radius:24px;font-weight:700;cursor:pointer;width:100%}.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}.feat div{background:#17171f;border-radius:18px;padding:24px}footer{padding:40px 8vw;border-top:1px solid #2a2a35;color:#bbb}a{color:#d4af37}</style></head><body><header><div class="tag">Luxury Cars · Premium Sample</div><h1>VELMARA MOTORS</h1><p class="lead">A black-and-gold luxury car showroom — car listings, EMI calculator and WhatsApp test-drive booking.</p><a class="btn" href="https://wa.me/8801721413184?text=I%20want%20a%20website%20like%20VELMARA MOTORS">Order on WhatsApp</a><a class="btn ghost" href="../../">← Back to Portfolio</a><p>Cart: <b id="cart">0</b> item(s)</p></header>
-<section><h2>Collection</h2><div class="grid"><article class="card"><div class="visual" style="background:linear-gradient(135deg,#000000,#d4af37)"><span>V</span></div><h3>Velmara GT Coupe</h3><p class="price">৳1.85 Cr</p><button onclick="add(this)">Add to Cart</button></article><article class="card"><div class="visual" style="background:linear-gradient(135deg,#000000,#d4af37)"><span>V</span></div><h3>Velmara SUV Prestige</h3><p class="price">৳1.45 Cr</p><button onclick="add(this)">Add to Cart</button></article><article class="card"><div class="visual" style="background:linear-gradient(135deg,#000000,#d4af37)"><span>V</span></div><h3>Velmara Sedan Royal</h3><p class="price">৳98 Lakh</p><button onclick="add(this)">Add to Cart</button></article><article class="card"><div class="visual" style="background:linear-gradient(135deg,#000000,#d4af37)"><span>V</span></div><h3>Velmara Roadster</h3><p class="price">৳2.40 Cr</p><button onclick="add(this)">Add to Cart</button></article></div></section>
-<section><h2>Why this design sells</h2><div class="feat"><div><h3>Mobile-first</h3><p>Fast, clean layout that looks premium on every phone.</p></div><div><h3>WhatsApp ordering</h3><p>Customers order in one tap — no complicated checkout.</p></div><div><h3>SEO ready</h3><p>Proper titles, structure and speed for Google visibility.</p></div></div></section>
-<footer>Sample website designed by <b>Ahmed Sumon</b> — Premium Website + Facebook Marketing for Small Business. Prices shown are sample prices. <a href="../../">Back to Portfolio</a></footer>
-<script>let c=0;function add(b){c++;document.getElementById('cart').textContent=c;b.textContent='Added ✓';setTimeout(()=>b.textContent='Add to Cart',1200)}</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>VELMARA MOTORS — Luxury Car Showroom, Dhaka</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050505; --bg2:#0b0b0d; --panel:#101013; --line:rgba(201,162,75,.22);
+  --gold:#c9a24b; --gold2:#eed9a4; --red:#d90429; --ink:#f4efe4; --mut:#a49c8c;
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:"Manrope",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);overflow-x:hidden;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{display:block;max-width:100%}
+button,input,select{font-family:inherit;min-height:44px}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--gold);color:#000}
+
+/* ---------- NAV ---------- */
+nav{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;justify-content:space-between;
+  padding:14px clamp(16px,4vw,48px);background:linear-gradient(180deg,rgba(0,0,0,.85),rgba(0,0,0,0));
+  transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+nav.solid{background:rgba(5,5,5,.88);backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+.logo{font-family:var(--serif);font-size:26px;letter-spacing:.34em;font-weight:600}
+.logo b{color:var(--gold);font-weight:600}
+.logo small{display:block;font-family:var(--sans);font-size:8.5px;letter-spacing:.52em;color:var(--mut);margin-top:1px}
+.navlinks{display:flex;gap:30px;font-size:12px;letter-spacing:.22em;font-weight:600}
+.navlinks a{padding:10px 2px;opacity:.85;transition:.3s}
+.navlinks a:hover{opacity:1;color:var(--gold2)}
+.navcta{border:1px solid var(--gold);color:var(--gold2);padding:11px 20px;font-size:11px;letter-spacing:.24em;
+  font-weight:700;border-radius:999px;transition:.3s;background:rgba(201,162,75,.06)}
+.navcta:hover{background:var(--gold);color:#000}
+@media(max-width:760px){.navlinks{display:none}.logo{font-size:21px}}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;
+  padding:110px clamp(16px,4vw,48px) 0;overflow:hidden;
+  background:radial-gradient(90% 60% at 50% 0%,#1a1710 0%,#050505 62%)}
+#gl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-glow{position:absolute;left:50%;top:16%;width:min(900px,120vw);aspect-ratio:2/1;transform:translateX(-50%);
+  background:radial-gradient(50% 50% at 50% 50%,rgba(201,162,75,.20),transparent 70%);pointer-events:none}
+.hero-copy{position:relative;z-index:5;text-align:center;max-width:980px;margin:0 auto}
+.eyebrow{font-size:11px;letter-spacing:.5em;color:var(--gold);font-weight:700;text-transform:uppercase}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(44px,8.4vw,104px);line-height:1.02;margin:18px 0 6px}
+h1 em{font-style:italic;background:linear-gradient(100deg,#8a6a24,var(--gold2) 45%,#8a6a24);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{color:var(--mut);font-size:clamp(14px,2vw,17px);line-height:1.7;max-width:620px;margin:14px auto 0}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 30px;border-radius:999px;font-size:12px;
+  letter-spacing:.22em;font-weight:800;cursor:pointer;border:1px solid transparent;transition:.35s}
+.btn-gold{background:linear-gradient(120deg,#a37f2c,var(--gold) 50%,#e6c87a);color:#0a0800;
+  box-shadow:0 12px 40px rgba(201,162,75,.35)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 18px 50px rgba(201,162,75,.5)}
+.btn-ghost{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.25);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold2)}
+.btn-wa{background:#128c4b;color:#fff}
+.btn-wa:hover{background:#17a657;transform:translateY(-2px)}
+
+/* three-car stage */
+.stage{position:relative;z-index:4;margin-top:clamp(10px,3vh,34px);perspective:1400px}
+.stage-inner{display:flex;align-items:flex-end;justify-content:center;transform-style:preserve-3d;will-change:transform}
+.car-slot{position:relative;flex:0 0 auto;cursor:pointer}
+.car-slot img{width:100%;height:100%;object-fit:cover;border-radius:14px 14px 0 0;
+  -webkit-mask-image:linear-gradient(180deg,#000 78%,transparent 99%);
+          mask-image:linear-gradient(180deg,#000 78%,transparent 99%)}
+.slot-side{width:min(30vw,430px);aspect-ratio:4/3.1;filter:brightness(.82) saturate(.92);z-index:1}
+.slot-left{transform:rotateY(16deg) translateX(4%);transform-origin:right bottom}
+.slot-right{transform:rotateY(-16deg) translateX(-4%);transform-origin:left bottom}
+.slot-centre{width:min(46vw,660px);aspect-ratio:16/10.4;z-index:3;margin:0 -3vw}
+.slot-centre img{box-shadow:0 -30px 120px rgba(217,4,41,.28)}
+.car-tag{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);white-space:nowrap;z-index:5;
+  background:rgba(0,0,0,.62);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;
+  padding:8px 16px;font-size:11px;letter-spacing:.18em;font-weight:700}
+.car-tag span{color:var(--gold2)}
+.floor{position:relative;z-index:2;height:64px;margin-top:-6px;
+  background:radial-gradient(60% 100% at 50% 0%,rgba(201,162,75,.28),transparent 70%),
+             linear-gradient(180deg,rgba(255,255,255,.07),transparent);
+  border-top:1px solid rgba(201,162,75,.35)}
+.scroll-hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:6;color:var(--mut);
+  font-size:10px;letter-spacing:.4em;text-align:center}
+.scroll-hint::after{content:"";display:block;width:1px;height:34px;margin:8px auto 0;
+  background:linear-gradient(180deg,var(--gold),transparent);animation:drip 2s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}
+  56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(max-width:760px){
+  .hero{padding-top:92px}
+  .slot-side{width:31vw;aspect-ratio:3/3.4}
+  .slot-centre{width:58vw;aspect-ratio:4/3.6;margin:0 -6vw}
+  .car-tag{font-size:9px;padding:6px 10px;letter-spacing:.1em}
+  .slot-side .car-tag{display:none}
+}
+
+/* ---------- MARQUEE + STATS ---------- */
+.marquee{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:18px 0}
+.marquee-track{display:flex;gap:64px;width:max-content;animation:slide 30s linear infinite;
+  font-family:var(--serif);font-size:22px;letter-spacing:.3em;color:#6f675a;white-space:nowrap}
+.marquee-track b{color:var(--gold);font-weight:500}
+@keyframes slide{to{transform:translateX(-50%)}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);max-width:1180px;margin:0 auto;
+  padding:56px clamp(16px,4vw,48px);gap:24px;text-align:center}
+.stat b{font-family:var(--serif);font-size:clamp(34px,5vw,54px);font-weight:500;color:var(--gold2)}
+.stat p{color:var(--mut);font-size:11px;letter-spacing:.26em;text-transform:uppercase;margin-top:6px}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------- SECTIONS ---------- */
+section{padding:clamp(64px,9vw,120px) clamp(16px,4vw,48px);max-width:1320px;margin:0 auto}
+.sec-head{text-align:center;max-width:760px;margin:0 auto 48px}
+.sec-head h2{font-family:var(--serif);font-weight:500;font-size:clamp(36px,5.6vw,62px);line-height:1.08;margin:14px 0}
+.sec-head h2 em{font-style:italic;color:var(--gold2)}
+.sec-head p{color:var(--mut);line-height:1.75;font-size:15px}
+.rule{width:72px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:22px auto 0}
+
+/* filters */
+.filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:40px}
+.chip{background:transparent;border:1px solid rgba(255,255,255,.18);color:var(--ink);border-radius:999px;
+  padding:11px 24px;font-size:11px;letter-spacing:.22em;font-weight:700;cursor:pointer;transition:.3s}
+.chip:hover{border-color:var(--gold)}
+.chip.on{background:var(--gold);border-color:var(--gold);color:#000}
+
+/* car grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:26px}
+.card{background:linear-gradient(180deg,#131316,#0a0a0c);border:1px solid rgba(255,255,255,.07);
+  border-radius:20px;overflow:hidden;cursor:pointer;transition:border-color .35s,box-shadow .35s;
+  transform-style:preserve-3d;will-change:transform}
+.card:hover{border-color:var(--line);box-shadow:0 30px 70px rgba(0,0,0,.65),0 0 0 1px rgba(201,162,75,.12)}
+.card-img{position:relative;aspect-ratio:16/10.5;overflow:hidden}
+.card-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.card:hover .card-img img{transform:scale(1.08)}
+.card-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.72))}
+.badge{position:absolute;top:14px;left:14px;z-index:2;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);
+  border:1px solid var(--line);color:var(--gold2);font-size:10px;letter-spacing:.2em;font-weight:700;
+  padding:6px 12px;border-radius:999px}
+.card-price{position:absolute;left:18px;bottom:14px;z-index:2;font-family:var(--serif);font-size:27px;color:#fff}
+.card-price small{display:block;font-family:var(--sans);font-size:9.5px;letter-spacing:.3em;color:var(--gold2)}
+.card-body{padding:20px 20px 22px}
+.card-body h3{font-family:var(--serif);font-size:25px;font-weight:600;line-height:1.15}
+.card-body .trim{color:var(--mut);font-size:12.5px;margin:4px 0 16px;letter-spacing:.04em}
+.specs{display:flex;gap:8px;flex-wrap:wrap}
+.spec{font-size:11px;font-weight:600;color:#cfc7b4;background:rgba(255,255,255,.045);
+  border:1px solid rgba(255,255,255,.07);padding:7px 11px;border-radius:8px}
+.card-cta{display:flex;justify-content:space-between;align-items:center;margin-top:18px;
+  padding-top:16px;border-top:1px solid rgba(255,255,255,.07);font-size:11px;letter-spacing:.22em;font-weight:800}
+.card-cta .view{color:var(--gold2)}
+.card-cta .emi{color:var(--mut);letter-spacing:.05em;font-weight:600}
+.card.hide{display:none}
+
+/* interior feature */
+.feature{position:relative;border-radius:26px;overflow:hidden;min-height:520px;display:flex;align-items:flex-end;
+  border:1px solid rgba(255,255,255,.08)}
+.feature img.bg{position:absolute;inset:-12% 0;width:100%;height:124%;object-fit:cover;will-change:transform}
+.feature::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(0,0,0,.88) 8%,rgba(0,0,0,.35) 55%,transparent)}
+.feature-copy{position:relative;z-index:2;padding:clamp(28px,5vw,64px);max-width:620px}
+.feature-copy h2{font-family:var(--serif);font-weight:500;font-size:clamp(34px,5vw,56px);line-height:1.08;margin:12px 0}
+.feature-copy p{color:#d8d0bf;line-height:1.8;font-size:15px;margin-bottom:26px}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.svc-card{background:var(--panel);border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:32px 26px;
+  transition:.35s;position:relative;overflow:hidden}
+.svc-card::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 0%,rgba(201,162,75,.14),transparent);
+  opacity:0;transition:.4s}
+.svc-card:hover{border-color:var(--line);transform:translateY(-5px)}
+.svc-card:hover::before{opacity:1}
+.svc-card .no{font-family:var(--serif);font-size:44px;color:transparent;-webkit-text-stroke:1px var(--gold);line-height:1}
+.svc-card h3{font-family:var(--serif);font-size:24px;font-weight:600;margin:16px 0 10px}
+.svc-card p{color:var(--mut);font-size:14px;line-height:1.75}
+
+/* test drive */
+.drive{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,70px);align-items:center}
+.drive h2{font-family:var(--serif);font-weight:500;font-size:clamp(36px,5.4vw,60px);line-height:1.08;margin:14px 0}
+.drive h2 em{font-style:italic;color:var(--gold2)}
+.drive .lead{color:var(--mut);line-height:1.8;font-size:15px}
+.drive ul{list-style:none;margin-top:26px;display:grid;gap:14px}
+.drive li{display:flex;gap:14px;align-items:flex-start;color:#ddd5c3;font-size:14.5px;line-height:1.6}
+.drive li::before{content:"◆";color:var(--gold);font-size:11px;margin-top:4px}
+form.book{background:linear-gradient(180deg,#141417,#0b0b0d);border:1px solid var(--line);
+  border-radius:24px;padding:clamp(24px,4vw,40px);box-shadow:0 40px 90px rgba(0,0,0,.6)}
+form.book h3{font-family:var(--serif);font-size:28px;font-weight:600;margin-bottom:6px}
+form.book .sub{color:var(--mut);font-size:13px;margin-bottom:24px;line-height:1.6}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:10.5px;letter-spacing:.26em;font-weight:700;color:var(--gold2);margin-bottom:8px}
+.field input,.field select{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);
+  border-radius:12px;color:var(--ink);padding:14px 16px;font-size:15px;outline:none;transition:.3s;color-scheme:dark}
+.field input:focus,.field select:focus{border-color:var(--gold);background:rgba(201,162,75,.05)}
+.field select option{background:#141417}
+form.book .btn{width:100%;justify-content:center;margin-top:6px}
+.form-note{font-size:12px;color:var(--mut);text-align:center;margin-top:14px;line-height:1.6}
+@media(max-width:860px){.drive{grid-template-columns:1fr}}
+
+/* footer */
+footer{border-top:1px solid var(--line);background:var(--bg2);padding:64px clamp(16px,4vw,48px) 40px;text-align:center}
+footer .logo{font-size:30px}
+.foot-links{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin:28px 0;font-size:11px;
+  letter-spacing:.24em;font-weight:700}
+.foot-links a{padding:10px 2px;opacity:.8}.foot-links a:hover{color:var(--gold2);opacity:1}
+footer p{color:#6f675a;font-size:12.5px;line-height:1.8;max-width:640px;margin:0 auto}
+
+/* floating WhatsApp */
+.wa-float{position:fixed;right:18px;z-index:55;width:58px;height:58px;border-radius:50%;
+  bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:#128c4b;display:grid;place-items:center;box-shadow:0 14px 36px rgba(18,140,75,.45);
+  transition:.3s;animation:pulse 2.6s infinite}
+.wa-float:hover{transform:scale(1.08)}
+@keyframes pulse{0%,100%{box-shadow:0 14px 36px rgba(18,140,75,.45),0 0 0 0 rgba(18,140,75,.4)}
+  50%{box-shadow:0 14px 36px rgba(18,140,75,.45),0 0 0 14px rgba(18,140,75,0)}}
+
+/* modal */
+.overlay{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.78);backdrop-filter:blur(10px);
+  display:none;align-items:flex-end;justify-content:center;padding:0}
+.overlay.open{display:flex}
+.sheet{background:#0e0e10;border:1px solid var(--line);border-bottom:none;width:min(880px,100%);
+  max-height:92svh;overflow-y:auto;border-radius:26px 26px 0 0;animation:rise .45s cubic-bezier(.2,.8,.25,1)}
+@keyframes rise{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+@media(min-width:760px){.overlay{align-items:center;padding:28px}.sheet{border-radius:26px;border-bottom:1px solid var(--line)}}
+.sheet-img{position:relative;aspect-ratio:16/8.6}
+.sheet-img img{width:100%;height:100%;object-fit:cover}
+.sheet-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,#0e0e10)}
+.sheet-close{position:absolute;top:16px;right:16px;z-index:3;width:44px;height:44px;border-radius:50%;
+  background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:18px;cursor:pointer}
+.sheet-body{padding:6px clamp(22px,4vw,44px) 40px;margin-top:-46px;position:relative;z-index:2}
+.sheet-body h3{font-family:var(--serif);font-size:clamp(32px,5vw,46px);font-weight:600;line-height:1.1}
+.sheet-price{font-family:var(--serif);font-size:30px;color:var(--gold2);margin:8px 0 4px}
+.sheet-price small{font-family:var(--sans);font-size:11px;letter-spacing:.24em;color:var(--mut)}
+.sheet-desc{color:var(--mut);line-height:1.8;font-size:14.5px;margin:14px 0 24px}
+.spec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:12px;margin-bottom:28px}
+.spec-grid div{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:16px}
+.spec-grid b{display:block;font-family:var(--serif);font-size:22px;font-weight:600;color:#fff}
+.spec-grid span{font-size:10px;letter-spacing:.22em;color:var(--mut);text-transform:uppercase}
+.emi-box{border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:26px;background:rgba(201,162,75,.04)}
+.emi-box h4{font-family:var(--serif);font-size:22px;font-weight:600;margin-bottom:16px}
+.emi-row{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin:14px 0 6px}
+.emi-row b{color:var(--gold2)}
+input[type=range]{width:100%;accent-color:var(--gold);height:36px;cursor:pointer}
+.emi-out{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;
+  padding-top:16px;border-top:1px dashed rgba(201,162,75,.35)}
+.emi-out span{font-size:11px;letter-spacing:.22em;color:var(--mut)}
+.emi-out b{font-family:var(--serif);font-size:32px;color:#fff;font-weight:600}
+.sheet-btns{display:flex;gap:12px;flex-wrap:wrap}
+.sheet-btns .btn{flex:1;justify-content:center;min-width:200px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(36px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}.rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a class="logo" href="#top">VEL<b>MARA</b><small>MOTORS · DHAKA</small></a>
+  <div class="navlinks">
+    <a href="#collection">COLLECTION</a><a href="#experience">EXPERIENCE</a>
+    <a href="#services">SERVICES</a><a href="#testdrive">TEST DRIVE</a>
+  </div>
+  <a class="navcta" href="#testdrive">BOOK A DRIVE</a>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="hero-glow"></div>
+  <div class="hero-copy">
+    <p class="eyebrow">Dhaka's Private Luxury Showroom</p>
+    <h1>For Those Who Drive<br><em>Beyond Ordinary.</em></h1>
+    <p class="hero-sub">Hand-selected SUVs, sports cars and flagship sedans — imported, inspected and
+      delivered to your door anywhere in Bangladesh. Bank finance and trade-in arranged in-house.</p>
+    <div class="hero-btns">
+      <a class="btn btn-gold" href="#collection">EXPLORE THE COLLECTION</a>
+      <a class="btn btn-ghost" href="#testdrive">BOOK A TEST DRIVE</a>
+    </div>
+  </div>
+
+  <div class="stage" id="stage">
+    <div class="stage-inner" id="stageInner">
+      <div class="car-slot slot-side slot-left" data-car="0" role="button" tabindex="0" aria-label="View Range Rover Autobiography">
+        <img src="assets/hero-range.jpg" alt="Black Range Rover Autobiography in a dark studio">
+        <div class="car-tag">RANGE ROVER · <span>৳ 4.85 Cr</span></div>
+      </div>
+      <div class="car-slot slot-centre" data-car="1" role="button" tabindex="0" aria-label="View Porsche 911">
+        <img src="assets/hero-porsche.jpg" alt="Red Porsche 911 facing the camera in a dark studio">
+        <div class="car-tag">PORSCHE 911 · <span>৳ 5.60 Cr</span></div>
+      </div>
+      <div class="car-slot slot-side slot-right" data-car="2" role="button" tabindex="0" aria-label="View Rolls-Royce Cullinan">
+        <img src="assets/cullinan.jpg" alt="Black Rolls-Royce Cullinan emerging from darkness">
+        <div class="car-tag">CULLINAN · <span>৳ 9.75 Cr</span></div>
+      </div>
+    </div>
+    <div class="floor"></div>
+  </div>
+  <div class="scroll-hint">SCROLL</div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+<div class="stats">
+  <div class="stat rv"><b data-count="9">0</b><p>Flagships in stock</p></div>
+  <div class="stat rv"><b data-count="210">0</b><p>Point inspection</p></div>
+  <div class="stat rv"><b data-count="64">0</b><p>Districts delivered</p></div>
+  <div class="stat rv"><b data-count="7">0</b><p>Day doorstep delivery</p></div>
+</div>
+
+<section id="collection">
+  <div class="sec-head rv">
+    <p class="eyebrow">The Collection</p>
+    <h2>Nine Machines.<br><em>Zero Compromise.</em></h2>
+    <p>Every car below is physically in our Dhaka showroom — registered-ready, duty-paid and
+       inspected panel by panel. Tap any car for full specifications and monthly finance.</p>
+    <div class="rule"></div>
+  </div>
+  <div class="filters" id="filters">
+    <button class="chip on" data-f="all">ALL CARS</button>
+    <button class="chip" data-f="suv">SUV</button>
+    <button class="chip" data-f="sports">SPORTS</button>
+    <button class="chip" data-f="sedan">SEDAN</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="experience" style="padding-top:0">
+  <div class="feature rv">
+    <img class="bg" id="featureBg" src="assets/interior.jpg" alt="Luxury car interior at night with city lights through the windscreen">
+    <div class="feature-copy">
+      <p class="eyebrow">The Experience</p>
+      <h2>Silence, Leather<br>&amp; City Lights.</h2>
+      <p>Step inside before you decide. Our private lounge lets you sit in every flagship,
+         feel the materials and hear the engine — with coffee, no pressure and no crowd.</p>
+      <a class="btn btn-gold" href="#testdrive">RESERVE YOUR VISIT</a>
+    </div>
+  </div>
+</section>
+
+<section id="services" style="padding-top:0">
+  <div class="sec-head rv">
+    <p class="eyebrow">Ownership, Handled</p>
+    <h2>Everything After<br><em>The Handshake.</em></h2>
+    <div class="rule"></div>
+  </div>
+  <div class="svc">
+    <div class="svc-card rv"><div class="no">01</div><h3>Import on Order</h3>
+      <p>Want a colour or trim we don't stock? We source from Japan, UK and UAE auctions, handle
+         duty, shipping and BRTA registration — one fixed price, quoted before you commit.</p></div>
+    <div class="svc-card rv"><div class="no">02</div><h3>Bank Finance</h3>
+      <p>Up to 70% finance through partner banks with approval support from our desk.
+         See your exact monthly figure on every car in the collection above.</p></div>
+    <div class="svc-card rv"><div class="no">03</div><h3>Trade-In</h3>
+      <p>Your current car valued at market rate within one visit and adjusted against your
+         purchase — paperwork and name transfer handled by us.</p></div>
+    <div class="svc-card rv"><div class="no">04</div><h3>Doorstep Delivery</h3>
+      <p>Detailed, fuelled and registered at your address anywhere in Bangladesh,
+         with a walkthrough of every feature before we hand over the keys.</p></div>
+  </div>
+</section>
+
+<section id="testdrive" style="padding-top:0">
+  <div class="drive">
+    <div class="rv">
+      <p class="eyebrow">Test Drive</p>
+      <h2>Feel It Before<br><em>You Own It.</em></h2>
+      <p class="lead">Pick a car, pick a day — we bring it to your home or office in Dhaka,
+         or host you at the showroom. Thirty minutes behind the wheel tells you more
+         than any brochure.</p>
+      <ul>
+        <li>Home test drive inside Dhaka city, showroom drive any day 10am–9pm</li>
+        <li>Full inspection report and auction sheet shown before you drive</li>
+        <li>No booking fee, no obligation — decide after the drive</li>
+      </ul>
+    </div>
+    <form class="book rv" id="bookForm">
+      <h3>Book Your Drive</h3>
+      <p class="sub">Fill this in and confirm on WhatsApp — we reply within showroom hours.</p>
+      <div class="field"><label for="fName">YOUR NAME</label>
+        <input id="fName" type="text" placeholder="e.g. Arif Chowdhury" autocomplete="name" required></div>
+      <div class="field"><label for="fPhone">PHONE / WHATSAPP</label>
+        <input id="fPhone" type="tel" placeholder="01XXXXXXXXX" autocomplete="tel" required></div>
+      <div class="field"><label for="fCar">CHOOSE YOUR CAR</label>
+        <select id="fCar" required></select></div>
+      <div class="field"><label for="fDate">PREFERRED DATE</label>
+        <input id="fDate" type="date" required></div>
+      <button class="btn btn-wa" type="submit">CONFIRM ON WHATSAPP →</button>
+      <p class="form-note">Opens WhatsApp with your booking ready to send. Nothing is charged.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <a class="logo" href="#top">VEL<b>MARA</b><small>MOTORS · DHAKA</small></a>
+  <div class="foot-links">
+    <a href="#collection">COLLECTION</a><a href="#experience">EXPERIENCE</a>
+    <a href="#services">SERVICES</a><a href="#testdrive">TEST DRIVE</a>
+  </div>
+  <p>Gulshan Avenue, Dhaka · Open every day 10am–9pm<br>
+     Sample showroom website — car prices shown are illustrative. Your dealer's real stock,
+     prices and WhatsApp number go here.</p>
+</footer>
+
+<a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>
+</a>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Car details">
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<script src="assets/three.min.js"></script>
+<script>
+"use strict";
+var WA = "8801700000000"; /* sample number — replace with dealer's */
+function waLink(msg){ return "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg); }
+document.getElementById("waFloat").href = waLink("Assalamu alaikum, I want to know about your luxury car collection.");
+
+var CARS = [
+ {name:"Range Rover Autobiography", trim:"P530 · Santorini Black", cat:"suv", img:"assets/hero-range.jpg",
+  price:48500000, year:2024, km:"6,200 km", fuel:"Petrol", gear:"Automatic", engine:"4.4L V8", power:"530 hp", seats:"5 Seats",
+  desc:"The definitive luxury SUV. Air suspension that irons out Dhaka's roads, executive rear seats and a cabin quieter than most living rooms."},
+ {name:"Porsche 911 (993) Carrera", trim:"Guards Red · Collector Edition", cat:"sports", img:"assets/hero-porsche.jpg",
+  price:56000000, year:1997, km:"4,850 km", fuel:"Petrol", gear:"6-Speed Manual", engine:"4.0L Flat-6", power:"431 hp", seats:"4 Seats",
+  desc:"The last air-cooled 911 — a collector-grade icon rebuilt to modern standards. Analogue steering, a manual gearbox and a soundtrack no electric car will ever copy."},
+ {name:"Rolls-Royce Cullinan", trim:"Black Badge · Starlight Roof", cat:"suv", img:"assets/cullinan.jpg",
+  price:97500000, year:2024, km:"2,100 km", fuel:"Petrol", gear:"Automatic", engine:"6.75L V12", power:"600 hp", seats:"5 Seats",
+  desc:"Effortless, everywhere. The Black Badge Cullinan is the summit of the collection — arrive before you even step out."},
+ {name:"Mercedes-AMG G 63", trim:"Obsidian Black · Night Package", cat:"suv", img:"assets/hero-g63.jpg",
+  price:62500000, year:2024, km:"5,400 km", fuel:"Petrol", gear:"AMG Speedshift", engine:"4.0L V8 Biturbo", power:"585 hp", seats:"5 Seats",
+  desc:"A bank vault with a V8. Hand-built AMG power, three locking differentials and road presence nothing else matches."},
+ {name:"Lamborghini Huracán EVO", trim:"Nero Noctis · Lifting System", cat:"sports", img:"assets/huracan.jpg",
+  price:78000000, year:2023, km:"3,300 km", fuel:"Petrol", gear:"7-Speed DCT", engine:"5.2L V10", power:"640 hp", seats:"2 Seats",
+  desc:"Naturally aspirated theatre. 0–100 in 2.9 seconds and a V10 scream that turns every tunnel into a concert hall."},
+ {name:"BMW M4 Competition", trim:"Frozen Black · M Carbon Buckets", cat:"sports", img:"assets/bmw-m4.jpg",
+  price:29800000, year:2024, km:"7,900 km", fuel:"Petrol", gear:"8-Speed M Auto", engine:"3.0L Twin-Turbo I6", power:"510 hp", seats:"4 Seats",
+  desc:"The sharpest tool in the M division — drift analyser, carbon buckets and daily-driver manners when you want them."},
+ {name:"Audi RS Q8", trim:"Mythos Black · Carbon Package", cat:"suv", img:"assets/audi-rsq8.jpg",
+  price:34500000, year:2024, km:"8,600 km", fuel:"Petrol", gear:"8-Speed Tiptronic", engine:"4.0L V8 TFSI", power:"600 hp", seats:"5 Seats",
+  desc:"A supercar wearing an SUV suit. Quattro grip, adaptive air suspension and family space with 600 horsepower on tap."},
+ {name:"Mercedes-Benz S 580", trim:"Obsidian Black · Rear Executive", cat:"sedan", img:"assets/sclass.jpg",
+  price:41200000, year:2024, km:"5,050 km", fuel:"Petrol", gear:"9G-Tronic", engine:"4.0L V8", power:"510 hp", seats:"5 Seats",
+  desc:"The benchmark every other sedan is judged against. Rear-seat massage, Burmester 4D audio and first-class calm."},
+ {name:"Toyota Land Cruiser 300", trim:"ZX · Black · Full Option", cat:"suv", img:"assets/landcruiser.jpg",
+  price:26800000, year:2024, km:"9,800 km", fuel:"Diesel", gear:"10-Speed Auto", engine:"3.3L V6 Diesel", power:"306 hp", seats:"7 Seats",
+  desc:"Bangladesh's most trusted flagship. Seven seats, legendary resale and the ability to go anywhere, in any season."}
+];
+function crore(p){ return "৳ " + (p/10000000).toFixed(2).replace(/\.?0+$/,"") + " Crore"; }
+function lakh(p){ return "৳ " + Math.round(p/100000).toLocaleString("en-IN") + " Lakh"; }
+function monthly(price, downPct, years){
+  var loan = price * (1 - downPct/100), r = 0.115/12, n = years*12;
+  return Math.round(loan * r / (1 - Math.pow(1+r, -n)));
+}
+
+/* marquee */
+(function(){
+  var brands = ["PORSCHE","RANGE ROVER","ROLLS-ROYCE","MERCEDES-AMG","LAMBORGHINI","BMW M","AUDI SPORT","LAND CRUISER"];
+  var half = brands.map(function(b){ return "<span>" + b + "</span><b>◆</b>"; }).join("");
+  document.getElementById("marquee").innerHTML = half + half;
+})();
+
+/* grid */
+var grid = document.getElementById("grid");
+grid.innerHTML = CARS.map(function(c, i){
+  return '<article class="card" data-cat="' + c.cat + '" data-i="' + i + '" tabindex="0" role="button" aria-label="View ' + c.name + '">' +
+    '<div class="card-img"><span class="badge">' + c.year + ' · ' + c.km.toUpperCase() + '</span>' +
+    '<img loading="lazy" src="' + c.img + '" alt="' + c.name + '">' +
+    '<div class="card-price"><small>SHOWROOM PRICE</small>' + crore(c.price) + '</div></div>' +
+    '<div class="card-body"><h3>' + c.name + '</h3><p class="trim">' + c.trim + '</p>' +
+    '<div class="specs"><span class="spec">' + c.engine + '</span><span class="spec">' + c.power +
+    '</span><span class="spec">' + c.gear + '</span><span class="spec">' + c.fuel + '</span></div>' +
+    '<div class="card-cta"><span class="view">VIEW DETAILS →</span>' +
+    '<span class="emi">EMI from ' + lakh(monthly(c.price,30,5)) + '/mo</span></div></div></article>';
+}).join("");
+
+/* filters */
+document.getElementById("filters").addEventListener("click", function(e){
+  var btn = e.target.closest(".chip"); if(!btn) return;
+  this.querySelectorAll(".chip").forEach(function(x){ x.classList.remove("on"); });
+  btn.classList.add("on");
+  var f = btn.dataset.f;
+  grid.querySelectorAll(".card").forEach(function(card){
+    card.classList.toggle("hide", f !== "all" && card.dataset.cat !== f);
+  });
+});
+
+/* tilt on cards (desktop pointer) */
+if (window.matchMedia("(hover:hover)").matches){
+  grid.addEventListener("pointermove", function(e){
+    var card = e.target.closest(".card"); if(!card) return;
+    var r = card.getBoundingClientRect();
+    var x = (e.clientX - r.left)/r.width - .5, y = (e.clientY - r.top)/r.height - .5;
+    card.style.transform = "perspective(900px) rotateY(" + (x*7) + "deg) rotateX(" + (-y*7) + "deg) translateY(-4px)";
+  });
+  grid.addEventListener("pointerout", function(e){
+    var card = e.target.closest(".card"); if(card) card.style.transform = "";
+  });
+}
+
+/* detail modal */
+var overlay = document.getElementById("overlay"), sheet = document.getElementById("sheet");
+function openCar(i){
+  var c = CARS[i];
+  sheet.innerHTML =
+    '<div class="sheet-img"><img src="' + c.img + '" alt="' + c.name + '">' +
+    '<button class="sheet-close" id="sheetClose" aria-label="Close">✕</button></div>' +
+    '<div class="sheet-body"><p class="eyebrow">' + c.year + ' · ' + c.km + ' · ' + c.fuel + '</p>' +
+    '<h3>' + c.name + '</h3><p class="trim" style="color:var(--mut)">' + c.trim + '</p>' +
+    '<div class="sheet-price">' + crore(c.price) + ' <small>(' + lakh(c.price) + ')</small></div>' +
+    '<p class="sheet-desc">' + c.desc + '</p>' +
+    '<div class="spec-grid">' +
+      '<div><b>' + c.power + '</b><span>Power</span></div>' +
+      '<div><b>' + c.engine + '</b><span>Engine</span></div>' +
+      '<div><b>' + c.gear + '</b><span>Gearbox</span></div>' +
+      '<div><b>' + c.seats + '</b><span>Seating</span></div>' +
+    '</div>' +
+    '<div class="emi-box"><h4>Monthly Finance Calculator</h4>' +
+      '<div class="emi-row"><span>Down payment</span><b id="downVal">30% · ' + lakh(c.price*.3) + '</b></div>' +
+      '<input type="range" id="downRange" min="20" max="70" step="5" value="30" aria-label="Down payment percent">' +
+      '<div class="emi-row"><span>Loan period</span><b id="yearVal">5 years</b></div>' +
+      '<input type="range" id="yearRange" min="1" max="7" step="1" value="5" aria-label="Loan period in years">' +
+      '<div class="emi-out"><span>ESTIMATED EMI / MONTH</span><b id="emiOut"></b></div>' +
+      '<p style="font-size:11.5px;color:var(--mut);margin-top:10px">Indicative at 11.5% p.a. Final approval and rate by partner bank.</p>' +
+    '</div>' +
+    '<div class="sheet-btns">' +
+      '<a class="btn btn-wa" target="_blank" rel="noopener" href="' +
+        waLink("Assalamu alaikum, I am interested in the " + c.year + " " + c.name + " (" + crore(c.price) + "). Please share details.") +
+        '">ENQUIRE ON WHATSAPP</a>' +
+      '<button class="btn btn-gold" id="sheetDrive">BOOK TEST DRIVE</button>' +
+    '</div></div>';
+  overlay.classList.add("open");
+  document.body.style.overflow = "hidden";
+  sheet.scrollTop = 0;
+  var down = sheet.querySelector("#downRange"), yrs = sheet.querySelector("#yearRange");
+  function calc(){
+    sheet.querySelector("#downVal").textContent = down.value + "% · " + lakh(c.price * down.value/100);
+    sheet.querySelector("#yearVal").textContent = yrs.value + (yrs.value === "1" ? " year" : " years");
+    sheet.querySelector("#emiOut").textContent = lakh(monthly(c.price, +down.value, +yrs.value));
+  }
+  down.addEventListener("input", calc); yrs.addEventListener("input", calc); calc();
+  sheet.querySelector("#sheetClose").addEventListener("click", closeCar);
+  sheet.querySelector("#sheetDrive").addEventListener("click", function(){
+    closeCar();
+    document.getElementById("fCar").value = c.name;
+    document.getElementById("testdrive").scrollIntoView({behavior:"smooth"});
+  });
+}
+function closeCar(){ overlay.classList.remove("open"); document.body.style.overflow = ""; }
+overlay.addEventListener("click", function(e){ if(e.target === overlay) closeCar(); });
+document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeCar(); });
+grid.addEventListener("click", function(e){
+  var card = e.target.closest(".card"); if(card) openCar(+card.dataset.i);
+});
+grid.addEventListener("keydown", function(e){
+  var card = e.target.closest(".card");
+  if(card && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); openCar(+card.dataset.i); }
+});
+document.querySelectorAll(".car-slot").forEach(function(slot){
+  slot.addEventListener("click", function(){ openCar(+slot.dataset.car); });
+  slot.addEventListener("keydown", function(e){
+    if(e.key === "Enter" || e.key === " "){ e.preventDefault(); openCar(+slot.dataset.car); }
+  });
+});
+
+/* booking form */
+var carSelect = document.getElementById("fCar");
+carSelect.innerHTML = CARS.map(function(c){ return "<option>" + c.name + "</option>"; }).join("");
+var dateInput = document.getElementById("fDate");
+dateInput.min = new Date().toISOString().split("T")[0];
+document.getElementById("bookForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var name = document.getElementById("fName").value.trim();
+  var phone = document.getElementById("fPhone").value.trim();
+  var msg = "Assalamu alaikum, I am " + name + " (" + phone + "). I want to book a test drive of the " +
+            carSelect.value + " on " + dateInput.value + ". Please confirm my slot.";
+  window.open(waLink(msg), "_blank");
+});
+
+/* nav + parallax + counters + reveal */
+var nav = document.getElementById("nav");
+var stageInner = document.getElementById("stageInner");
+var featureBg = document.getElementById("featureBg");
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var ticking = false;
+window.addEventListener("scroll", function(){
+  if(ticking) return; ticking = true;
+  requestAnimationFrame(function(){
+    nav.classList.toggle("solid", window.scrollY > 40);
+    if(!reduced){
+      var y = window.scrollY;
+      if(y < window.innerHeight) stageInner.style.translate = "0 " + (y * .12) + "px";
+      var r = featureBg.parentElement.getBoundingClientRect();
+      if(r.bottom > 0 && r.top < window.innerHeight){
+        var p = (window.innerHeight - r.top) / (window.innerHeight + r.height);
+        featureBg.style.transform = "translateY(" + ((p - .5) * 70) + "px)";
+      }
+    }
+    ticking = false;
+  });
+}, {passive:true});
+
+/* hero 3D tilt follows pointer */
+if(!reduced && window.matchMedia("(hover:hover)").matches){
+  var hero = document.querySelector(".hero"), tx = 0, ty = 0, cx = 0, cy = 0;
+  hero.addEventListener("pointermove", function(e){
+    tx = (e.clientX / window.innerWidth - .5) * 10;
+    ty = (e.clientY / window.innerHeight - .5) * -6;
+  });
+  (function tiltLoop(){
+    cx += (tx - cx) * .06; cy += (ty - cy) * .06;
+    stageInner.style.transform = "rotateY(" + cx + "deg) rotateX(" + cy + "deg)";
+    requestAnimationFrame(tiltLoop);
+  })();
+}
+
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+    if(!en.isIntersecting) return;
+    en.target.classList.add("in");
+    var num = en.target.querySelector("[data-count]");
+    if(num && !num.dataset.done){
+      num.dataset.done = 1;
+      var target = +num.dataset.count, t0 = performance.now();
+      (function count(t){
+        var p = Math.min((t - t0) / 1400, 1);
+        num.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + (target > 20 ? "+" : "");
+        if(p < 1) requestAnimationFrame(count);
+      })(t0);
+    }
+    io.unobserve(en.target);
+  });
+}, {threshold:.01, rootMargin:"0px 0px 12% 0px"});
+document.querySelectorAll(".rv").forEach(function(el){ io.observe(el); });
+
+/* ---------- three.js gold-dust showroom atmosphere ---------- */
+(function(){
+  try{
+    var canvas = document.getElementById("gl");
+    var renderer = new THREE.WebGLRenderer({canvas:canvas, alpha:true, antialias:true});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    var scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x050505, 0.045);
+    var camera = new THREE.PerspectiveCamera(58, 1, .1, 100);
+    camera.position.set(0, 1.6, 11);
+
+    /* soft round sprite so points are not squares */
+    var cv = document.createElement("canvas"); cv.width = cv.height = 64;
+    var ctx = cv.getContext("2d");
+    var grad = ctx.createRadialGradient(32,32,0,32,32,32);
+    grad.addColorStop(0,"rgba(255,240,200,1)"); grad.addColorStop(.4,"rgba(201,162,75,.7)");
+    grad.addColorStop(1,"rgba(201,162,75,0)");
+    ctx.fillStyle = grad; ctx.fillRect(0,0,64,64);
+    var sprite = new THREE.CanvasTexture(cv);
+
+    function makeDust(count, size, color, opacity){
+      var pos = new Float32Array(count * 3);
+      for(var i = 0; i < count; i++){
+        pos[i*3]   = (Math.random() - .5) * 26;
+        pos[i*3+1] = Math.random() * 9 - 2.4;
+        pos[i*3+2] = (Math.random() - .5) * 10 - 1;
+      }
+      var geo = new THREE.BufferGeometry();
+      geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+      var mat = new THREE.PointsMaterial({size:size, map:sprite, color:color, transparent:true,
+        opacity:opacity, depthWrite:false, blending:THREE.AdditiveBlending});
+      var pts = new THREE.Points(geo, mat);
+      scene.add(pts);
+      return pts;
+    }
+    var dustA = makeDust(420, .14, 0xeed9a4, .85);
+    var dustB = makeDust(260, .07, 0xc9a24b, .6);
+
+    /* rotating gold halo rings behind the cars */
+    var ringMat = new THREE.MeshBasicMaterial({color:0xc9a24b, transparent:true, opacity:.34});
+    var ring1 = new THREE.Mesh(new THREE.TorusGeometry(4.6, .012, 8, 160), ringMat);
+    ring1.position.set(0, 1.4, -3.4); scene.add(ring1);
+    var ring2 = new THREE.Mesh(new THREE.TorusGeometry(5.6, .008, 8, 160),
+      new THREE.MeshBasicMaterial({color:0x8a6a24, transparent:true, opacity:.22}));
+    ring2.position.copy(ring1.position); scene.add(ring2);
+
+    /* showroom floor grid fading into fog */
+    var gridHelper = new THREE.GridHelper(40, 40, 0xc9a24b, 0x2a2416);
+    gridHelper.material.transparent = true; gridHelper.material.opacity = .16;
+    gridHelper.position.y = -2.6; scene.add(gridHelper);
+
+    var mx = 0, my = 0;
+    window.addEventListener("pointermove", function(e){
+      mx = e.clientX / window.innerWidth - .5;
+      my = e.clientY / window.innerHeight - .5;
+    }, {passive:true});
+
+    function resize(){
+      var w = canvas.clientWidth, h = canvas.clientHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h; camera.updateProjectionMatrix();
+    }
+    window.addEventListener("resize", resize); resize();
+
+    var clock = new THREE.Clock();
+    (function animate(){
+      requestAnimationFrame(animate);
+      var t = clock.getElapsedTime();
+      dustA.rotation.y = t * .022; dustB.rotation.y = -t * .016;
+      dustA.position.y = Math.sin(t * .35) * .22;
+      ring1.rotation.z = t * .07; ring1.rotation.x = Math.sin(t * .22) * .14;
+      ring2.rotation.z = -t * .05; ring2.rotation.y = Math.sin(t * .18) * .2;
+      camera.position.x += (mx * 1.7 - camera.position.x) * .04;
+      camera.position.y += (1.6 - my * .9 - camera.position.y) * .04;
+      camera.lookAt(0, 1.1, 0);
+      renderer.render(scene, camera);
+    })();
+  }catch(err){ /* hero still looks complete without WebGL */ }
+})();
+</script>
+</body>
+</html>
