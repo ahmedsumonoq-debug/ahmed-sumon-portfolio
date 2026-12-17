@@ -1,5 +1,460 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VELORA — Ahmed Sumon</title><meta name="description" content="VELORA premium website sample by Ahmed Sumon."><style>*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#0b0b10;color:#fff}header{padding:80px 8vw;background:linear-gradient(135deg,#7a1f2b,#e8b4b8)}.tag{letter-spacing:3px;text-transform:uppercase;font-size:13px;opacity:.9}h1{font-size:clamp(40px,7vw,76px);margin:12px 0}p.lead{font-size:20px;max-width:680px;line-height:1.6}.btn{display:inline-block;background:#fff;color:#111;padding:14px 26px;border-radius:30px;text-decoration:none;font-weight:700;margin:8px 8px 0 0}.ghost{background:transparent;color:#fff;border:2px solid #fff}section{padding:50px 8vw}h2{font-size:34px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}.card{background:#17171f;border:1px solid #2a2a35;border-radius:20px;padding:18px}.visual{height:170px;border-radius:14px;display:flex;align-items:center;justify-content:center}.visual span{font-size:64px;font-weight:800;color:rgba(255,255,255,.85)}.price{color:#e8b4b8;font-weight:800;font-size:20px}button{background:#e8b4b8;border:0;padding:12px 20px;border-radius:24px;font-weight:700;cursor:pointer;width:100%}.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}.feat div{background:#17171f;border-radius:18px;padding:24px}footer{padding:40px 8vw;border-top:1px solid #2a2a35;color:#bbb}a{color:#e8b4b8}</style></head><body><header><div class="tag">Handbag Store · Premium Sample</div><h1>VELORA</h1><p class="lead">Colourful handbags with price tags — cart and WhatsApp order in a bright, premium storefront.</p><a class="btn" href="https://wa.me/8801721413184?text=I%20want%20a%20website%20like%20VELORA">Order on WhatsApp</a><a class="btn ghost" href="../../">← Back to Portfolio</a><p>Cart: <b id="cart">0</b> item(s)</p></header>
-<section><h2>Collection</h2><div class="grid"><article class="card"><div class="visual" style="background:linear-gradient(135deg,#7a1f2b,#e8b4b8)"><span>V</span></div><h3>Velora Tote Rose</h3><p class="price">৳3,499</p><button onclick="add(this)">Add to Cart</button></article><article class="card"><div class="visual" style="background:linear-gradient(135deg,#7a1f2b,#e8b4b8)"><span>V</span></div><h3>Velora Mini Cream</h3><p class="price">৳2,799</p><button onclick="add(this)">Add to Cart</button></article><article class="card"><div class="visual" style="background:linear-gradient(135deg,#7a1f2b,#e8b4b8)"><span>V</span></div><h3>Velora Sling Noir</h3><p class="price">৳3,199</p><button onclick="add(this)">Add to Cart</button></article><article class="card"><div class="visual" style="background:linear-gradient(135deg,#7a1f2b,#e8b4b8)"><span>V</span></div><h3>Velora Shopper Tan</h3><p class="price">৳3,999</p><button onclick="add(this)">Add to Cart</button></article></div></section>
-<section><h2>Why this design sells</h2><div class="feat"><div><h3>Mobile-first</h3><p>Fast, clean layout that looks premium on every phone.</p></div><div><h3>WhatsApp ordering</h3><p>Customers order in one tap — no complicated checkout.</p></div><div><h3>SEO ready</h3><p>Proper titles, structure and speed for Google visibility.</p></div></div></section>
-<footer>Sample website designed by <b>Ahmed Sumon</b> — Premium Website + Facebook Marketing for Small Business. Prices shown are sample prices. <a href="../../">Back to Portfolio</a></footer>
-<script>let c=0;function add(b){c++;document.getElementById('cart').textContent=c;b.textContent='Added ✓';setTimeout(()=>b.textContent='Add to Cart',1200)}</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>VELORA — Handbag Atelier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fdfaf6; --bg2:#f6efe6; --card:#ffffff; --ink:#241a20; --muted:#7a6a72;
+  --gold:#b8862f; --gold2:#e3b95c; --rose:#c94f6d; --line:#eadfce;
+  --shadow:0 24px 50px -18px rgba(90,55,20,.28);
+  --rail:linear-gradient(180deg,#f3d489,#b8862f 55%,#8a5f1c);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#171114;--bg2:#20161c;--card:#241a20;--ink:#f5ece4;--muted:#b8a3ad;--line:#3a2a33;--shadow:0 24px 50px -18px rgba(0,0,0,.7)}
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{font:inherit;cursor:pointer;min-height:40px}
+img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.serif{font-family:Fraunces,serif}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:14px;padding-top:12px;padding-bottom:12px}
+.logo{font-family:Fraunces,serif;font-size:26px;font-weight:600;letter-spacing:.14em}
+.logo span{color:var(--gold)}
+.tagline{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+.nav{margin-left:auto;display:flex;gap:4px;align-items:center}
+.nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:10px 12px;border-radius:999px}
+.nav a:hover{background:var(--bg2)}
+@media(max-width:640px){.nav a:not(.keep){display:none}.tagline{display:none}}
+.cartbtn{position:relative;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:0 18px;font-weight:800;display:flex;align-items:center;gap:8px}
+.cartcount{background:var(--rose);color:#fff;border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px;padding:0 6px}
+
+/* hero rail */
+.hero{position:relative;padding:34px 0 8px;background:
+  radial-gradient(700px 380px at 85% -60px,rgba(227,185,92,.28),transparent 65%),
+  radial-gradient(600px 360px at 5% 0,rgba(201,79,109,.14),transparent 60%),var(--bg)}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:900px){.hero-grid{grid-template-columns:.85fr 1.15fr;align-items:center}}
+.eyebrow{letter-spacing:.32em;text-transform:uppercase;font-size:11px;font-weight:800;color:var(--gold)}
+h1{font-family:Fraunces,serif;font-weight:600;font-size:clamp(40px,7.5vw,72px);line-height:1.02;margin:14px 0}
+h1 em{font-style:italic;color:var(--rose)}
+.lede{color:var(--muted);font-size:17px;line-height:1.65;max-width:46ch}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{min-height:46px;border:none;border-radius:999px;padding:0 26px;font-weight:800;font-size:15px;display:inline-flex;align-items:center;gap:9px;text-decoration:none;transition:transform .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#2a1c05;box-shadow:0 14px 28px -10px rgba(184,134,47,.65)}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.hero-points{display:flex;gap:18px;flex-wrap:wrap;margin-top:26px;font-size:13.5px;font-weight:700;color:var(--muted)}
+.hero-points b{color:var(--ink)}
+
+.rail-stage{position:relative;perspective:1200px;padding:26px 2px 30px}
+.rail-bar{height:10px;border-radius:99px;background:var(--rail);box-shadow:0 6px 14px rgba(120,80,20,.35),inset 0 2px 2px rgba(255,255,255,.7);position:relative;z-index:3}
+.rail-bar::before,.rail-bar::after{content:"";position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9ad,var(--gold) 70%);transform:translateY(-50%);box-shadow:0 4px 10px rgba(120,80,20,.4)}
+.rail-bar::before{left:-6px}.rail-bar::after{right:-6px}
+.rail-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:-4px}
+@media(max-width:560px){.rail-row{grid-template-columns:repeat(2,1fr);gap:14px}}
+.hang{transform-origin:50% 0;animation:sway 5.2s ease-in-out infinite;will-change:transform}
+.hang:nth-child(2){animation-delay:-1.3s;animation-duration:5.8s}
+.hang:nth-child(3){animation-delay:-2.6s;animation-duration:4.9s}
+.hang:nth-child(4){animation-delay:-3.8s;animation-duration:6.1s}
+@keyframes sway{0%,100%{transform:rotate(2.4deg)}50%{transform:rotate(-2.4deg)}}
+.hook{width:26px;height:34px;margin:0 auto;border:4px solid var(--gold);border-bottom:none;border-radius:99px 99px 0 0}
+.hang-card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);position:relative;cursor:pointer;transition:transform .35s}
+.hang-card:hover{transform:translateY(-6px) scale(1.02)}
+.hang-card img{width:100%;aspect-ratio:4/4.4;object-fit:cover}
+.pricetag{position:absolute;right:10px;bottom:44px;background:#fff8ea;color:#7a5410;border:1px dashed var(--gold);
+  font-weight:800;font-size:13px;padding:5px 10px;border-radius:4px 12px 12px 4px;transform:rotate(-7deg);
+  box-shadow:0 8px 16px rgba(90,55,20,.25);animation:tagswing 3.4s ease-in-out infinite;transform-origin:0 0}
+@keyframes tagswing{0%,100%{transform:rotate(-11deg)}50%{transform:rotate(-3deg)}}
+.hang-name{padding:10px 12px 12px;font-weight:800;font-size:14px;display:flex;justify-content:space-between;gap:6px;align-items:center}
+.hang-name small{color:var(--muted);font-weight:600}
+.sparkle{position:absolute;color:var(--gold2);font-size:18px;animation:twinkle 2.8s ease-in-out infinite;pointer-events:none}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(25deg)}}
+
+/* marquee */
+.marquee{margin-top:26px;border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:12px 0}
+.marquee-track{display:flex;gap:44px;width:max-content;animation:scrollx 26s linear infinite;font-family:Fraunces,serif;font-size:17px;letter-spacing:.06em;white-space:nowrap}
+.marquee-track span i{color:var(--gold);font-style:normal;margin-right:44px}
+@keyframes scrollx{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:56px 0 8px}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+h2{font-family:Fraunces,serif;font-weight:600;font-size:clamp(30px,5vw,44px);line-height:1.08}
+h2 em{font-style:italic;color:var(--gold)}
+.sub{color:var(--muted);margin-top:8px;max-width:56ch;line-height:1.6}
+
+/* filters */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:0 18px;font-weight:700;font-size:14px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* product grid */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr);gap:20px}}
+@media(min-width:1050px){.grid{grid-template-columns:repeat(4,1fr)}}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 10px 26px -16px rgba(90,55,20,.35);
+  transform-style:preserve-3d;transition:box-shadow .3s;animation:cardIn .8s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes cardIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.pcard:hover{box-shadow:var(--shadow)}
+.pimg{position:relative;overflow:hidden;cursor:pointer}
+.pimg img{width:100%;aspect-ratio:1/1.05;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.pcard:hover .pimg img{transform:scale(1.09) rotate(.6deg)}
+.badge{position:absolute;left:12px;top:12px;background:var(--rose);color:#fff;font-size:11px;font-weight:800;letter-spacing:.08em;padding:5px 10px;border-radius:999px;text-transform:uppercase}
+.pbody{padding:14px 16px 16px}
+.pcat{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:800}
+.pname{font-family:Fraunces,serif;font-size:19px;font-weight:600;margin:4px 0 2px}
+.pdesc{color:var(--muted);font-size:13.5px;line-height:1.5;min-height:40px}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;flex-wrap:wrap}
+.price{font-weight:800;font-size:18px}
+.price s{color:var(--muted);font-weight:600;font-size:14px;margin-right:6px}
+.addbtn{white-space:nowrap;background:var(--ink);color:var(--bg);border:none;border-radius:999px;padding:0 16px;font-weight:800;font-size:13.5px;transition:transform .2s,background .2s}
+.addbtn:hover{background:var(--gold);color:#2a1c05;transform:translateY(-2px)}
+.addbtn.added{background:#2e7d4f;color:#fff}
+
+/* boutique strip */
+.strip{display:grid;grid-template-columns:1fr;gap:22px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:28px;padding:22px;overflow:hidden;position:relative}
+@media(min-width:860px){.strip{grid-template-columns:.9fr 1.1fr;padding:34px}}
+.strip img{border-radius:20px;width:100%;height:420px;object-fit:cover;box-shadow:var(--shadow)}
+.feat{display:grid;gap:14px;margin-top:20px}
+.feat div{display:flex;gap:14px;align-items:flex-start}
+.feat .ic{flex:none;width:44px;height:44px;border-radius:14px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-size:20px;color:var(--gold)}
+.feat b{display:block}
+.feat p{color:var(--muted);font-size:14px;line-height:1.55;margin-top:2px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+.step .num{font-family:Fraunces,serif;font-size:40px;color:var(--gold2);line-height:1}
+.step b{display:block;margin:12px 0 6px;font-size:17px}
+.step p{color:var(--muted);line-height:1.6;font-size:14.5px}
+
+footer{margin-top:64px;border-top:1px solid var(--line);background:var(--bg2);padding:38px 0 46px}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:14px;line-height:1.7}
+.foot b{color:var(--ink)}
+
+/* cart drawer + modal */
+.scrim{position:fixed;inset:0;background:rgba(20,10,14,.55);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .3s;z-index:80}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{visibility:hidden;position:fixed;top:0;right:0;height:100dvh;width:min(420px,94vw);background:var(--bg);z-index:90;transform:translateX(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-30px 0 60px rgba(0,0,0,.3)}
+.drawer.on{transform:none;visibility:visible}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:20px;border-bottom:1px solid var(--line)}
+.drawer-head h3{font-family:Fraunces,serif;font-size:24px}
+.xbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);width:40px;border-radius:50%;font-size:17px}
+.cart-items{flex:1;overflow:auto;padding:16px 20px;display:grid;gap:14px;align-content:start}
+.citem{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px}
+.citem img{width:70px;height:80px;object-fit:cover;border-radius:10px}
+.citem b{font-size:14.5px}
+.citem .cp{color:var(--gold);font-weight:800;font-size:14px;margin-top:2px}
+.qty{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.qty button{width:32px;min-height:32px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:800}
+.qty span{font-weight:800;min-width:18px;text-align:center}
+.remove{white-space:nowrap;margin-left:auto;background:none;border:none;color:var(--rose);font-weight:700;font-size:13px}
+.empty{text-align:center;color:var(--muted);padding:44px 10px;line-height:1.7}
+.drawer-foot{padding:18px 20px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));border-top:1px solid var(--line);background:var(--bg2)}
+.trow{display:flex;justify-content:space-between;font-size:14.5px;color:var(--muted);margin-bottom:6px}
+.trow.total{font-size:18px;font-weight:800;color:var(--ink);margin:10px 0 14px}
+.wabtn{width:100%;background:#1faa55;color:#fff;border:none;border-radius:999px;font-weight:800;font-size:16px;padding:14px;box-shadow:0 14px 26px -12px rgba(31,170,85,.8)}
+.codnote{text-align:center;color:var(--muted);font-size:12.5px;margin-top:10px}
+
+.modal{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:16px;pointer-events:none;visibility:hidden}
+.modal-card{background:var(--bg);border-radius:26px;max-width:760px;width:100%;overflow:hidden;display:grid;grid-template-columns:1fr;transform:translateY(30px) scale(.97);opacity:0;transition:.4s cubic-bezier(.2,.8,.2,1);max-height:92dvh;overflow-y:auto}
+.modal.on{pointer-events:auto;visibility:visible}
+.modal.on .modal-card{transform:none;opacity:1}
+@media(min-width:680px){.modal-card{grid-template-columns:1fr 1fr}}
+.modal-card img{width:100%;height:100%;min-height:300px;object-fit:cover}
+.modal-body{padding:26px}
+.modal-body .price{font-size:26px;margin:12px 0}
+.spec{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px;color:var(--muted);font-size:14.5px}
+.spec li::before{content:"✦ ";color:var(--gold)}
+.toast{visibility:hidden;position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);background:var(--ink);color:var(--bg);padding:13px 22px;border-radius:999px;font-weight:700;z-index:120;transition:transform .45s cubic-bezier(.2,.8,.2,1);box-shadow:0 18px 36px rgba(0,0,0,.35);max-width:92vw;text-align:center}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.pcard{opacity:1;translate:none}}
+</style>
+</head>
+<body>
+
+<header class="topbar"><div class="wrap">
+  <div><div class="logo">VEL<span>O</span>RA</div><div class="tagline">Handbag Atelier · Dhaka</div></div>
+  <nav class="nav">
+    <a href="#collection">Collection</a><a href="#boutique">Boutique</a><a href="#order" class="keep">How to order</a>
+    <button class="cartbtn" id="openCart" aria-label="Open cart">Bag <span class="cartcount" id="cartCount">0</span></button>
+  </nav>
+</div></header>
+
+<div class="hero"><div class="wrap hero-grid">
+  <div>
+    <p class="eyebrow">New Season · Colour Rail</p>
+    <h1>Bags that hang<br>like <em>jewellery.</em></h1>
+    <p class="lede">A boutique rail of colour — emerald, ruby, cognac and blush — each bag finished with gold-tone hardware, soft lining and a detachable strap. Pick yours off the rail.</p>
+    <div class="cta-row">
+      <a class="btn btn-gold" href="#collection">Shop the rail ↓</a>
+      <a class="btn btn-ghost" href="#boutique">Visit the boutique</a>
+    </div>
+    <div class="hero-points">
+      <span><b>Cash on delivery</b> all over BD</span>
+      <span><b>7-day</b> easy exchange</span>
+      <span><b>From ৳1,850</b></span>
+    </div>
+  </div>
+  <div class="rail-stage" id="railStage" aria-label="Featured handbags hanging on a gold rail">
+    <span class="sparkle" style="left:6%;top:8%">✦</span>
+    <span class="sparkle" style="right:10%;top:2%;animation-delay:-1s">✦</span>
+    <span class="sparkle" style="left:48%;bottom:4%;animation-delay:-2s">✦</span>
+    <div class="rail-bar"></div>
+    <div class="rail-row" id="railRow"></div>
+  </div>
+</div>
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+</div>
+
+<main class="wrap">
+<section id="collection">
+  <div class="sec-head">
+    <div><p class="eyebrow">The Collection</p><h2>Twelve styles, <em>one rail</em></h2>
+    <p class="sub">Tap a bag for details, add it to your bag, then order on WhatsApp — pay cash when it reaches your door.</p></div>
+  </div>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="boutique">
+  <div class="strip">
+    <img src="assets/blush.jpg" alt="Blush pink handbag photographed on rose boutique steps" loading="lazy">
+    <div>
+      <p class="eyebrow">Inside Velora</p>
+      <h2>Arranged by colour,<br><em>chosen by hand</em></h2>
+      <p class="sub">Every style is checked before it goes on the rail — stitching, zips, strap clips and lining. What you see hanging here is exactly what arrives at your home.</p>
+      <div class="feat">
+        <div><div class="ic">✦</div><div><b>Premium finish</b><p>Pebbled and smooth faux-leather with gold-tone hardware that does not fade in a season.</p></div></div>
+        <div><div class="ic">◎</div><div><b>Two ways to carry</b><p>Top handle for the look, detachable long strap for the rickshaw, office and Eid visits.</p></div></div>
+        <div><div class="ic">⬢</div><div><b>Room for real life</b><p>Phone, wallet, makeup pouch and a small water bottle — tested, not guessed.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="order">
+  <div class="sec-head"><div><p class="eyebrow">Ordering</p><h2>From rail to door, <em>in 3 steps</em></h2></div></div>
+  <div class="steps">
+    <div class="step"><div class="num">01</div><b>Pick your colour</b><p>Add bags to your cart and check the total — delivery is ৳70 inside Dhaka, ৳120 outside.</p></div>
+    <div class="step"><div class="num">02</div><b>Send on WhatsApp</b><p>One tap sends your order list to us. We confirm colour, address and delivery time in chat.</p></div>
+    <div class="step"><div class="num">03</div><b>Pay at your door</b><p>Cash on delivery, or bKash if you prefer. Not in love? Exchange within 7 days, unused.</p></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap foot">
+  <div><b class="serif" style="font-size:20px;letter-spacing:.12em">VELORA</b><br>Handbag Atelier · Dhaka, Bangladesh<br>Open every day, 10am – 10pm</div>
+  <div><b>Delivery</b><br>Inside Dhaka ৳70 · Outside ৳120<br>Cash on delivery &amp; bKash accepted</div>
+  <div><b>Care</b><br>Wipe with a soft dry cloth.<br>Keep away from perfume &amp; rain.</div>
+</div></footer>
+
+<div class="scrim" id="scrim"></div>
+
+<aside class="drawer" id="drawer" aria-label="Shopping bag">
+  <div class="drawer-head"><h3>Your Bag</h3><button class="xbtn" id="closeCart" aria-label="Close cart">✕</button></div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="drawer-foot">
+    <div class="trow"><span>Subtotal</span><span id="subTotal">৳0</span></div>
+    <div class="trow"><span>Delivery (inside Dhaka)</span><span id="delFee">৳70</span></div>
+    <div class="trow total"><span>Total</span><span id="grandTotal">৳0</span></div>
+    <button class="wabtn" id="waOrder">Order on WhatsApp</button>
+    <p class="codnote">Cash on delivery · bKash accepted · 7-day exchange</p>
+  </div>
+</aside>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="modal-card" id="modalCard"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+var PRODUCTS=[
+ {id:1,name:"Emerald Boston",cat:"Boston",color:"Green",price:2450,was:2950,img:"assets/emerald.jpg",badge:"Bestseller",desc:"Deep green pebbled Boston with twin handles and gold rivets."},
+ {id:2,name:"Forest Flap",cat:"Flap",color:"Green",price:2850,was:3400,img:"assets/forest.jpg",badge:"",desc:"Structured flap bag with an oval gold clasp and mirror shine."},
+ {id:3,name:"Ruby Tote",cat:"Tote",color:"Red",price:2650,was:0,img:"assets/ruby.jpg",badge:"New",desc:"Bright ruby tote with a detachable shoulder strap."},
+ {id:4,name:"Scarlet Boston",cat:"Boston",color:"Red",price:2950,was:3550,img:"assets/scarlet.jpg",badge:"",desc:"Statement scarlet Boston, gold zip pulls, roomy inside."},
+ {id:5,name:"Blush Mini",cat:"Mini",color:"Pink",price:1950,was:2400,img:"assets/blush.jpg",badge:"",desc:"Soft blush mini crossbody for evenings and Eid dawat."},
+ {id:6,name:"Magenta Kelly",cat:"Flap",color:"Pink",price:3250,was:0,img:"assets/magenta.jpg",badge:"Premium",desc:"Fuchsia structured Kelly-style bag with turn-lock clasp."},
+ {id:7,name:"Cognac Flap",cat:"Flap",color:"Brown",price:2750,was:3200,img:"assets/cognac.jpg",badge:"",desc:"Warm cognac flap bag, clean lines, everyday elegance."},
+ {id:8,name:"Ivory Carry Tote",cat:"Tote",color:"Cream",price:1850,was:2250,img:"assets/ivory.jpg",badge:"",desc:"Feather-light ivory tote that goes with every outfit."},
+ {id:9,name:"Royal Blue Mini",cat:"Mini",color:"Blue",price:2250,was:0,img:"assets/royal.jpg",badge:"New",desc:"Royal blue sculpted mini with twin carry options."},
+ {id:10,name:"Lemon Satchel",cat:"Satchel",color:"Yellow",price:2150,was:2600,img:"assets/lemon.jpg",badge:"",desc:"Sunny lemon satchel with front zip pocket and long strap."},
+ {id:11,name:"Noir Leather Tote",cat:"Tote",color:"Black",price:2550,was:0,img:"assets/noir.jpg",badge:"",desc:"Minimal black tote — office, university, everywhere."},
+ {id:12,name:"Camel Structured",cat:"Satchel",color:"Brown",price:3450,was:4100,img:"assets/camel.jpg",badge:"Premium",desc:"Camel structured satchel with padlock detail and feet."}
+];
+var fmt=function(n){return "৳"+n.toLocaleString("en-IN")};
+var byId=function(id){return PRODUCTS.filter(function(p){return p.id===id})[0]};
+
+/* hero rail: green, red, brown, pink like the reference */
+var railIds=[1,3,7,6];
+document.getElementById("railRow").innerHTML=railIds.map(function(id){
+  var p=byId(id);
+  return '<div class="hang"><div class="hook"></div><div class="hang-card" data-open="'+p.id+'" role="button" tabindex="0" aria-label="'+p.name+'">'
+    +'<img src="'+p.img+'" alt="'+p.name+' handbag in '+p.color.toLowerCase()+'">'
+    +'<span class="pricetag">'+fmt(p.price)+'</span>'
+    +'<div class="hang-name">'+p.name+'<small>'+p.color+'</small></div></div></div>';
+}).join("");
+
+/* marquee */
+var words=["Emerald","Ruby","Cognac","Blush","Magenta","Ivory","Royal Blue","Lemon","Noir","Camel"];
+var chunk=words.map(function(w){return "<span>"+w+"<i>✦</i></span>"}).join("");
+document.getElementById("marquee").innerHTML=chunk+chunk;
+
+/* filters */
+var cats=["All","Tote","Flap","Boston","Mini","Satchel"];
+var activeCat="All";
+var filtersEl=document.getElementById("filters");
+function renderFilters(){
+  filtersEl.innerHTML=cats.map(function(c){
+    return '<button class="chip'+(c===activeCat?" on":"")+'" data-cat="'+c+'">'+c+'</button>';
+  }).join("");
+}
+filtersEl.addEventListener("click",function(e){
+  var b=e.target.closest("[data-cat]"); if(!b)return;
+  activeCat=b.dataset.cat; renderFilters(); renderGrid();
+});
+
+/* grid */
+var grid=document.getElementById("grid");
+function renderGrid(){
+  var list=PRODUCTS.filter(function(p){return activeCat==="All"||p.cat===activeCat});
+  grid.innerHTML=list.map(function(p){
+    return '<article class="pcard"><div class="pimg" data-open="'+p.id+'">'
+      +'<img src="'+p.img+'" alt="'+p.name+' handbag" loading="lazy">'
+      +(p.badge?'<span class="badge">'+p.badge+'</span>':"")
+      +'</div><div class="pbody"><div class="pcat">'+p.cat+' · '+p.color+'</div>'
+      +'<div class="pname">'+p.name+'</div><p class="pdesc">'+p.desc+'</p>'
+      +'<div class="prow"><div class="price">'+(p.was?"<s>"+fmt(p.was)+"</s>":"")+fmt(p.price)+'</div>'
+      +'<button class="addbtn" data-add="'+p.id+'">Add to Bag</button></div></div></article>';
+  }).join("");
+  observeCards(); tiltCards();
+}
+var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}})},{threshold:.12});
+function observeCards(){grid.querySelectorAll(".pcard").forEach(function(c,i){c.style.animationDelay=(i%4*70)+"ms";io.observe(c)})}
+function tiltCards(){
+  if(window.matchMedia("(hover:none)").matches)return;
+  grid.querySelectorAll(".pcard").forEach(function(card){
+    card.addEventListener("pointermove",function(e){
+      var r=card.getBoundingClientRect();
+      var x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+      card.style.transform="perspective(900px) rotateY("+(x*9)+"deg) rotateX("+(-y*9)+"deg) translateY(-4px)";
+    });
+    card.addEventListener("pointerleave",function(){card.style.transform=""});
+  });
+}
+
+/* rail parallax */
+var stage=document.getElementById("railStage");
+stage.addEventListener("pointermove",function(e){
+  var r=stage.getBoundingClientRect();
+  var x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+  stage.querySelector(".rail-row").style.transform="rotateY("+(x*7)+"deg) rotateX("+(-y*4)+"deg)";
+});
+stage.addEventListener("pointerleave",function(){stage.querySelector(".rail-row").style.transform=""});
+
+/* cart */
+var cart={};
+var drawer=document.getElementById("drawer"),scrim=document.getElementById("scrim"),modal=document.getElementById("modal");
+function cartCount(){return Object.keys(cart).reduce(function(s,id){return s+cart[id]},0)}
+function cartSubtotal(){return Object.keys(cart).reduce(function(s,id){return s+byId(+id).price*cart[id]},0)}
+function renderCart(){
+  document.getElementById("cartCount").textContent=cartCount();
+  var box=document.getElementById("cartItems");
+  var ids=Object.keys(cart);
+  if(!ids.length){box.innerHTML='<div class="empty">Your bag is empty.<br>Pick a colour off the rail ✦</div>'}
+  else box.innerHTML=ids.map(function(id){
+    var p=byId(+id);
+    return '<div class="citem"><img src="'+p.img+'" alt="'+p.name+'"><div style="flex:1"><b>'+p.name+'</b>'
+      +'<div class="cp">'+fmt(p.price)+' × '+cart[id]+' = '+fmt(p.price*cart[id])+'</div>'
+      +'<div class="qty"><button data-dec="'+id+'" aria-label="Decrease">−</button><span>'+cart[id]+'</span>'
+      +'<button data-inc="'+id+'" aria-label="Increase">+</button>'
+      +'<button class="remove" data-rem="'+id+'">Remove</button></div></div></div>';
+  }).join("");
+  var sub=cartSubtotal(), del=sub?70:0;
+  document.getElementById("subTotal").textContent=fmt(sub);
+  document.getElementById("delFee").textContent=fmt(del);
+  document.getElementById("grandTotal").textContent=fmt(sub+del);
+}
+var toastTimer;
+function toast(msg){
+  var t=document.getElementById("toast");t.textContent=msg;t.classList.add("on");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("on")},2400);
+}
+function addToCart(id,btn){
+  cart[id]=(cart[id]||0)+1;renderCart();
+  toast(byId(id).name+" added to your bag ✦");
+  if(btn){var old=btn.textContent;btn.textContent="Added ✓";btn.classList.add("added");
+    setTimeout(function(){btn.textContent=old;btn.classList.remove("added")},1400);}
+}
+function openDrawer(){drawer.classList.add("on");scrim.classList.add("on")}
+function closeAll(){drawer.classList.remove("on");modal.classList.remove("on");scrim.classList.remove("on")}
+document.getElementById("openCart").addEventListener("click",openDrawer);
+document.getElementById("closeCart").addEventListener("click",closeAll);
+scrim.addEventListener("click",closeAll);
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeAll()});
+
+document.getElementById("cartItems").addEventListener("click",function(e){
+  var inc=e.target.closest("[data-inc]"),dec=e.target.closest("[data-dec]"),rem=e.target.closest("[data-rem]");
+  if(inc)cart[inc.dataset.inc]++;
+  if(dec){var id=dec.dataset.dec;cart[id]--;if(cart[id]<=0)delete cart[id]}
+  if(rem)delete cart[rem.dataset.rem];
+  if(inc||dec||rem)renderCart();
+});
+
+/* product modal */
+function openProduct(id){
+  var p=byId(id);
+  document.getElementById("modalCard").innerHTML=
+    '<img src="'+p.img+'" alt="'+p.name+' handbag">'
+    +'<div class="modal-body"><p class="eyebrow">'+p.cat+' · '+p.color+'</p>'
+    +'<h2 style="font-size:32px;margin-top:6px">'+p.name+'</h2>'
+    +'<p class="sub">'+p.desc+'</p>'
+    +'<div class="price">'+(p.was?"<s style='color:var(--muted);font-size:18px'>"+fmt(p.was)+"</s> ":"")+fmt(p.price)+'</div>'
+    +'<ul class="spec"><li>Premium faux-leather, soft inner lining</li>'
+    +'<li>Detachable long strap + top handle</li>'
+    +'<li>Inner zip pocket &amp; phone slot</li>'
+    +'<li>Cash on delivery · 7-day exchange</li></ul>'
+    +'<div class="cta-row" style="margin-top:8px"><button class="btn btn-gold" data-add="'+p.id+'">Add to Bag</button>'
+    +'<button class="btn btn-ghost" id="modalClose">Keep browsing</button></div></div>';
+  modal.classList.add("on");scrim.classList.add("on");
+  document.getElementById("modalClose").addEventListener("click",closeAll);
+}
+document.addEventListener("click",function(e){
+  var add=e.target.closest("[data-add]");
+  if(add){addToCart(+add.dataset.add,add);return}
+  var open=e.target.closest("[data-open]");
+  if(open)openProduct(+open.dataset.open);
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Enter"&&e.target.dataset&&e.target.dataset.open)openProduct(+e.target.dataset.open);
+});
+
+/* WhatsApp order */
+document.getElementById("waOrder").addEventListener("click",function(){
+  var ids=Object.keys(cart);
+  if(!ids.length){toast("Your bag is empty — add a bag first");return}
+  var lines=["Assalamu alaikum VELORA! I want to order:"];
+  ids.forEach(function(id){var p=byId(+id);lines.push("• "+p.name+" ("+p.color+") × "+cart[id]+" — "+fmt(p.price*cart[id]))});
+  var sub=cartSubtotal();
+  lines.push("Subtotal: "+fmt(sub),"Delivery (inside Dhaka): ৳70","Total: "+fmt(sub+70),"","Name: ","Address: ","Phone: ");
+  window.open("https://api.whatsapp.com/send?text="+encodeURIComponent(lines.join("\n")),"_blank");
+});
+
+renderFilters();renderGrid();renderCart();
+</script>
+</body>
+</html>
